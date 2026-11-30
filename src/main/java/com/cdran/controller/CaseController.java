@@ -6,6 +6,7 @@ import com.cdran.model.entity.DiseaseCase;
 import com.cdran.model.enums.CaseStatus;
 import com.cdran.model.enums.GrowthStage;
 import com.cdran.service.CaseService;
+import com.cdran.service.TreatmentPrescriptionService;
 import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -26,9 +27,11 @@ import java.security.Principal;
 public class CaseController {
 
     private final CaseService caseService;
+    private final TreatmentPrescriptionService prescriptionService;
 
-    public CaseController(CaseService caseService) {
+    public CaseController(CaseService caseService, TreatmentPrescriptionService prescriptionService) {
         this.caseService = caseService;
+        this.prescriptionService = prescriptionService;
     }
 
     // ---------------------------------------------------------------- Farmer
@@ -67,6 +70,7 @@ public class CaseController {
     @GetMapping("/farmer/cases/{id}")
     public String myCase(@PathVariable Long id, Principal principal, Model model) {
         model.addAttribute("diseaseCase", caseService.getForFarmer(id, principal.getName()));
+        model.addAttribute("prescription", prescriptionService.findForCase(id).orElse(null));
         model.addAttribute("mainStages", CaseStatus.MAIN_STAGES);
         model.addAttribute("backUrl", "/farmer/cases");
         return "cases/detail";
@@ -85,6 +89,7 @@ public class CaseController {
     @GetMapping("/admin/cases/{id}")
     public String anyCase(@PathVariable Long id, Model model) {
         model.addAttribute("diseaseCase", caseService.getAny(id));
+        model.addAttribute("prescription", prescriptionService.findForCase(id).orElse(null));
         model.addAttribute("mainStages", CaseStatus.MAIN_STAGES);
         model.addAttribute("backUrl", "/admin/cases");
         return "cases/detail";

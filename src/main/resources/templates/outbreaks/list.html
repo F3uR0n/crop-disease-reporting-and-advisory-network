@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(#{outbreak.page.title})}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container py-4">
+    <h1 class="h3 mb-2"><i class="bi bi-exclamation-triangle text-warning me-2"></i><span th:text="#{outbreak.page.title}">Active outbreak alerts</span></h1>
+    <p class="text-muted" th:text="#{outbreak.page.rule(${radiusKm}, ${windowDays})}">
+        Alerts are based on expert-confirmed diagnoses within the configured distance and time window.
+    </p>
+    <div class="card empty-state" th:if="${outbreaks.isEmpty()}">
+        <i class="bi bi-shield-check"></i><span th:text="#{outbreak.empty}">No active outbreak alerts.</span>
+    </div>
+    <div class="row g-3" th:unless="${outbreaks.isEmpty()}">
+        <div class="col-12 col-lg-6" th:each="outbreak : ${outbreaks}">
+            <article class="card h-100 border-warning">
+                <div class="card-body">
+                    <div class="d-flex align-items-start justify-content-between gap-2">
+                        <h2 class="h5" th:text="${outbreak.diseaseName}">Disease</h2>
+                        <span class="badge text-bg-warning" th:text="#{'outbreak.status.' + ${outbreak.status}}">Active</span>
+                    </div>
+                    <p class="mb-2" th:text="#{outbreak.caseCount(${outbreak.confirmedCaseCount})}">Confirmed cases</p>
+                    <a target="_blank" rel="noopener" class="btn btn-sm btn-outline-success"
+                       th:href="|https://www.openstreetmap.org/?mlat=${outbreak.centerLatitude}&mlon=${outbreak.centerLongitude}#map=12/${outbreak.centerLatitude}/${outbreak.centerLongitude}|">
+                        <i class="bi bi-geo-alt me-1"></i><span th:text="#{outbreak.action.map}">View approximate area</span>
+                    </a>
+                </div>
+            </article>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

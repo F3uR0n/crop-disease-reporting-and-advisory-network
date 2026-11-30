@@ -91,6 +91,27 @@
             </div>
         </div>
     </div>
+
+    <section class="card mt-4" th:if="${prescription != null}">
+        <div class="card-body">
+            <h2 class="h5 mb-3"><i class="bi bi-prescription2 text-success me-2"></i><span
+                    th:text="#{treatment.section.title}">Expert treatment prescription</span></h2>
+            <dl class="row mb-0">
+                <dt class="col-sm-4 text-muted fw-normal" th:text="#{treatment.label.disease}">Confirmed disease</dt>
+                <dd class="col-sm-8" th:text="${prescription.diseaseName}">Disease</dd>
+                <dt class="col-sm-4 text-muted fw-normal" th:text="#{treatment.label.type}">Treatment type</dt>
+                <dd class="col-sm-8" th:text="#{'treatment.type.' + ${prescription.treatmentType}}">Type</dd>
+                <dt class="col-sm-4 text-muted fw-normal" th:text="#{treatment.label.product}">Product or method</dt>
+                <dd class="col-sm-8" th:text="${prescription.productOrMethod}">Product</dd>
+                <dt class="col-sm-4 text-muted fw-normal" th:text="#{treatment.label.dosage}">Dosage</dt>
+                <dd class="col-sm-8" th:text="${prescription.dosage}">Dosage</dd>
+                <dt class="col-sm-4 text-muted fw-normal" th:text="#{treatment.label.schedule}">Schedule</dt>
+                <dd class="col-sm-8" th:text="${prescription.schedule}">Schedule</dd>
+                <dt class="col-sm-4 text-muted fw-normal" th:text="#{treatment.label.precautions}">Precautions</dt>
+                <dd class="col-sm-8 mb-0" th:text="${prescription.precautions}">Precautions</dd>
+            </dl>
+        </div>
+    </section>
 </main>
 
 <footer th:replace="~{fragments/layout :: footer}"></footer>

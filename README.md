@@ -4,8 +4,12 @@
 
 This repository contains the code & documentation for a CSE470 Software Engineering project.
 Sprint 0 (foundation) is complete: project skeleton, MVC layout, role-based login, registration
-and Bangla/English switching. Implemented so far: **F1 Disease Case Submission** and **F4 Case Tracking**
-(status history, dashboard, notifications). Case photos are saved as files in `uploads/` (git-ignored);
+and Bangla/English switching. Implemented so far: **F1 Disease Case Submission**, **F4 Case Tracking**
+(status history, dashboard, notifications), **F7 Treatment Prescription**, and **F11 Outbreak Detection**.
+Experts can attach or update a diagnosis and treatment instructions on a case. Outbreaks are flagged
+when at least three expert-prescribed cases with the same disease are within 10 km and diagnosed within
+30 days; the threshold, distance, and window are configurable with `app.outbreak.*` settings.
+Case photos are saved as files in `uploads/` (git-ignored);
 the database stores only their paths. See [docs/roadmap.md](docs/roadmap.md) for the full plan and
 [docs/class-diagram.md](docs/class-diagram.md) for the domain model.
 

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(#{treatment.page.title})}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container py-4">
+    <h1 class="h3 mb-3" th:text="#{treatment.page.title}">Treatment prescriptions</h1>
+    <div class="card empty-state" th:if="${cases.isEmpty()}">
+        <i class="bi bi-inbox"></i><span th:text="#{treatment.cases.empty}">No cases are available.</span>
+    </div>
+    <div class="card" th:unless="${cases.isEmpty()}">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                <tr>
+                    <th class="ps-3">#</th>
+                    <th th:text="#{case.farmer}">Farmer</th>
+                    <th th:text="#{case.field.crop}">Crop</th>
+                    <th th:text="#{case.status}">Status</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="c : ${cases}">
+                    <td class="ps-3" th:text="${c.id}">1</td>
+                    <td th:text="${c.farmer.fullName}">Farmer</td>
+                    <td th:text="${c.crop.name(#locale.language)}">Crop</td>
+                    <td th:text="#{'status.' + ${c.status}}">Status</td>
+                    <td class="text-end pe-3">
+                        <a class="btn btn-sm btn-outline-success" th:href="@{'/expert/cases/' + ${c.id} + '/treatment'}"
+                           th:text="#{treatment.action.prescribe}">Prescribe or update</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
