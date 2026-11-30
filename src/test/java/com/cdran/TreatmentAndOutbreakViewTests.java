@@ -93,10 +93,17 @@ class TreatmentAndOutbreakViewTests {
                     GrowthStage.VEGETATIVE, null, latitudes[i], 90.40, Set.of()));
 
             if (i == 0) {
-                mvc.perform(get("/expert/cases/" + diseaseCase.getId() + "/treatment")
+                String treatmentForm = mvc.perform(get("/expert/cases/" + diseaseCase.getId() + "/treatment")
                                 .with(user(expert.getPhone()).roles("EXPERT")))
                         .andExpect(status().isOk())
-                        .andExpect(view().name("treatment/form"));
+                        .andExpect(view().name("treatment/form"))
+                        .andReturn().getResponse().getContentAsString();
+                int inputPosition = treatmentForm.indexOf("id=\"diseaseName\"");
+                int formStart = treatmentForm.lastIndexOf("<form", inputPosition);
+                int formEnd = treatmentForm.indexOf("</form>", formStart);
+                assertThat(treatmentForm.substring(formStart, formEnd))
+                        .contains("action=\"/expert/cases/" + diseaseCase.getId() + "/treatment\"")
+                        .contains("name=\"_csrf\"");
             }
             mvc.perform(post("/expert/cases/" + diseaseCase.getId() + "/treatment")
                             .with(user(expert.getPhone()).roles("EXPERT"))
