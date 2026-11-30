@@ -132,8 +132,10 @@ failed AI results are escalated to an expert.
 Requires JDK 21+. Maven is not needed (wrapper included).
 
 ```bash
-# Quick start without MySQL (in-memory DB, admin login 01700000000 / admin12345)
-./mvnw spring-boot:run -Dspring-boot.run.profiles=h2      # Windows: mvnw.cmd ...
+# Quick start without MySQL (in-memory H2 database)
+./mvnw spring-boot:run -Dspring-boot.run.profiles=h2 -Dspring-boot.run.arguments=--app.h2.demo-data.enabled=true
+# Windows:
+.\mvnw.cmd spring-boot:run '-Dspring-boot.run.profiles=h2' '-Dspring-boot.run.arguments=--app.h2.demo-data.enabled=true'
 
 # With MySQL: copy .env.example to .env, fill in values, then
 ./mvnw spring-boot:run
@@ -142,4 +144,8 @@ Requires JDK 21+. Maven is not needed (wrapper included).
 ./mvnw test
 ```
 
-Open http://localhost:8080.
+Open http://localhost:8080. The optional H2 demo data includes an Expert account
+(`01755550001` / `TestOnly2026!`), Farmer accounts (`01755550002`–`01755550004` /
+`FarmerTest2026!`), three nearby sample cases, and a test-only outbreak alert.
+The sample prescriptions are placeholders, not real agricultural advice. H2 data
+is local and in-memory; this quick start does not publish a public website.
