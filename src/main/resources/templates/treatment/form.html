@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(#{treatment.form.title})}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container py-4">
+    <a class="small text-decoration-none" th:href="@{/expert/treatments}">
+        <i class="bi bi-arrow-left me-1"></i><span th:text="#{case.back}">Back to list</span>
+    </a>
+    <h1 class="h3 mt-2" th:text="#{treatment.form.title}">Prescribe treatment</h1>
+    <p class="text-muted" th:text="|#{case.detail.title} #${diseaseCase.id} · ${diseaseCase.crop.name(#locale.language)}|">Case details</p>
+    <div class="alert alert-info" th:text="#{treatment.form.notice}">
+        Prescription details are supplied by the expert; follow product labeling and local regulations.
+    </div>
+
+    <form method="post" th:object="${form}" class="card">
+        <div class="card-body">
+            <div class="mb-3">
+                <label class="form-label" for="diseaseName" th:text="#{treatment.label.disease}">Confirmed disease</label>
+                <input class="form-control" id="diseaseName" type="text" th:field="*{diseaseName}" required maxlength="160">
+                <div class="invalid-feedback d-block" th:errors="*{diseaseName}"></div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="treatmentType" th:text="#{treatment.label.type}">Treatment type</label>
+                <select class="form-select" id="treatmentType" th:field="*{treatmentType}" required>
+                    <option value="" th:text="#{case.field.choose}">Choose...</option>
+                    <option th:each="type : ${treatmentTypes}" th:value="${type}"
+                            th:text="#{'treatment.type.' + ${type}}">Type</option>
+                </select>
+                <div class="invalid-feedback d-block" th:errors="*{treatmentType}"></div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="productOrMethod" th:text="#{treatment.label.product}">Product or method</label>
+                <input class="form-control" id="productOrMethod" type="text" th:field="*{productOrMethod}" required maxlength="200">
+                <div class="invalid-feedback d-block" th:errors="*{productOrMethod}"></div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="dosage" th:text="#{treatment.label.dosage}">Dosage</label>
+                <textarea class="form-control" id="dosage" rows="2" th:field="*{dosage}" required maxlength="300"></textarea>
+                <div class="invalid-feedback d-block" th:errors="*{dosage}"></div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="schedule" th:text="#{treatment.label.schedule}">Schedule</label>
+                <textarea class="form-control" id="schedule" rows="2" th:field="*{schedule}" required maxlength="300"></textarea>
+                <div class="invalid-feedback d-block" th:errors="*{schedule}"></div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="precautions" th:text="#{treatment.label.precautions}">Precautions</label>
+                <textarea class="form-control" id="precautions" rows="3" th:field="*{precautions}" required maxlength="1000"></textarea>
+                <div class="invalid-feedback d-block" th:errors="*{precautions}"></div>
+            </div>
+        </div>
+        <div class="card-footer text-end">
+            <button type="submit" class="btn btn-success" th:text="#{treatment.action.save}">Save prescription</button>
+        </div>
+    </form>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
