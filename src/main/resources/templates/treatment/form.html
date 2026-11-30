@@ -14,7 +14,8 @@
         Prescription details are supplied by the expert; follow product labeling and local regulations.
     </div>
 
-    <form method="post" th:object="${form}" class="card">
+    <form method="post" th:action="@{/expert/cases/{caseId}/treatment(caseId=${diseaseCase.id})}"
+          th:object="${form}" class="card">
         <div class="card-body">
             <div class="mb-3">
                 <label class="form-label" for="diseaseName" th:text="#{treatment.label.disease}">Confirmed disease</label>
