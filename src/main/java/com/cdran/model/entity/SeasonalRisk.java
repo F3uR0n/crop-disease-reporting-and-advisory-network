@@ -1,6 +1,9 @@
 package com.cdran.model.entity;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
+
 import java.time.LocalDateTime;
 
 @Entity
@@ -17,15 +20,19 @@ public class SeasonalRisk {
     @Column(nullable = false)
     private String crop;
 
+    // VARCHAR enum column, same convention as User (see the comment there); without @JdbcTypeCode
+    // Hibernate expects a native MySQL ENUM and schema validation fails.
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
+    @JdbcTypeCode(SqlTypes.VARCHAR)
+    @Column(nullable = false, length = 20)
     private Season season;
 
     @Column(nullable = false)
     private int riskScore;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
+    @JdbcTypeCode(SqlTypes.VARCHAR)
+    @Column(nullable = false, length = 20)
     private RiskLevel riskLevel;
 
     @Column(nullable = false)
@@ -42,6 +49,7 @@ public class SeasonalRisk {
     public String getRegion() { return region; }
     public String getCrop() { return crop; }
     public Season getSeason() { return season; }
+    public int getRiskScore() { return riskScore; }
     public RiskLevel getRiskLevel() { return riskLevel; }
     public LocalDateTime getLastCalculatedAt() { return lastCalculatedAt; }
 }

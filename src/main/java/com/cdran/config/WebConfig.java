@@ -3,6 +3,7 @@ package com.cdran.config;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.CacheControl;
 import org.springframework.web.servlet.LocaleResolver;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
@@ -12,6 +13,7 @@ import org.springframework.web.servlet.i18n.SessionLocaleResolver;
 
 import java.nio.file.Paths;
 import java.util.Locale;
+import java.util.concurrent.TimeUnit;
 
 /**
  * Bangla / English switching (Feature 19) and serving uploaded case photos.
@@ -35,11 +37,14 @@ public class WebConfig implements WebMvcConfigurer {
      * Uploaded case photos are files in the upload folder (not in the database).
      * This makes "uploads/cases/abc.jpg" on disk available at the URL /uploads/cases/abc.jpg.
      * SecurityConfig only lets logged-in users reach it.
+     * File names are random UUIDs and never change, so the browser may keep a photo for 30 days.
+     * "private" stops shared proxies from caching photos that need a login.
      */
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
         String folder = Paths.get(uploadDir).toAbsolutePath().toUri().toString();
-        registry.addResourceHandler("/uploads/**").addResourceLocations(folder);
+        registry.addResourceHandler("/uploads/**").addResourceLocations(folder)
+                .setCacheControl(CacheControl.maxAge(30, TimeUnit.DAYS).cachePrivate());
     }
 
     @Override

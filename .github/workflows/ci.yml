@@ -1,0 +1,24 @@
+# Runs the test suite on every push and pull request.
+# In Railway, turn on "Wait for CI" for the app service so a push to main is only deployed if this passes.
+name: CI
+
+on:
+  push:
+    branches: [main, staging]
+  pull_request:
+    branches: [main, staging]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Run tests (H2 in-memory, no secrets needed)
+        run: |
+          chmod +x mvnw
+          ./mvnw -B test
