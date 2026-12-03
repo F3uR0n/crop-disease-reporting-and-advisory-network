@@ -110,6 +110,11 @@
                 <dt class="col-sm-4 text-muted fw-normal" th:text="#{treatment.label.precautions}">Precautions</dt>
                 <dd class="col-sm-8 mb-0" th:text="${prescription.precautions}">Precautions</dd>
             </dl>
+            <!-- Feature 16: link the confirmed diagnosis to its knowledge-base article, if one is published -->
+            <a th:if="${knowledgeArticle != null}" class="btn btn-sm btn-outline-success mt-3"
+               th:href="@{/knowledge/{id}(id=${knowledgeArticle.id})}">
+                <i class="bi bi-book me-1"></i><span th:text="#{knowledge.action.learnMore}">Learn more about this disease</span>
+            </a>
         </div>
     </section>
 </main>

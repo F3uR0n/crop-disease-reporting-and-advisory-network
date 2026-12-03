@@ -6,7 +6,17 @@ target/
 
 ### Secrets / local config ###
 .env
+.env.*
+!.env.example
 application-local.properties
+*.pem
+*.key
+
+### Local H2 file database (if you switch to jdbc:h2:file:./data/...) ###
+data/
+
+### Logs ###
+*.log
 
 ### Uploaded case images (runtime data) ###
 uploads/

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<!-- VIEW - Feature 16: create / edit form for experts. English is required, Bangla is optional. -->
+<head th:replace="~{fragments/layout :: head(#{knowledge.form.title})}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container py-4">
+    <a class="small text-decoration-none" th:href="@{/expert/knowledge}">
+        <i class="bi bi-arrow-left me-1"></i><span th:text="#{case.back}">Back to list</span>
+    </a>
+    <h1 class="h3 mt-2" th:text="#{knowledge.form.title}">Knowledge base article</h1>
+    <p class="text-muted" th:text="#{knowledge.form.hint}">English fields are required. Bangla is optional.</p>
+
+    <!-- articleId == null: create (POST /expert/knowledge); otherwise update (POST /expert/knowledge/{id}) -->
+    <form method="post" class="card" th:object="${form}"
+          th:action="${articleId == null} ? @{/expert/knowledge} : @{/expert/knowledge/{id}(id=${articleId})}">
+        <div class="card-body">
+            <div class="mb-3">
+                <label class="form-label" for="cropId"><span th:text="#{knowledge.label.crop}">Crop</span> *</label>
+                <select class="form-select" id="cropId" th:field="*{cropId}" required>
+                    <option value="" th:text="#{case.field.choose}">Choose...</option>
+                    <option th:each="crop : ${crops}" th:value="${crop.id}" th:text="${crop.name(#locale.language)}">Rice</option>
+                </select>
+                <div class="invalid-feedback d-block" th:errors="*{cropId}"></div>
+            </div>
+            <div class="row g-3 mb-3">
+                <div class="col-12 col-md-6">
+                    <label class="form-label" for="diseaseNameEn"><span th:text="#{knowledge.label.disease}">Disease</span> (English) *</label>
+                    <input class="form-control" id="diseaseNameEn" type="text" th:field="*{diseaseNameEn}" required maxlength="160">
+                    <div class="form-text" th:text="#{knowledge.form.nameHint}">Use the same name experts type in treatment prescriptions.</div>
+                    <div class="invalid-feedback d-block" th:errors="*{diseaseNameEn}"></div>
+                </div>
+                <div class="col-12 col-md-6">
+                    <label class="form-label" for="diseaseNameBn"><span th:text="#{knowledge.label.disease}">Disease</span> (বাংলা)</label>
+                    <input class="form-control" id="diseaseNameBn" type="text" th:field="*{diseaseNameBn}" maxlength="160">
+                    <div class="invalid-feedback d-block" th:errors="*{diseaseNameBn}"></div>
+                </div>
+            </div>
+            <div class="row g-3 mb-3">
+                <div class="col-12 col-md-6">
+                    <label class="form-label" for="symptomsEn"><span th:text="#{knowledge.label.symptoms}">Symptoms</span> (English) *</label>
+                    <textarea class="form-control" id="symptomsEn" rows="4" th:field="*{symptomsEn}" required maxlength="1000"></textarea>
+                    <div class="invalid-feedback d-block" th:errors="*{symptomsEn}"></div>
+                </div>
+                <div class="col-12 col-md-6">
+                    <label class="form-label" for="symptomsBn"><span th:text="#{knowledge.label.symptoms}">Symptoms</span> (বাংলা)</label>
+                    <textarea class="form-control" id="symptomsBn" rows="4" th:field="*{symptomsBn}" maxlength="1000"></textarea>
+                    <div class="invalid-feedback d-block" th:errors="*{symptomsBn}"></div>
+                </div>
+            </div>
+            <div class="row g-3 mb-3">
+                <div class="col-12 col-md-6">
+                    <label class="form-label" for="causesEn"><span th:text="#{knowledge.label.causes}">Causes</span> (English) *</label>
+                    <textarea class="form-control" id="causesEn" rows="4" th:field="*{causesEn}" required maxlength="1000"></textarea>
+                    <div class="invalid-feedback d-block" th:errors="*{causesEn}"></div>
+                </div>
+                <div class="col-12 col-md-6">
+                    <label class="form-label" for="causesBn"><span th:text="#{knowledge.label.causes}">Causes</span> (বাংলা)</label>
+                    <textarea class="form-control" id="causesBn" rows="4" th:field="*{causesBn}" maxlength="1000"></textarea>
+                    <div class="invalid-feedback d-block" th:errors="*{causesBn}"></div>
+                </div>
+            </div>
+            <div class="row g-3 mb-3">
+                <div class="col-12 col-md-6">
+                    <label class="form-label" for="preventionEn"><span th:text="#{knowledge.label.prevention}">Prevention</span> (English) *</label>
+                    <textarea class="form-control" id="preventionEn" rows="4" th:field="*{preventionEn}" required maxlength="1000"></textarea>
+                    <div class="invalid-feedback d-block" th:errors="*{preventionEn}"></div>
+                </div>
+                <div class="col-12 col-md-6">
+                    <label class="form-label" for="preventionBn"><span th:text="#{knowledge.label.prevention}">Prevention</span> (বাংলা)</label>
+                    <textarea class="form-control" id="preventionBn" rows="4" th:field="*{preventionBn}" maxlength="1000"></textarea>
+                    <div class="invalid-feedback d-block" th:errors="*{preventionBn}"></div>
+                </div>
+            </div>
+            <div class="row g-3 mb-3">
+                <div class="col-12 col-md-6">
+                    <label class="form-label" for="treatmentEn"><span th:text="#{knowledge.label.treatment}">Treatment</span> (English) *</label>
+                    <textarea class="form-control" id="treatmentEn" rows="4" th:field="*{treatmentEn}" required maxlength="1000"></textarea>
+                    <div class="invalid-feedback d-block" th:errors="*{treatmentEn}"></div>
+                </div>
+                <div class="col-12 col-md-6">
+                    <label class="form-label" for="treatmentBn"><span th:text="#{knowledge.label.treatment}">Treatment</span> (বাংলা)</label>
+                    <textarea class="form-control" id="treatmentBn" rows="4" th:field="*{treatmentBn}" maxlength="1000"></textarea>
+                    <div class="invalid-feedback d-block" th:errors="*{treatmentBn}"></div>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer text-end">
+            <button type="submit" class="btn btn-success" th:text="#{knowledge.action.save}">Save article</button>
+        </div>
+    </form>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

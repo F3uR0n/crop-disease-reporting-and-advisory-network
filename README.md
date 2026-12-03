@@ -140,6 +140,9 @@ Requires JDK 21+. Maven is not needed (wrapper included).
 # With MySQL: copy .env.example to .env, fill in values, then
 ./mvnw spring-boot:run
 
+# Quick start WITH demo data (Bangladesh farmers, experts, cases with photos, notifications)
+./mvnw spring-boot:run -Dspring-boot.run.profiles=h2,demo
+
 # Run tests
 ./mvnw test
 ```
@@ -149,3 +152,34 @@ Open http://localhost:8080. The optional H2 demo data includes an Expert account
 `FarmerTest2026!`), three nearby sample cases, and a test-only outbreak alert.
 The sample prescriptions are placeholders, not real agricultural advice. H2 data
 is local and in-memory; this quick start does not publish a public website.
+Open http://localhost:8080.
+
+> Windows: `mvnw.cmd` fails when the folder path contains `[` or `]` (e.g. `CSE [Code]`).
+> Use Git Bash and `./mvnw` instead.
+
+## Demo Accounts
+
+Created by `DemoDataSeeder` when `DEMO_DATA_ENABLED=true` (or the `demo` profile). It never duplicates
+data on restart. All demo accounts share one password: the value of `DEMO_PASSWORD`, or `Demo@2026`
+if it is not set (local runs only - always set `DEMO_PASSWORD` on Railway).
+
+| Role | Name | Phone (login) |
+|---|---|---|
+| Farmer | Abdul Karim (Trishal, Mymensingh) | `01900000011` |
+| Farmer | Rahima Begum (Shibganj, Bogura) | `01900000012` |
+| Farmer | Mohammad Hasan (Jhikargachha, Jashore) | `01900000013` |
+| Farmer | Shefali Khatun (Pirgachha, Rangpur) | `01900000014` |
+| Farmer | Jamal Uddin (Chauddagram, Cumilla) | `01900000015` |
+| Farmer | Nasima Akter (Boalmari, Faridpur) | `01900000016` |
+| Expert (approved) | Dr. Nusrat Jahan, BARI | `01900000021` |
+| Expert (approved) | Dr. Md. Rafiqul Islam, BRRI | `01900000022` |
+| Expert (pending approval, cannot log in) | Tanvir Ahmed, BAU | `01900000023` |
+| Field officer | Sumon Chandra Das | `01900000031` |
+| Admin | System Admin | `ADMIN_PHONE` / `ADMIN_PASSWORD` (h2 profile: `01700000000` / `admin12345`) |
+
+Demo data uses the reserved phone range `019000000xx`; `scripts/remove-demo-data.sql` deletes it.
+
+## Deployment (Railway)
+
+The app is deployed as a Docker image (`Dockerfile`, `railway.json`) with a Railway MySQL database and a
+Railway Volume for uploaded photos. Step-by-step guide in Bengali: [DEPLOYMENT_BN.md](DEPLOYMENT_BN.md).

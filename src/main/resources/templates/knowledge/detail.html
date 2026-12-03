@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<!-- VIEW - Feature 16: one published article. Text comes in the page language (Bangla falls back to English). -->
+<head th:replace="~{fragments/layout :: head(${article.diseaseName(#locale.language)})}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container py-4" th:with="lang=${#locale.language}">
+    <a class="small text-decoration-none" th:href="@{/knowledge}">
+        <i class="bi bi-arrow-left me-1"></i><span th:text="#{knowledge.back}">Back to library</span>
+    </a>
+
+    <div class="mt-2 mb-3">
+        <h1 class="h3 mb-1" th:text="${article.diseaseName(lang)}">Rice blast</h1>
+        <span class="badge text-bg-light border" th:text="${article.crop.name(lang)}">Rice</span>
+        <small class="text-muted ms-2" th:text="#{knowledge.writtenBy(${article.author.fullName}, ${#temporals.format(article.updatedAt, 'dd MMM yyyy')})}">
+            By expert, updated date
+        </small>
+    </div>
+
+    <div class="row g-3">
+        <section class="col-12 col-lg-6">
+            <div class="card h-100"><div class="card-body">
+                <h2 class="h5"><i class="bi bi-eye text-success me-2"></i><span th:text="#{knowledge.label.symptoms}">Symptoms</span></h2>
+                <p class="mb-0" style="white-space: pre-line" th:text="${article.symptoms(lang)}">text</p>
+            </div></div>
+        </section>
+        <section class="col-12 col-lg-6">
+            <div class="card h-100"><div class="card-body">
+                <h2 class="h5"><i class="bi bi-bug text-success me-2"></i><span th:text="#{knowledge.label.causes}">Causes</span></h2>
+                <p class="mb-0" style="white-space: pre-line" th:text="${article.causes(lang)}">text</p>
+            </div></div>
+        </section>
+        <section class="col-12 col-lg-6">
+            <div class="card h-100"><div class="card-body">
+                <h2 class="h5"><i class="bi bi-shield-check text-success me-2"></i><span th:text="#{knowledge.label.prevention}">Prevention</span></h2>
+                <p class="mb-0" style="white-space: pre-line" th:text="${article.prevention(lang)}">text</p>
+            </div></div>
+        </section>
+        <section class="col-12 col-lg-6">
+            <div class="card h-100"><div class="card-body">
+                <h2 class="h5"><i class="bi bi-prescription2 text-success me-2"></i><span th:text="#{knowledge.label.treatment}">Treatment</span></h2>
+                <p class="mb-0" style="white-space: pre-line" th:text="${article.treatment(lang)}">text</p>
+            </div></div>
+        </section>
+    </div>
+
+    <div class="alert alert-info mt-4 mb-0" th:text="#{knowledge.notice}">
+        General guidance only. For your own crop, submit a case so an expert can confirm the diagnosis.
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

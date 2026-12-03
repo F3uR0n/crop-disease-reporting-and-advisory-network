@@ -40,4 +40,18 @@ public class ImageStorageService {
         }
         return relativePath;
     }
+
+    /** Absolute location on disk of a stored image (relative path as kept in CaseImage.filePath). */
+    public Path resolve(String relativePath) {
+        Path target = uploadRoot.resolve(relativePath).normalize();
+        if (!target.startsWith(uploadRoot)) {
+            throw new IllegalArgumentException("Path escapes the upload folder: " + relativePath);
+        }
+        return target;
+    }
+
+    /** Absolute upload folder, logged at startup so a missing volume mount is easy to spot. */
+    public Path getUploadRoot() {
+        return uploadRoot;
+    }
 }
