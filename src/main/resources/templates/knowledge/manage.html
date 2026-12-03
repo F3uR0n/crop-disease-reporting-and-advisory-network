@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<!-- VIEW - Feature 16: expert management list (all statuses). -->
+<head th:replace="~{fragments/layout :: head(#{knowledge.manage.title})}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container py-4">
+    <div class="d-flex align-items-center flex-wrap gap-2 mb-3">
+        <h1 class="h3 me-auto mb-0" th:text="#{knowledge.manage.title}">Manage knowledge base</h1>
+        <a class="btn btn-success" th:href="@{/expert/knowledge/new}">
+            <i class="bi bi-plus-lg me-1"></i><span th:text="#{knowledge.action.new}">New article</span>
+        </a>
+    </div>
+
+    <div class="alert alert-success" th:if="${successKey}" th:text="#{${successKey}}">Saved</div>
+
+    <div class="card empty-state" th:if="${articles.isEmpty()}">
+        <i class="bi bi-journal-plus"></i><span th:text="#{knowledge.manage.empty}">No articles yet.</span>
+    </div>
+
+    <div class="card" th:unless="${articles.isEmpty()}">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                <tr>
+                    <th class="ps-3" th:text="#{knowledge.label.disease}">Disease</th>
+                    <th th:text="#{knowledge.label.crop}">Crop</th>
+                    <th th:text="#{knowledge.label.status}">Status</th>
+                    <th th:text="#{knowledge.label.bangla}">Bangla</th>
+                    <th th:text="#{knowledge.label.updated}">Updated</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="a : ${articles}">
+                    <td class="ps-3" th:text="${a.diseaseNameEn}">Rice blast</td>
+                    <td th:text="${a.crop.name(#locale.language)}">Rice</td>
+                    <td><span class="badge"
+                              th:classappend="${a.status.name() == 'PUBLISHED'} ? 'text-bg-success' : (${a.status.name() == 'DRAFT'} ? 'text-bg-secondary' : 'text-bg-dark')"
+                              th:text="#{'knowledge.status.' + ${a.status}}">Draft</span></td>
+                    <td><i class="bi" th:classappend="${a.fullyTranslated} ? 'bi-check-circle text-success' : 'bi-dash-circle text-muted'"></i></td>
+                    <td class="small" th:text="${#temporals.format(a.updatedAt, 'dd MMM yyyy')}">date</td>
+                    <td class="text-end pe-3 text-nowrap">
+                        <a class="btn btn-sm btn-outline-secondary" th:href="@{/expert/knowledge/{id}/edit(id=${a.id})}"
+                           th:text="#{knowledge.action.edit}">Edit</a>
+                        <!-- One button for each status the article can move to -->
+                        <form class="d-inline" method="post" th:each="s : ${statuses}" th:if="${s != a.status}"
+                              th:action="@{/expert/knowledge/{id}/status(id=${a.id})}">
+                            <input type="hidden" name="status" th:value="${s}">
+                            <button class="btn btn-sm btn-outline-success" type="submit"
+                                    th:text="#{'knowledge.action.to.' + ${s}}">Publish</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
