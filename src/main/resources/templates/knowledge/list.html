@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<!-- VIEW - Feature 16: searchable library of published articles (all logged-in users). -->
+<head th:replace="~{fragments/layout :: head(#{knowledge.page.title})}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container py-4">
+    <div class="d-flex align-items-center flex-wrap gap-2 mb-3">
+        <h1 class="h3 me-auto mb-0"><i class="bi bi-book text-success me-2"></i><span th:text="#{knowledge.page.title}">Disease and treatment library</span></h1>
+        <a sec:authorize="hasRole('EXPERT')" class="btn btn-outline-success btn-sm" th:href="@{/expert/knowledge}">
+            <i class="bi bi-pencil-square me-1"></i><span th:text="#{knowledge.action.manage}">Manage articles</span>
+        </a>
+    </div>
+
+    <form class="row g-2 mb-4" method="get" th:action="@{/knowledge}">
+        <div class="col-12 col-md-4">
+            <select class="form-select" name="cropId">
+                <option value="" th:text="#{knowledge.filter.allCrops}">All crops</option>
+                <option th:each="crop : ${crops}" th:value="${crop.id}"
+                        th:selected="${selectedCropId != null and selectedCropId == crop.id}"
+                        th:text="${crop.name(#locale.language)}">Rice</option>
+            </select>
+        </div>
+        <div class="col-12 col-md-6">
+            <input class="form-control" type="text" name="q" th:value="${query}" maxlength="100"
+                   th:placeholder="#{knowledge.search.placeholder}">
+        </div>
+        <div class="col-12 col-md-2 d-grid">
+            <button class="btn btn-success" type="submit"><i class="bi bi-search me-1"></i><span th:text="#{knowledge.action.search}">Search</span></button>
+        </div>
+    </form>
+
+    <div class="card empty-state" th:if="${articles.isEmpty()}">
+        <i class="bi bi-journal-x"></i><span th:text="#{knowledge.empty}">No articles found.</span>
+    </div>
+
+    <div class="row g-3" th:unless="${articles.isEmpty()}">
+        <div class="col-12 col-md-6 col-lg-4" th:each="a : ${articles}">
+            <article class="card h-100">
+                <div class="card-body">
+                    <span class="badge text-bg-light border mb-2" th:text="${a.crop.name(#locale.language)}">Rice</span>
+                    <h2 class="h5"><a class="text-decoration-none" th:href="@{/knowledge/{id}(id=${a.id})}"
+                                      th:text="${a.diseaseName(#locale.language)}">Rice blast</a></h2>
+                    <p class="small text-muted mb-0"
+                       th:text="${#strings.abbreviate(a.symptoms(#locale.language), 140)}">Symptoms...</p>
+                </div>
+            </article>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
