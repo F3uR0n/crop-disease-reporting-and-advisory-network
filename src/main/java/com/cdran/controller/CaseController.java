@@ -20,7 +20,8 @@ import java.security.Principal;
 
 /**
  * Feature 1 (submit a case) and Feature 4 (track cases).
- * Farmers use /farmer/cases/**, admins get a read-only overview at /admin/cases/**.
+ * Farmers use /farmer/cases/**; admins (/admin/cases/**) and experts (/expert/cases/**) get a read-only
+ * overview with photos. Expert review actions (claim, confirm, correct) come with Feature 6.
  * The URL prefix is protected by SecurityConfig; the ownership check is in CaseService.
  */
 @Controller
@@ -92,6 +93,23 @@ public class CaseController {
         model.addAttribute("prescription", prescriptionService.findForCase(id).orElse(null));
         model.addAttribute("mainStages", CaseStatus.MAIN_STAGES);
         model.addAttribute("backUrl", "/admin/cases");
+        return "cases/detail";
+    }
+
+    // ---------------------------------------------------------------- Expert (read-only until F6)
+    @GetMapping("/expert/cases")
+    public String expertCases(Model model) {
+        model.addAttribute("cases", caseService.listAll());
+        model.addAttribute("baseUrl", "/expert/cases");
+        model.addAttribute("showFarmer", true);
+        return "cases/list";
+    }
+
+    @GetMapping("/expert/cases/{id}")
+    public String expertCase(@PathVariable Long id, Model model) {
+        model.addAttribute("diseaseCase", caseService.getAny(id));
+        model.addAttribute("mainStages", CaseStatus.MAIN_STAGES);
+        model.addAttribute("backUrl", "/expert/cases");
         return "cases/detail";
     }
 
