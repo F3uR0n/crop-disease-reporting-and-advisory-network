@@ -1,0 +1,14 @@
+# Keep the Docker build context small and never copy secrets or local data into the image.
+.git
+.github
+.idea
+.vscode
+*.iml
+target/
+uploads/
+data/
+docs/
+.env
+.env.*
+!.env.example
+*.log
