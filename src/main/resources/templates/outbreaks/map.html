@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Regional Outbreak Map</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* Make the map take up the full height of the screen minus the navbar */
+        #map {
+            height: calc(100vh - 80px); 
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+<!-- Assuming you have a shared navbar fragment, you can include it here -->
+<!-- <div th:replace="~{fragments/layout :: navbar}"></div> -->
+
+<div class="bg-white shadow-sm p-4 flex justify-between items-center">
+    <div>
+        <h1 class="text-2xl font-bold text-gray-800">Regional Outbreak Map</h1>
+        <p class="text-gray-500 text-sm">Live tracking of active disease outbreaks</p>
+    </div>
+    <a href="/analytics/dashboard" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+        Back to Dashboard
+    </a>
+</div>
+
+<!-- The Map Container -->
+<div id="map"></div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script th:inline="javascript">
+    /* 
+     * Thymeleaf will automatically convert the Java List<Outbreak> 
+     * into a JSON array here! 
+     */
+    const outbreaks = /*[[${outbreaks}]]*/ [];
+
+    // Initialize the map and set the view to Bangladesh [Lat, Long] and Zoom Level
+    const map = L.map('map').setView([23.6850, 90.3563], 7);
+
+    // Add the OpenStreetMap tiles
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '© OpenStreetMap contributors'
+    }).addTo(map);
+
+    // Loop through the outbreaks and add markers
+    outbreaks.forEach(function(outbreak) {
+        
+        // Determine marker color based on status
+        let markerColor = 'red';
+        if (outbreak.status === 'RESOLVED') {
+            markerColor = 'green';
+        } else if (outbreak.status === 'MONITORING') {
+            markerColor = 'orange';
+        }
+
+        // Create a custom colored circle marker
+        const marker = L.circleMarker([outbreak.centerLatitude, outbreak.centerLongitude], {
+            color: markerColor,
+            fillColor: markerColor,
+            fillOpacity: 0.5,
+            radius: Math.min(10 + outbreak.confirmedCaseCount, 30) // Radius grows with cases, max 30
+        }).addTo(map);
+
+        // Add a popup with the disease details
+        marker.bindPopup(`
+            <div class="text-center">
+                <strong class="text-lg text-red-600">${outbreak.diseaseName}</strong><br/>
+                <span class="text-sm">Cases: <b>${outbreak.confirmedCaseCount}</b></span><br/>
+                <span class="text-xs uppercase font-bold text-gray-500">${outbreak.status}</span>
+            </div>
+        `);
+    });
+</script>
+
+</body>
+</html>
