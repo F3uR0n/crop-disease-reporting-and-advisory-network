@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<!-- Feature 20: shared header for the four admin moderation pages. Usage: th:replace="~{admin/moderation/tabs :: tabs('flags')}" -->
+<div th:fragment="tabs(active)">
+    <h1 class="h3 mb-3"><i class="bi bi-shield-lock text-success me-2"></i><span th:text="#{moderation.title}">Moderation</span></h1>
+    <ul class="nav nav-tabs mb-3">
+        <li class="nav-item"><a class="nav-link" th:classappend="${active == 'experts'} ? 'active'" th:href="@{/admin/moderation/experts}"><i class="bi bi-person-check me-1"></i><span th:text="#{moderation.tab.experts}">Experts</span></a></li>
+        <li class="nav-item"><a class="nav-link" th:classappend="${active == 'flags'} ? 'active'" th:href="@{/admin/moderation/flags}"><i class="bi bi-flag me-1"></i><span th:text="#{moderation.tab.flags}">Flags</span></a></li>
+        <li class="nav-item"><a class="nav-link" th:classappend="${active == 'duplicates'} ? 'active'" th:href="@{/admin/moderation/duplicates}"><i class="bi bi-files me-1"></i><span th:text="#{moderation.tab.duplicates}">Duplicates</span></a></li>
+        <li class="nav-item"><a class="nav-link" th:classappend="${active == 'log'} ? 'active'" th:href="@{/admin/moderation/log}"><i class="bi bi-journal-text me-1"></i><span th:text="#{moderation.tab.log}">Audit log</span></a></li>
+    </ul>
+    <div class="alert alert-success" th:if="${successMessage}" th:text="#{${successMessage}}">Saved</div>
+    <div class="alert alert-danger" th:if="${errorMessage}" th:text="#{${errorMessage}}">Error</div>
+</div>
+</body>
+</html>

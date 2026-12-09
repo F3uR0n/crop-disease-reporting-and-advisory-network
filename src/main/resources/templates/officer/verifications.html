@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(#{verification.queue.title})}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<!-- Feature 20: field officer's queue of high-risk cases + own verification history. -->
+<main class="container py-4">
+    <h1 class="h3 mb-1"><i class="bi bi-shield-check text-success me-2"></i><span th:text="#{verification.queue.title}">Verify reports</span></h1>
+    <p class="text-muted" th:text="#{verification.queue.rule(${radiusKm})}">High-risk rule</p>
+
+    <div class="alert alert-success" th:if="${successMessage}" th:text="#{${successMessage}}">Saved</div>
+    <div class="alert alert-danger" th:if="${errorMessage}" th:text="#{${errorMessage}}">Error</div>
+
+    <div class="card empty-state mb-4" th:if="${queue.isEmpty()}">
+        <i class="bi bi-check2-circle"></i><span th:text="#{verification.queue.empty}">Nothing to verify.</span>
+    </div>
+
+    <div class="card mb-4" th:unless="${queue.isEmpty()}">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                <tr>
+                    <th class="ps-3">#</th>
+                    <th th:text="#{case.farmer}">Farmer</th>
+                    <th th:text="#{case.field.crop}">Crop</th>
+                    <th th:text="#{case.status}">Status</th>
+                    <th th:text="#{verification.reason}">Why high-risk</th>
+                    <th class="d-none d-md-table-cell" th:text="#{case.submittedAt}">Submitted</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="h : ${queue}" th:with="c=${h.diseaseCase}">
+                    <td class="ps-3 fw-semibold" th:text="${c.id}">1</td>
+                    <td th:text="${c.farmer.fullName}">Rahim</td>
+                    <td th:text="${c.crop.name(#locale.language)}">Rice</td>
+                    <td><span th:replace="~{fragments/layout :: statusBadge(${c.status})}"></span></td>
+                    <td>
+                        <span class="badge text-bg-warning me-1" th:if="${h.nearOutbreak()}"
+                              th:text="#{verification.reason.outbreak(${h.outbreakDisease}, ${h.distanceKm})}">Outbreak</span>
+                        <span class="badge text-bg-danger" th:if="${h.flagged}" th:text="#{verification.reason.flagged}">Flagged</span>
+                    </td>
+                    <td class="d-none d-md-table-cell text-muted small" th:text="${#temporals.format(c.createdAt, 'dd MMM yyyy, HH:mm')}">date</td>
+                    <td class="text-end pe-3">
+                        <a class="btn btn-sm btn-success" th:href="@{/officer/verifications/{id}(id=${c.id})}">
+                            <i class="bi bi-clipboard-check"></i> <span class="d-none d-sm-inline" th:text="#{verification.action.verify}">Verify</span>
+                        </a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <h2 class="h5 mb-3"><i class="bi bi-clock-history text-success me-2"></i><span th:text="#{verification.history.title}">My verifications</span></h2>
+    <div class="card empty-state" th:if="${history.isEmpty()}">
+        <i class="bi bi-inbox"></i><span th:text="#{verification.history.empty}">No verifications yet.</span>
+    </div>
+    <div class="card" th:unless="${history.isEmpty()}">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead class="table-light">
+                <tr>
+                    <th class="ps-3" th:text="#{verification.case}">Case</th>
+                    <th th:text="#{case.field.crop}">Crop</th>
+                    <th th:text="#{verification.result}">Result</th>
+                    <th th:text="#{verification.notes}">Notes</th>
+                    <th th:text="#{verification.verifiedAt}">Verified</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="v : ${history}">
+                    <td class="ps-3 fw-semibold" th:text="${'#' + v.diseaseCase.id}">#1</td>
+                    <td th:text="${v.diseaseCase.crop.name(#locale.language)}">Rice</td>
+                    <td><span class="badge"
+                              th:classappend="${v.result.name() == 'VERIFIED'} ? 'text-bg-success' : (${v.result.name() == 'FAKE'} ? 'text-bg-danger' : 'text-bg-warning')"
+                              th:text="#{'verification.result.' + ${v.result}}">Verified</span></td>
+                    <td class="small" th:text="${v.notes ?: '-'}">notes</td>
+                    <td class="text-muted small" th:text="${#temporals.format(v.verifiedAt, 'dd MMM yyyy, HH:mm')}">date</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

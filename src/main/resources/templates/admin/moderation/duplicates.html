@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(#{moderation.tab.duplicates})}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container py-4">
+    <div th:replace="~{admin/moderation/tabs :: tabs('duplicates')}"></div>
+    <p class="text-muted small" th:text="#{moderation.duplicate.rule}">Rule</p>
+
+    <div class="card empty-state" th:if="${candidates.isEmpty()}">
+        <i class="bi bi-files"></i><span th:text="#{moderation.duplicate.empty}">No duplicates.</span>
+    </div>
+
+    <div class="card" th:unless="${candidates.isEmpty()}">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead class="table-light">
+                <tr>
+                    <th class="ps-3" th:text="#{case.farmer}">Farmer</th>
+                    <th th:text="#{case.field.crop}">Crop</th>
+                    <th th:text="#{moderation.duplicate.original}">Original</th>
+                    <th th:text="#{moderation.duplicate.duplicate}">Duplicate</th>
+                    <th th:text="#{moderation.duplicate.gap}">Gap</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="d : ${candidates}">
+                    <td class="ps-3" th:text="${d.duplicate.farmer.fullName}">Rahim</td>
+                    <td th:text="${d.duplicate.crop.name(#locale.language)}">Rice</td>
+                    <td>
+                        <a target="_blank" th:href="@{/admin/cases/{id}(id=${d.original.id})}" th:text="${'#' + d.original.id}">#1</a>
+                        <span th:replace="~{fragments/layout :: statusBadge(${d.original.status})}"></span>
+                    </td>
+                    <td>
+                        <a target="_blank" th:href="@{/admin/cases/{id}(id=${d.duplicate.id})}" th:text="${'#' + d.duplicate.id}">#2</a>
+                        <span th:replace="~{fragments/layout :: statusBadge(${d.duplicate.status})}"></span>
+                    </td>
+                    <td class="small text-muted" th:text="#{moderation.duplicate.gapValue(${d.hoursApart}, ${d.distanceKm})}">2 h, 0.1 km</td>
+                    <td class="text-end pe-3">
+                        <form method="post" th:action="@{/admin/moderation/duplicates/{id}/reject(id=${d.duplicate.id})}"
+                              th:if="${d.duplicate.status.canMoveTo(T(com.cdran.model.enums.CaseStatus).REJECTED)}">
+                            <input type="hidden" name="originalId" th:value="${d.original.id}">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">
+                                <i class="bi bi-x-octagon me-1"></i><span th:text="#{moderation.duplicate.reject}">Reject duplicate</span>
+                            </button>
+                        </form>
+                        <small class="text-muted" th:unless="${d.duplicate.status.canMoveTo(T(com.cdran.model.enums.CaseStatus).REJECTED)}"
+                               th:text="#{moderation.duplicate.cannotReject}">Already processed</small>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
