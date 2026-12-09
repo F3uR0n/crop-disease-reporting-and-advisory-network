@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(#{moderation.tab.experts})}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container py-4">
+    <div th:replace="~{admin/moderation/tabs :: tabs('experts')}"></div>
+
+    <div class="card empty-state" th:if="${experts.isEmpty()}">
+        <i class="bi bi-person-check"></i><span th:text="#{moderation.expert.empty}">No experts waiting.</span>
+    </div>
+
+    <div class="row g-3" th:unless="${experts.isEmpty()}">
+        <div class="col-12 col-lg-6" th:each="e : ${experts}">
+            <article class="card h-100">
+                <div class="card-body">
+                    <h2 class="h5 mb-1" th:text="${e.fullName}">Name</h2>
+                    <p class="text-muted small mb-2" th:text="|${e.phone} · ${e.email ?: '-'}|">phone</p>
+                    <dl class="row small mb-3">
+                        <dt class="col-5 text-muted fw-normal" th:text="#{moderation.expert.qualification}">Qualification</dt>
+                        <dd class="col-7" th:text="${e.qualification}">MSc</dd>
+                        <dt class="col-5 text-muted fw-normal" th:text="#{moderation.expert.institution}">Institution</dt>
+                        <dd class="col-7" th:text="${e.institution ?: '-'}">BARI</dd>
+                        <dt class="col-5 text-muted fw-normal" th:text="#{moderation.expert.registered}">Registered</dt>
+                        <dd class="col-7 mb-0" th:text="${#temporals.format(e.createdAt, 'dd MMM yyyy, HH:mm')}">date</dd>
+                    </dl>
+                    <form method="post" class="d-flex flex-wrap gap-2" th:action="@{/admin/moderation/experts/{id}/approve(id=${e.id})}">
+                        <input type="text" name="note" maxlength="300" class="form-control form-control-sm"
+                               th:placeholder="#{moderation.note.placeholder}">
+                        <button type="submit" class="btn btn-sm btn-success">
+                            <i class="bi bi-check-lg me-1"></i><span th:text="#{moderation.expert.approve}">Approve</span>
+                        </button>
+                        <button type="submit" class="btn btn-sm btn-outline-danger"
+                                th:formaction="@{/admin/moderation/experts/{id}/reject(id=${e.id})}">
+                            <i class="bi bi-x-lg me-1"></i><span th:text="#{moderation.expert.reject}">Reject</span>
+                        </button>
+                    </form>
+                </div>
+            </article>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

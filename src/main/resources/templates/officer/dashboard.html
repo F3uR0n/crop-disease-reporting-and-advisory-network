@@ -10,7 +10,7 @@
 
     <!-- Placeholder cards: each one becomes a link when its feature is built (see docs/roadmap.md). -->
     <div class="row g-3">
-        <div class="col-12 col-md-6 col-lg-4"><div class="card feature-card"><div class="card-body"><h2 class="h6 card-title">F20 Verify reports in my regions</h2><span class="badge text-bg-secondary">Sprint 4</span></div></div></div>
+        <div class="col-12 col-md-6 col-lg-4"><a class="text-decoration-none" th:href="@{/officer/verifications}"><div class="card feature-card"><div class="card-body"><h2 class="h6 card-title" th:text="#{verification.queue.title}">Verify on-ground reports</h2><span class="badge text-bg-success">F20</span></div></div></a></div>
         <div class="col-12 col-md-6 col-lg-4"><div class="card feature-card"><div class="card-body"><h2 class="h6 card-title">F12 Outbreak map</h2><span class="badge text-bg-secondary">Sprint 3</span></div></div></div>
     </div>
 </main>
