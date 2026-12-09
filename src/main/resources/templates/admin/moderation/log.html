@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(#{moderation.tab.log})}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container py-4">
+    <div th:replace="~{admin/moderation/tabs :: tabs('log')}"></div>
+
+    <div class="card empty-state" th:if="${actions.isEmpty()}">
+        <i class="bi bi-journal"></i><span th:text="#{moderation.log.empty}">No actions yet.</span>
+    </div>
+
+    <div class="card" th:unless="${actions.isEmpty()}">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead class="table-light">
+                <tr>
+                    <th class="ps-3" th:text="#{moderation.log.when}">When</th>
+                    <th th:text="#{moderation.log.admin}">Admin</th>
+                    <th th:text="#{moderation.log.action}">Action</th>
+                    <th th:text="#{moderation.log.target}">Target</th>
+                    <th th:text="#{moderation.log.details}">Details</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="a : ${actions}">
+                    <td class="ps-3 small text-muted" th:text="${#temporals.format(a.createdAt, 'dd MMM yyyy, HH:mm')}">date</td>
+                    <td th:text="${a.admin.fullName}">Admin</td>
+                    <td><span class="badge text-bg-secondary" th:text="#{'moderation.log.action.' + ${a.action}}">action</span></td>
+                    <td><span th:text="#{'moderation.target.' + ${a.targetType}}">Case</span> <span th:text="${'#' + a.targetId}">#1</span></td>
+                    <td class="small" th:text="${a.details ?: '-'}">details</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(#{moderation.tab.flags})}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container py-4">
+    <div th:replace="~{admin/moderation/tabs :: tabs('flags')}"></div>
+    <p class="text-muted small" th:text="#{moderation.flag.help}">What each action does.</p>
+
+    <div class="card empty-state" th:if="${items.isEmpty()}">
+        <i class="bi bi-flag"></i><span th:text="#{moderation.flag.empty}">No open flags.</span>
+    </div>
+
+    <div class="row g-3" th:unless="${items.isEmpty()}">
+        <div class="col-12" th:each="item : ${items}" th:with="f=${item.flag}">
+            <article class="card">
+                <div class="card-body">
+                    <div class="d-flex flex-wrap justify-content-between gap-2 mb-2">
+                        <div>
+                            <span class="badge text-bg-dark me-1" th:text="#{'moderation.target.' + ${f.targetType}}">Case</span>
+                            <a th:if="${item.targetLink}" th:href="@{${item.targetLink}}" target="_blank"
+                               class="fw-semibold text-decoration-none" th:text="${'#' + f.targetId}">#1</a>
+                            <span th:unless="${item.targetLink}" class="fw-semibold" th:text="${'#' + f.targetId}">#1</span>
+                        </div>
+                        <small class="text-muted"
+                               th:text="#{moderation.flag.reportedBy(${item.reporterName}, ${#temporals.format(f.createdAt, 'dd MMM yyyy, HH:mm')})}">by</small>
+                    </div>
+                    <p class="mb-3" th:text="${f.reason}">reason</p>
+                    <form method="post" class="d-flex flex-wrap gap-2" th:action="@{/admin/moderation/flags/{id}/action(id=${f.id})}">
+                        <input type="text" name="note" maxlength="300" class="form-control form-control-sm"
+                               th:placeholder="#{moderation.note.placeholder}">
+                        <button type="submit" class="btn btn-sm btn-danger">
+                            <i class="bi bi-hammer me-1"></i><span th:text="#{'moderation.flag.action.' + ${f.targetType}}">Act</span>
+                        </button>
+                        <button type="submit" class="btn btn-sm btn-outline-secondary"
+                                th:formaction="@{/admin/moderation/flags/{id}/dismiss(id=${f.id})}">
+                            <i class="bi bi-x-circle me-1"></i><span th:text="#{moderation.flag.dismiss}">Dismiss</span>
+                        </button>
+                    </form>
+                </div>
+            </article>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
