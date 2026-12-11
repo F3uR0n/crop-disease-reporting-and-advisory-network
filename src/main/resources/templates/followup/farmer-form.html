@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(#{followup.page.title})}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container py-4">
+    <a class="small text-decoration-none" th:href="@{/farmer/cases/{id}(id=${diseaseCase.id})}">
+        <i class="bi bi-arrow-left me-1"></i><span th:text="#{case.back}">Back to case</span>
+    </a>
+    <h1 class="h3 mt-2" th:text="#{followup.page.title}">Follow-up and recovery check</h1>
+    <p class="text-muted" th:text="|#{case.detail.title} #${diseaseCase.id} · ${diseaseCase.crop.name(#locale.language)}|">
+        Case details
+    </p>
+
+    <div th:if="${successMessage}" class="alert alert-success" th:text="#{${successMessage}}">Saved</div>
+    <div class="alert alert-danger" th:if="${errorMessage}" th:text="#{${errorMessage}}">Unable to submit</div>
+    <div class="alert alert-info" th:unless="${hasPrescription}" th:text="#{followup.treatmentRequired}">
+        Follow-up updates become available after an expert prescribes treatment.
+    </div>
+
+    <form th:if="${hasPrescription}" method="post"
+          th:action="@{/farmer/cases/{id}/follow-ups(id=${diseaseCase.id})}" th:object="${form}" class="card mb-4">
+        <div class="card-body">
+            <p class="text-muted" th:text="#{followup.form.hint}">
+                Share how the crop is responding to the expert's prescribed treatment.
+            </p>
+            <div class="mb-3">
+                <label class="form-label" for="recoveryOutcome" th:text="#{followup.label.outcome}">Recovery status</label>
+                <select class="form-select" id="recoveryOutcome" th:field="*{recoveryOutcome}" required>
+                    <option value="" th:text="#{case.field.choose}">Choose...</option>
+                    <option th:each="outcome : ${recoveryOutcomes}" th:value="${outcome}"
+                            th:text="#{'followup.outcome.' + ${outcome}}">Improving</option>
+                </select>
+                <div class="invalid-feedback d-block" th:errors="*{recoveryOutcome}"></div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="farmerNotes" th:text="#{followup.label.notes}">What changed?</label>
+                <textarea class="form-control" id="farmerNotes" rows="4" th:field="*{farmerNotes}"
+                          maxlength="1000" required></textarea>
+                <div class="invalid-feedback d-block" th:errors="*{farmerNotes}"></div>
+            </div>
+        </div>
+        <div class="card-footer text-end">
+            <button type="submit" class="btn btn-success" th:text="#{followup.action.submit}">Submit update</button>
+        </div>
+    </form>
+
+    <section class="card">
+        <div class="card-body">
+            <h2 class="h5 mb-3" th:text="#{followup.history.title}">Update history</h2>
+            <div class="text-muted" th:if="${followUps.isEmpty()}" th:text="#{followup.history.empty}">
+                No recovery updates submitted yet.
+            </div>
+            <div class="list-group list-group-flush" th:unless="${followUps.isEmpty()}">
+                <article class="list-group-item px-0" th:each="check : ${followUps}">
+                    <div class="d-flex flex-wrap gap-2 align-items-center">
+                        <strong th:text="#{'followup.outcome.' + ${check.recoveryOutcome}}">Improving</strong>
+                        <span class="badge text-bg-secondary"
+                              th:text="${check.isReviewed()} ? #{followup.status.reviewed} : #{followup.status.pending}">
+                            Awaiting expert review
+                        </span>
+                        <small class="text-muted ms-auto"
+                               th:text="${#temporals.format(check.createdAt, 'dd MMM yyyy, HH:mm')}">date</small>
+                    </div>
+                    <p class="mb-1 mt-2" th:text="${check.farmerNotes}">Farmer update</p>
+                    <div class="small text-success" th:if="${check.recoveryConfirmed}"
+                         th:text="#{followup.recovery.confirmed}">Recovery confirmed by an expert.</div>
+                    <div class="small mt-2" th:if="${check.expertNotes}">
+                        <strong th:text="#{followup.expertNotes}">Expert response</strong>
+                        <span th:text="${check.expertNotes}">Review note</span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

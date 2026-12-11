@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head th:replace="~{fragments/layout :: head(#{case.detail.title})}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
@@ -115,6 +115,41 @@
                th:href="@{/knowledge/{id}(id=${knowledgeArticle.id})}">
                 <i class="bi bi-book me-1"></i><span th:text="#{knowledge.action.learnMore}">Learn more about this disease</span>
             </a>
+        </div>
+    </section>
+
+    <section class="card mt-4" th:if="${caseFollowUps != null}">
+        <div class="card-body">
+            <div class="d-flex align-items-center gap-3 mb-3 flex-wrap">
+                <h2 class="h5 mb-0 me-auto" th:text="#{followup.section.title}">Follow-up and recovery checks</h2>
+                <a class="btn btn-sm btn-outline-success" sec:authorize="hasRole('FARMER')"
+                   th:if="${prescription != null}" th:href="@{/farmer/cases/{id}/follow-ups(id=${c.id})}"
+                   th:text="#{followup.action.update}">Submit an update</a>
+            </div>
+            <p class="text-muted" th:if="${prescription == null}" th:text="#{followup.treatmentRequired}">
+                Follow-up updates become available after an expert prescribes treatment.
+            </p>
+            <div class="alert alert-light border mb-0" th:if="${caseFollowUps.isEmpty() and prescription != null}"
+                 th:text="#{followup.history.empty}">No recovery updates submitted yet.</div>
+            <div class="list-group list-group-flush" th:unless="${caseFollowUps.isEmpty()}">
+                <article class="list-group-item px-0" th:each="check : ${caseFollowUps}">
+                    <div class="d-flex flex-wrap gap-2 align-items-center">
+                        <strong th:text="#{'followup.outcome.' + ${check.recoveryOutcome}}">Improving</strong>
+                        <span class="badge text-bg-secondary" th:text="${check.isReviewed()} ? #{followup.status.reviewed} : #{followup.status.pending}">
+                            Awaiting expert review
+                        </span>
+                        <small class="text-muted ms-auto"
+                               th:text="${#temporals.format(check.createdAt, 'dd MMM yyyy, HH:mm')}">date</small>
+                    </div>
+                    <p class="mb-1 mt-2" th:text="${check.farmerNotes}">Farmer update</p>
+                    <div class="small text-success" th:if="${check.recoveryConfirmed}"
+                         th:text="#{followup.recovery.confirmed}">Recovery confirmed by an expert.</div>
+                    <div class="small mt-2" th:if="${check.expertNotes}">
+                        <strong th:text="#{followup.expertNotes}">Expert response</strong>
+                        <span th:text="${check.expertNotes}">Review note</span>
+                    </div>
+                </article>
+            </div>
         </div>
     </section>
 </main>
