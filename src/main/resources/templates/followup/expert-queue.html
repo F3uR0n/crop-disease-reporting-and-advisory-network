@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(#{followup.expert.title})}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container py-4">
+    <h1 class="h3 mb-3" th:text="#{followup.expert.title}">Farmer follow-up updates</h1>
+    <div th:if="${successMessage}" class="alert alert-success" th:text="#{${successMessage}}">Saved</div>
+    <div class="alert alert-danger" th:if="${errorMessage}" th:text="#{${errorMessage}}">Unable to review</div>
+    <div class="card empty-state" th:if="${followUps.isEmpty()}">
+        <i class="bi bi-inbox"></i><span th:text="#{followup.expert.empty}">No follow-up reports yet.</span>
+    </div>
+    <div class="row g-3" th:unless="${followUps.isEmpty()}">
+        <div class="col-12" th:each="check : ${followUps}">
+            <article class="card">
+                <div class="card-body">
+                    <div class="d-flex flex-wrap gap-2 align-items-center">
+                        <h2 class="h5 mb-0" th:text="|#{case.detail.title} #${check.diseaseCase.id} · ${check.diseaseCase.crop.name(#locale.language)}|">
+                            Case details
+                        </h2>
+                        <span class="badge text-bg-secondary"
+                              th:text="${check.isReviewed()} ? #{followup.status.reviewed} : #{followup.status.pending}">
+                            Awaiting expert review
+                        </span>
+                        <small class="text-muted ms-auto"
+                               th:text="${#temporals.format(check.createdAt, 'dd MMM yyyy, HH:mm')}">date</small>
+                    </div>
+                    <p class="mb-1 mt-3">
+                        <strong th:text="#{case.farmer}">Farmer</strong>:
+                        <span th:text="${check.diseaseCase.farmer.fullName}">Farmer name</span>
+                    </p>
+                    <p class="mb-1">
+                        <strong th:text="#{followup.label.outcome}">Recovery status</strong>:
+                        <span th:text="#{'followup.outcome.' + ${check.recoveryOutcome}}">Improving</span>
+                    </p>
+                    <p class="mb-3" th:text="${check.farmerNotes}">Farmer update</p>
+
+                    <div th:if="${check.isReviewed()}">
+                        <div class="small text-success" th:if="${check.recoveryConfirmed}"
+                             th:text="#{followup.recovery.confirmed}">Recovery confirmed.</div>
+                        <p class="small mb-0" th:if="${check.expertNotes}">
+                            <strong th:text="#{followup.expertNotes}">Expert response</strong>
+                            <span th:text="${check.expertNotes}">Review note</span>
+                        </p>
+                    </div>
+                    <form th:unless="${check.isReviewed()}" method="post"
+                          th:action="@{/expert/follow-ups/{id}/review(id=${check.id})}"
+                          th:object="${reviewForm}" class="border-top pt-3 mt-3">
+                        <div class="form-check mb-3" th:if="${check.recoveryOutcome.name() == 'RECOVERED'}">
+                            <input class="form-check-input" type="checkbox" value="true"
+                                   th:id="|confirmRecovery-${check.id}|" th:field="*{recoveryConfirmed}">
+                            <label class="form-check-label" th:for="|confirmRecovery-${check.id}|"
+                                   th:text="#{followup.review.confirmRecovery}">
+                                Confirm the farmer's recovery report
+                            </label>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" th:for="|expertNotes-${check.id}|"
+                                   th:text="#{followup.expertNotes}">Expert response</label>
+                            <textarea class="form-control" rows="2" maxlength="1000"
+                                      th:id="|expertNotes-${check.id}|" th:field="*{expertNotes}"></textarea>
+                            <div class="invalid-feedback d-block" th:errors="*{expertNotes}"></div>
+                        </div>
+                        <button type="submit" class="btn btn-success btn-sm" th:text="#{followup.review.submit}">
+                            Save review
+                        </button>
+                    </form>
+                </div>
+            </article>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

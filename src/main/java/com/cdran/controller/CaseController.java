@@ -6,6 +6,7 @@ import com.cdran.model.entity.DiseaseCase;
 import com.cdran.model.entity.TreatmentPrescription;
 import com.cdran.model.enums.CaseStatus;
 import com.cdran.model.enums.GrowthStage;
+import com.cdran.service.CaseFollowUpService;
 import com.cdran.service.CaseService;
 import com.cdran.service.KnowledgeBaseService;
 import com.cdran.service.TreatmentPrescriptionService;
@@ -32,12 +33,14 @@ public class CaseController {
     private final CaseService caseService;
     private final TreatmentPrescriptionService prescriptionService;
     private final KnowledgeBaseService knowledgeBaseService;
+    private final CaseFollowUpService followUpService;
 
     public CaseController(CaseService caseService, TreatmentPrescriptionService prescriptionService,
-                          KnowledgeBaseService knowledgeBaseService) {
+                          KnowledgeBaseService knowledgeBaseService, CaseFollowUpService followUpService) {
         this.caseService = caseService;
         this.prescriptionService = prescriptionService;
         this.knowledgeBaseService = knowledgeBaseService;
+        this.followUpService = followUpService;
     }
 
     // ---------------------------------------------------------------- Farmer
@@ -77,6 +80,7 @@ public class CaseController {
     public String myCase(@PathVariable Long id, Principal principal, Model model) {
         model.addAttribute("diseaseCase", caseService.getForFarmer(id, principal.getName()));
         addPrescription(model, id);
+        model.addAttribute("caseFollowUps", followUpService.listForFarmer(id, principal.getName()));
         model.addAttribute("mainStages", CaseStatus.MAIN_STAGES);
         model.addAttribute("backUrl", "/farmer/cases");
         return "cases/detail";
