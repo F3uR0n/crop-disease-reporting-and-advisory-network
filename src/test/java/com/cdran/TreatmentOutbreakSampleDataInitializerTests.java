@@ -18,7 +18,9 @@ import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-@SpringBootTest(properties = "app.h2.demo-data.enabled=true")
+@SpringBootTest(properties = {
+        "app.h2.demo-data.enabled=true",
+        "spring.datasource.url=jdbc:h2:mem:treatment_outbreak_sample_test;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1"})
 @ActiveProfiles("h2")
 class TreatmentOutbreakSampleDataInitializerTests {
 
