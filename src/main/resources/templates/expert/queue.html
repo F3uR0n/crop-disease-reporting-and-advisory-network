@@ -1,0 +1,53 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::section})}">
+<head>
+    <title th:text="#{expert.queue.title}">Expert Review Queue</title>
+</head>
+<body>
+<section>
+    <h1 th:text="#{expert.queue.title}">Expert Review Queue</h1>
+
+    <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+
+    <p th:if="${#lists.isEmpty(queueCases)}" th:text="#{expert.queue.empty}">
+        No cases are currently waiting in the review queue.
+    </p>
+
+    <table th:unless="${#lists.isEmpty(queueCases)}" class="table">
+        <thead>
+        <tr>
+            <th>#</th>
+            <th th:text="#{expert.queue.crop}">Crop</th>
+            <th th:text="#{expert.queue.status}">Status</th>
+            <th th:text="#{expert.queue.actions}">Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="c : ${queueCases}">
+            <td th:text="${c.id}">1</td>
+            <td th:text="${c.crop != null ? c.crop.name : '-'}">Rice</td>
+            <td th:text="${c.status}">SUBMITTED</td>
+            <td>
+                <a th:href="@{/cases/{id}(id=${c.id})}" th:text="#{expert.queue.openCase}">Open Case</a>
+
+                <form th:action="@{/expert/queue/{id}/claim(id=${c.id})}" method="post" style="display:inline;">
+                    <button type="submit" th:text="#{expert.queue.claim}">Claim Case</button>
+                </form>
+
+                <form th:action="@{/expert/queue/{id}/review(id=${c.id})}" method="post" style="display:inline;">
+                    <select name="decision" aria-label="Review Decision">
+                        <option th:each="d : ${decisions}" th:value="${d}" th:text="${d}">CONFIRMED</option>
+                    </select>
+                    <input type="text" name="correctedLabel" placeholder="Corrected label (if CORRECTED)"/>
+                    <input type="text" name="notes" placeholder="Review notes"/>
+                    <button type="submit" th:text="#{expert.queue.submitReview}">Save Review</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</section>
+</body>
+</html>
