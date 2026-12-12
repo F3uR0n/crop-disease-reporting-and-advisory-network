@@ -2,9 +2,7 @@ package com.cdran.controller;
 
 import com.cdran.model.entity.Expert;
 import com.cdran.model.entity.User;
-import com.cdran.model.enums.Role;
 import com.cdran.model.enums.ReviewDecision;
-import com.cdran.repository.ExpertRepository;
 import com.cdran.repository.UserRepository;
 import com.cdran.service.ExpertReviewQueueService;
 import org.springframework.stereotype.Controller;
@@ -23,14 +21,11 @@ import java.security.Principal;
 public class ExpertReviewQueueController {
 
     private final ExpertReviewQueueService expertReviewQueueService;
-    private final ExpertRepository expertRepository;
     private final UserRepository userRepository;
 
     public ExpertReviewQueueController(ExpertReviewQueueService expertReviewQueueService,
-                                       ExpertRepository expertRepository,
                                        UserRepository userRepository) {
         this.expertReviewQueueService = expertReviewQueueService;
-        this.expertRepository = expertRepository;
         this.userRepository = userRepository;
     }
 
@@ -71,10 +66,9 @@ public class ExpertReviewQueueController {
         }
         User user = userRepository.findByPhone(principal.getName())
                 .orElseThrow(() -> new IllegalStateException("Authenticated user not found."));
-        if (user.getRole() != Role.EXPERT && user.getRole() != Role.ADMIN) {
-            throw new IllegalStateException("Expert or admin role is required.");
+        if (user instanceof Expert expert) {
+            return expert;
         }
-        return expertRepository.findById(user.getId())
-                .orElseThrow(() -> new IllegalStateException("Expert record not found for user #" + user.getId()));
+        throw new IllegalStateException("Expert role is required.");
     }
 }
