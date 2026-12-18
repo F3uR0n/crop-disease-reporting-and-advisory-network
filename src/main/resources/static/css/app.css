@@ -260,3 +260,74 @@ body {
     display: block;
     margin-bottom: .5rem;
 }
+
+/* ---------- AI crop assistant (Feature 21) ---------- */
+.chat-thread {
+    display: flex;
+    flex-direction: column;
+    gap: .9rem;
+    max-height: 65vh;
+    overflow-y: auto;
+}
+
+.chat-row {
+    display: flex;
+    gap: .5rem;
+    align-items: flex-end;
+}
+
+.chat-row.user {
+    flex-direction: row-reverse;
+}
+
+.chat-avatar {
+    flex: 0 0 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--app-green-light);
+    color: var(--app-green-dark);
+}
+
+.chat-row.user .chat-avatar {
+    background: var(--app-green);
+    color: #fff;
+}
+
+.chat-bubble {
+    max-width: min(80%, 40rem);
+    padding: .6rem .85rem;
+    border-radius: 1rem;
+    background: #f1f3f2;
+    border-bottom-left-radius: .25rem;
+}
+
+.chat-row.user .chat-bubble {
+    background: var(--app-green);
+    color: #fff;
+    border-bottom-left-radius: 1rem;
+    border-bottom-right-radius: .25rem;
+}
+
+.chat-text {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.chat-time {
+    display: block;
+    text-align: right;
+    font-size: .7rem;
+    opacity: .7;
+    margin-top: .2rem;
+}
+
+.chat-photo {
+    display: block;
+    max-width: 100%;
+    max-height: 220px;
+    border-radius: .6rem;
+    margin-bottom: .4rem;
+}
