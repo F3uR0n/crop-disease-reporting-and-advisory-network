@@ -23,6 +23,10 @@ WHERE case_id IN (SELECT dc.id FROM disease_cases dc JOIN users u ON u.id = dc.f
 DELETE FROM disease_cases
 WHERE farmer_id IN (SELECT id FROM users WHERE phone LIKE '019000000__');
 
+-- Chatbot conversations (Feature 21); chat_messages are removed by ON DELETE CASCADE.
+DELETE FROM chat_sessions
+WHERE user_id IN (SELECT id FROM users WHERE phone LIKE '019000000__');
+
 DELETE FROM farmers        WHERE id IN (SELECT id FROM users WHERE phone LIKE '019000000__');
 DELETE FROM experts        WHERE id IN (SELECT id FROM users WHERE phone LIKE '019000000__');
 DELETE FROM field_officers WHERE id IN (SELECT id FROM users WHERE phone LIKE '019000000__');

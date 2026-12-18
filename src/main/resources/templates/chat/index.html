@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(#{chat.page.title})}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container py-4">
+    <div class="page-header mb-4">
+        <h1 class="h4 mb-1"><i class="bi bi-robot text-success me-2"></i><span th:text="#{chat.page.title}">AI crop assistant</span></h1>
+        <p class="text-muted mb-0 small" th:text="#{chat.page.subtitle}">Ask about your crops in English or Bangla. You can also send a photo.</p>
+    </div>
+
+    <div class="alert alert-warning" th:unless="${assistantAvailable}">
+        <i class="bi bi-exclamation-triangle me-1"></i><span th:text="#{chat.error.notConfigured}">The assistant is not available right now.</span>
+    </div>
+
+    <div class="row g-4">
+        <!-- Step 1 of every conversation: the bot asks which language to use -->
+        <div class="col-12 col-lg-7">
+            <div class="card">
+                <div class="card-body">
+                    <div class="chat-thread">
+                        <div class="chat-row bot">
+                            <div class="chat-avatar"><i class="bi bi-robot"></i></div>
+                            <div class="chat-bubble">
+                                <p class="mb-1">Hello! Which language would you like to talk in?</p>
+                                <p class="mb-0">আসসালামু আলাইকুম! আপনি কোন ভাষায় কথা বলতে চান?</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2 justify-content-end mt-3">
+                        <form th:each="lang : ${languages}" method="post" th:action="@{/chat/sessions}">
+                            <input type="hidden" name="language" th:value="${lang}">
+                            <button type="submit" class="btn btn-success" th:disabled="${!assistantAvailable}">
+                                <i class="bi bi-translate me-1"></i><span th:text="#{'chat.language.' + ${lang}}">English</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Earlier conversations -->
+        <div class="col-12 col-lg-5">
+            <div class="card">
+                <div class="card-body">
+                    <h2 class="h6 mb-3"><i class="bi bi-clock-history text-success me-2"></i><span th:text="#{chat.history.title}">Earlier conversations</span></h2>
+                    <p class="text-muted small mb-0" th:if="${sessions.isEmpty()}" th:text="#{chat.history.empty}">No conversations yet.</p>
+                    <div class="list-group list-group-flush" th:unless="${sessions.isEmpty()}">
+                        <a class="list-group-item list-group-item-action px-0 d-flex justify-content-between align-items-center gap-2"
+                           th:each="s : ${sessions}" th:href="@{/chat/sessions/{id}(id=${s.id})}">
+                            <span class="text-truncate">
+                                <span th:text="${s.title} ?: #{chat.history.untitled}">Question</span>
+                                <small class="text-muted d-block" th:text="${#temporals.format(s.lastMessageAt, 'dd MMM yyyy, HH:mm')}">date</small>
+                            </span>
+                            <span class="badge text-bg-light border" th:text="#{'chat.language.' + ${s.language}}">English</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
