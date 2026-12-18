@@ -6,10 +6,12 @@
     <nav th:replace="~{fragments/layout :: navbar}"></nav>
     <footer th:replace="~{fragments/layout :: footer}"></footer>
   Views only display data from the Model; no business logic here.
+  "currentPath" (NavigationAdvice) is only used to highlight the active menu item.
 -->
 <head th:fragment="head(title)">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#145c32">
     <title th:text="${title} + ' | ' + #{app.name}">Page</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
@@ -17,83 +19,80 @@
 </head>
 <body>
 
-<nav th:fragment="navbar" class="navbar navbar-expand-md navbar-dark app-navbar sticky-top shadow-sm">
-    <div class="container">
-        <a class="navbar-brand fw-semibold" th:href="@{/}">
-            <i class="bi bi-flower1 me-1"></i><span th:text="#{app.name}">App</span>
-        </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="nav">
-            <ul class="navbar-nav me-auto">
-                <li class="nav-item" sec:authorize="isAuthenticated()">
-                    <a class="nav-link" th:href="@{/dashboard}"><i class="bi bi-speedometer2 me-1"></i><span th:text="#{nav.dashboard}">Dashboard</span></a>
-                </li>
-                <li class="nav-item" sec:authorize="isAuthenticated()">
-                    <a class="nav-link" th:href="@{/advisory/forecasts}"><i class="bi bi-cloud-sun me-1"></i>Seasonal Forecasts
+<header th:fragment="navbar" class="app-header sticky-top">
+    <!-- Top bar: brand, language, notifications, account -->
+    <div class="app-topbar">
+        <div class="container-xl d-flex align-items-center gap-2">
+            <a class="app-brand" th:href="@{/}">
+                <span class="app-brand-mark"><i class="bi bi-flower1"></i></span>
+                <span class="app-brand-name" th:text="#{app.name}">App</span>
+            </a>
+
+            <div class="ms-auto d-flex align-items-center gap-2">
+                <div class="app-lang" role="group" aria-label="Language">
+                    <a th:href="@{''(lang='en')}" th:classappend="${#locale.language != 'bn'} ? 'active'">EN</a>
+                    <a th:href="@{''(lang='bn')}" th:classappend="${#locale.language == 'bn'} ? 'active'">বাংলা</a>
+                </div>
+
+                <a sec:authorize="isAuthenticated()" class="app-icon-btn position-relative"
+                   th:href="@{/notifications}" th:title="#{nav.notifications}">
+                    <i class="bi bi-bell"></i>
+                    <span class="visually-hidden" th:text="#{nav.notifications}">Notifications</span>
+                    <span class="app-bell-badge" th:if="${unreadCount != null and unreadCount > 0}"
+                          th:text="${unreadCount}">1</span>
                 </a>
-                </li>
-                <li class="nav-item" sec:authorize="isAuthenticated()">
-                    <a class="nav-link" th:href="@{/outbreaks}"><i class="bi bi-exclamation-triangle me-1"></i><span th:text="#{nav.outbreaks}">Outbreak alerts</span></a>
-                </li>
-                <li class="nav-item" sec:authorize="isAuthenticated()">
-                    <a class="nav-link" th:href="@{/knowledge}"><i class="bi bi-book me-1"></i><span th:text="#{nav.knowledge}">Knowledge base</span></a>
-                </li>
-                <li class="nav-item" sec:authorize="hasRole('EXPERT')">
-                    <a class="nav-link" th:href="@{/expert/treatments}"><i class="bi bi-prescription2 me-1"></i><span th:text="#{nav.treatments}">Treatment plans</span></a>
-                </li>
-                <li class="nav-item" sec:authorize="hasRole('EXPERT')">
-                    <a class="nav-link" th:href="@{/expert/follow-ups}"><i class="bi bi-clipboard2-pulse me-1"></i><span th:text="#{nav.followUps}">Follow-up checks</span></a>
-                </li>
-                <li class="nav-item" sec:authorize="hasRole('FARMER')">
-                    <a class="nav-link" th:href="@{/farmer/cases}"><i class="bi bi-folder2-open me-1"></i><span th:text="#{nav.myCases}">My cases</span></a>
-                </li>
-                <li class="nav-item" sec:authorize="hasRole('FARMER')">
-                    <a class="nav-link" th:href="@{/farmer/cases/new}"><i class="bi bi-camera me-1"></i><span th:text="#{nav.reportCase}">Report a problem</span></a>
-                </li>
-                <li class="nav-item" sec:authorize="hasAnyRole('FARMER','FIELD_OFFICER')">
-                    <a class="nav-link" th:href="@{/chat}"><i class="bi bi-robot me-1"></i><span th:text="#{nav.chat}">AI assistant</span></a>
-                </li>
-                <li class="nav-item" sec:authorize="hasRole('EXPERT')">
-                    <a class="nav-link" th:href="@{/expert/cases}"><i class="bi bi-list-check me-1"></i><span th:text="#{nav.allCases}">All cases</span></a>
-                </li>
-                <li class="nav-item" sec:authorize="hasRole('ADMIN')">
-                    <a class="nav-link" th:href="@{/admin/cases}"><i class="bi bi-list-check me-1"></i><span th:text="#{nav.allCases}">All cases</span></a>
-                </li>
-            </ul>
-            <ul class="navbar-nav align-items-md-center">
-                <li class="nav-item" sec:authorize="isAuthenticated()">
-                    <a class="nav-link position-relative me-md-2" th:href="@{/notifications}" th:title="#{nav.notifications}">
-                        <i class="bi bi-bell fs-5"></i>
-                        <span class="d-md-none ms-1" th:text="#{nav.notifications}">Notifications</span>
-                        <span class="badge rounded-pill text-bg-danger bell-badge"
-                              th:if="${unreadCount != null and unreadCount > 0}" th:text="${unreadCount}">1</span>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <div class="btn-group btn-group-sm my-2 my-md-0" role="group">
-                        <a class="btn btn-outline-light" th:href="@{''(lang='en')}">EN</a>
-                        <a class="btn btn-outline-light" th:href="@{''(lang='bn')}">বাংলা</a>
-                    </div>
-                </li>
-                <li class="nav-item" sec:authorize="!isAuthenticated()">
-                    <a class="nav-link ms-md-2" th:href="@{/login}" th:text="#{nav.login}">Login</a>
-                </li>
-                <li class="nav-item" sec:authorize="!isAuthenticated()">
-                    <a class="nav-link" th:href="@{/register}" th:text="#{nav.register}">Register</a>
-                </li>
-                <li class="nav-item" sec:authorize="isAuthenticated()">
-                    <form th:action="@{/logout}" method="post" class="d-inline">
-                        <button type="submit" class="btn btn-light btn-sm ms-md-2">
-                            <i class="bi bi-box-arrow-right me-1"></i><span th:text="#{nav.logout}">Logout</span>
-                        </button>
-                    </form>
-                </li>
-            </ul>
+
+                <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post" class="m-0">
+                    <button type="submit" class="app-topbar-btn" th:title="#{nav.logout}">
+                        <i class="bi bi-box-arrow-right"></i><span class="d-none d-sm-inline ms-1" th:text="#{nav.logout}">Logout</span>
+                    </button>
+                </form>
+
+                <th:block sec:authorize="!isAuthenticated()">
+                    <a class="app-topbar-link" th:href="@{/login}" th:text="#{nav.login}">Login</a>
+                    <a class="app-topbar-btn app-topbar-btn-light" th:href="@{/register}" th:text="#{nav.register}">Register</a>
+                </th:block>
+            </div>
         </div>
     </div>
-</nav>
+
+    <!-- Section menu (scrolls sideways on small screens) -->
+    <nav class="app-nav" sec:authorize="isAuthenticated()" th:with="p=${currentPath ?: ''}">
+        <div class="container-xl">
+            <ul class="app-nav-list">
+                <li th:replace="~{fragments/layout :: navItem('/dashboard', 'bi-speedometer2', 'nav.dashboard', ${#strings.endsWith(p, '/dashboard')})}"></li>
+                <li th:replace="~{fragments/layout :: navItem('/advisory/forecasts', 'bi-cloud-sun', 'nav.forecasts', ${#strings.startsWith(p, '/advisory/forecasts')})}"></li>
+                <li th:replace="~{fragments/layout :: navItem('/outbreaks', 'bi-exclamation-triangle', 'nav.outbreaks', ${#strings.startsWith(p, '/outbreaks')})}"></li>
+                <li th:replace="~{fragments/layout :: navItem('/knowledge', 'bi-book', 'nav.knowledge', ${#strings.startsWith(p, '/knowledge') or #strings.startsWith(p, '/expert/knowledge')})}"></li>
+                <th:block sec:authorize="hasRole('EXPERT')">
+                    <li th:replace="~{fragments/layout :: navItem('/expert/treatments', 'bi-prescription2', 'nav.treatments', ${#strings.startsWith(p, '/expert/treatments')})}"></li>
+                    <li th:replace="~{fragments/layout :: navItem('/expert/follow-ups', 'bi-clipboard2-pulse', 'nav.followUps', ${#strings.startsWith(p, '/expert/follow-ups')})}"></li>
+                </th:block>
+                <th:block sec:authorize="hasRole('FARMER')">
+                    <li th:replace="~{fragments/layout :: navItem('/farmer/cases', 'bi-folder2-open', 'nav.myCases', ${#strings.startsWith(p, '/farmer/cases') and p != '/farmer/cases/new'})}"></li>
+                    <li th:replace="~{fragments/layout :: navItem('/farmer/cases/new', 'bi-camera', 'nav.reportCase', ${p == '/farmer/cases/new'})}"></li>
+                </th:block>
+                <th:block sec:authorize="hasAnyRole('FARMER','FIELD_OFFICER')">
+                    <li th:replace="~{fragments/layout :: navItem('/chat', 'bi-robot', 'nav.chat', ${#strings.startsWith(p, '/chat')})}"></li>
+                </th:block>
+                <th:block sec:authorize="hasRole('EXPERT')">
+                    <li th:replace="~{fragments/layout :: navItem('/expert/cases', 'bi-list-check', 'nav.allCases', ${#strings.startsWith(p, '/expert/cases')})}"></li>
+                </th:block>
+                <th:block sec:authorize="hasRole('ADMIN')">
+                    <li th:replace="~{fragments/layout :: navItem('/admin/cases', 'bi-list-check', 'nav.allCases', ${#strings.startsWith(p, '/admin/cases')})}"></li>
+                </th:block>
+            </ul>
+        </div>
+    </nav>
+</header>
+
+<!-- One menu entry. active = true when the user is on that section. -->
+<li th:fragment="navItem(href, icon, labelKey, active)" class="app-nav-item">
+    <a class="app-nav-link" th:classappend="${active} ? 'active'" th:href="@{${href}}"
+       th:attr="aria-current=${active} ? 'page'">
+        <i class="bi" th:classappend="${icon}"></i><span th:text="#{${labelKey}}">Item</span>
+    </a>
+</li>
 
 <!-- Coloured badge with icon + translated status name. Usage: th:replace="~{fragments/layout :: statusBadge(${c.status})}" -->
 <span th:fragment="statusBadge(status)" class="badge status-badge" th:classappend="|status-${status}|">
@@ -108,8 +107,10 @@
         : (${status.name() == 'RESOLVED'} ? 'bi-check-circle'
         : (${status.name() == 'REJECTED'} ? 'bi-x-circle' : 'bi-archive'))))"></i>
 
-<footer th:fragment="footer" class="app-footer text-center text-muted small py-4 mt-4">
-    <span th:text="#{app.footer}">footer</span>
+<footer th:fragment="footer" class="app-footer">
+    <div class="container-xl text-center">
+        <i class="bi bi-flower1 me-1"></i><span th:text="#{app.footer}">footer</span>
+    </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </footer>
 

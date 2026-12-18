@@ -1,56 +1,54 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>Preventive Advisory</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-gray-50 p-8">
+<head th:replace="~{fragments/layout :: head('Preventive Advisory')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
 
-<div class="max-w-xl mx-auto bg-white p-6 rounded-lg shadow-md">
-    <h1 class="text-2xl font-bold text-gray-800 mb-6">Preventive Advisory Engine</h1>
-    <p class="text-gray-600 mb-4">Get proactive advice based on your crop, stage, and season.</p>
+<main class="container py-4" style="max-width: 640px">
+    <h1 class="h4 mb-1"><i class="bi bi-lightbulb text-success me-2"></i>Preventive Advisory Engine</h1>
+    <p class="page-subtitle mb-3">Get proactive advice based on your crop, stage, and season.</p>
 
-    <form th:action="@{/advisory}" th:object="${form}" method="post" class="space-y-4">
-        
-        <div>
-            <label class="block text-sm font-medium text-gray-700">Crop Type</label>
-            <select th:field="*{cropType}" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm p-2 border">
-                <option value="">-- Select Crop --</option>
-                <option value="Rice">Rice</option>
-                <option value="Wheat">Wheat</option>
-                <option value="Maize">Maize</option>
-                <option value="Potato">Potato</option>
-            </select>
-            <p th:if="${#fields.hasErrors('cropType')}" th:errors="*{cropType}" class="text-red-500 text-xs mt-1"></p>
+    <form th:action="@{/advisory}" th:object="${form}" method="post" class="card">
+        <div class="card-body">
+            <div class="mb-3">
+                <label class="form-label" for="cropType">Crop Type</label>
+                <select th:field="*{cropType}" class="form-select" th:errorclass="is-invalid">
+                    <option value="">-- Select Crop --</option>
+                    <option value="Rice">Rice</option>
+                    <option value="Wheat">Wheat</option>
+                    <option value="Maize">Maize</option>
+                    <option value="Potato">Potato</option>
+                </select>
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('cropType')}" th:errors="*{cropType}"></div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label" for="growthStage">Growth Stage</label>
+                <select th:field="*{growthStage}" class="form-select" th:errorclass="is-invalid">
+                    <option value="">-- Select Stage --</option>
+                    <option value="Seedling">Seedling</option>
+                    <option value="Vegetative">Vegetative</option>
+                    <option value="Flowering">Flowering</option>
+                    <option value="Maturity">Maturity</option>
+                </select>
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('growthStage')}" th:errors="*{growthStage}"></div>
+            </div>
+
+            <div>
+                <label class="form-label" for="season">Season (Optional)</label>
+                <select th:field="*{season}" class="form-select">
+                    <option value="">All Seasons</option>
+                    <option value="Kharif">Kharif</option>
+                    <option value="Rabi">Rabi</option>
+                </select>
+            </div>
         </div>
-
-        <div>
-            <label class="block text-sm font-medium text-gray-700">Growth Stage</label>
-            <select th:field="*{growthStage}" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm p-2 border">
-                <option value="">-- Select Stage --</option>
-                <option value="Seedling">Seedling</option>
-                <option value="Vegetative">Vegetative</option>
-                <option value="Flowering">Flowering</option>
-                <option value="Maturity">Maturity</option>
-            </select>
-            <p th:if="${#fields.hasErrors('growthStage')}" th:errors="*{growthStage}" class="text-red-500 text-xs mt-1"></p>
+        <div class="card-footer">
+            <button type="submit" class="btn btn-success w-100">Get Advisory</button>
         </div>
-
-        <div>
-            <label class="block text-sm font-medium text-gray-700">Season (Optional)</label>
-            <select th:field="*{season}" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm p-2 border">
-                <option value="">All Seasons</option>
-                <option value="Kharif">Kharif</option>
-                <option value="Rabi">Rabi</option>
-            </select>
-        </div>
-
-        <button type="submit" class="w-full bg-green-600 text-white py-2 px-4 rounded hover:bg-green-700 transition">
-            Get Advisory
-        </button>
     </form>
-</div>
+</main>
 
+<footer th:replace="~{fragments/layout :: footer}"></footer>
 </body>
 </html>

@@ -4,8 +4,10 @@
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 
-<main class="container py-5" style="max-width: 560px;">
-    <h1 class="h3 mb-4" th:text="#{register.title}">Register</h1>
+<main class="container py-4 py-md-5">
+  <div class="card auth-card auth-card-wide">
+   <div class="card-body p-4 p-md-5">
+    <h1 class="h4 mb-4" th:text="#{register.title}">Register</h1>
 
     <!-- th:object binds to the RegistrationForm DTO; th:field fills values and th:errors shows validation messages -->
     <form th:action="@{/register}" th:object="${form}" method="post" novalidate>
@@ -66,6 +68,8 @@
 
         <button type="submit" class="btn btn-success w-100" th:text="#{nav.register}">Register</button>
     </form>
+   </div>
+  </div>
 </main>
 
 <footer th:replace="~{fragments/layout :: footer}"></footer>

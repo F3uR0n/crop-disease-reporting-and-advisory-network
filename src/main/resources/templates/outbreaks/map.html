@@ -1,46 +1,36 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>Regional Outbreak Map</title>
-    
-    <!-- Leaflet CSS -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <script src="https://cdn.tailwindcss.com"></script>
+<head th:replace="~{fragments/layout :: head('Regional Outbreak Map')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
 
-    <style>
-        /* Make the map take up the full height of the screen minus the navbar */
-        #map {
-            height: calc(100vh - 80px); 
-            width: 100%;
-        }
-    </style>
-</head>
-<body class="bg-gray-50">
+<!-- Leaflet CSS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 
-<!-- Assuming you have a shared navbar fragment, you can include it here -->
-<!-- <div th:replace="~{fragments/layout :: navbar}"></div> -->
-
-<div class="bg-white shadow-sm p-4 flex justify-between items-center">
-    <div>
-        <h1 class="text-2xl font-bold text-gray-800">Regional Outbreak Map</h1>
-        <p class="text-gray-500 text-sm">Live tracking of active disease outbreaks</p>
+<main class="container py-4">
+    <div class="page-title">
+        <div>
+            <h1 class="h4"><i class="bi bi-map text-success me-2"></i>Regional Outbreak Map</h1>
+            <p class="page-subtitle">Live tracking of active disease outbreaks</p>
+        </div>
+        <a th:href="@{/dashboard}" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-1"></i>Back to Dashboard
+        </a>
     </div>
-    <a href="/analytics/dashboard" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
-        Back to Dashboard
-    </a>
-</div>
 
-<!-- The Map Container -->
-<div id="map"></div>
+    <!-- The Map Container -->
+    <div id="map" class="map-frame"></div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
 
 <!-- Leaflet JS -->
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <script th:inline="javascript">
-    /* 
-     * Thymeleaf will automatically convert the Java List<Outbreak> 
-     * into a JSON array here! 
+    /*
+     * Thymeleaf will automatically convert the Java List<Outbreak>
+     * into a JSON array here!
      */
     const outbreaks = /*[[${outbreaks}]]*/ [];
 
@@ -55,7 +45,7 @@
 
     // Loop through the outbreaks and add markers
     outbreaks.forEach(function(outbreak) {
-        
+
         // Determine marker color based on status
         let markerColor = 'red';
         if (outbreak.status === 'RESOLVED') {
@@ -75,13 +65,12 @@
         // Add a popup with the disease details
         marker.bindPopup(`
             <div class="text-center">
-                <strong class="text-lg text-red-600">${outbreak.diseaseName}</strong><br/>
-                <span class="text-sm">Cases: <b>${outbreak.confirmedCaseCount}</b></span><br/>
-                <span class="text-xs uppercase font-bold text-gray-500">${outbreak.status}</span>
+                <strong class="d-block text-danger">${outbreak.diseaseName}</strong>
+                <span class="small">Cases: <b>${outbreak.confirmedCaseCount}</b></span><br/>
+                <span class="small text-uppercase fw-semibold text-muted">${outbreak.status}</span>
             </div>
         `);
     });
 </script>
-
 </body>
 </html>

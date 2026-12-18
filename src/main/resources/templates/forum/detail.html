@@ -1,50 +1,55 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{fragments/layout :: layout(~{::section})}">
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(#{forum.page.title})}"></head>
 <body>
-<section class="max-w-4xl mx-auto p-6 space-y-6">
-    <div th:if="${successMessage}"
-         class="p-3 rounded bg-emerald-100 text-emerald-800"
-         th:text="#{${successMessage}}">Saved</div>
-    <div th:if="${errorMessage}"
-         class="p-3 rounded bg-red-100 text-red-800"
-         th:text="#{${errorMessage}}">Error</div>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
 
-    <div class="border rounded p-4 space-y-3">
-        <div class="flex items-center justify-between">
-            <h1 class="text-2xl font-bold" th:text="${post.title}">Thread Title</h1>
-            <form th:action="@{/forum/posts/{id}/hide(id=${post.id})}" method="post">
-                <button type="submit"
-                        class="px-3 py-1 rounded bg-gray-700 text-white text-sm"
-                        th:text="#{forum.action.hidePost}">Hide Post</button>
-            </form>
-        </div>
-        <p th:text="${post.body}">Thread body</p>
-        <div class="text-sm text-gray-500">
-            <span th:text="${post.author.fullName}">Author</span>
-            <span th:if="${post.cropTag != null}" th:text="' • ' + ${post.cropTag.nameEn}"> • Crop</span>
-        </div>
-    </div>
+<main class="container py-4" style="max-width: 900px">
+    <a class="small text-decoration-none" th:href="@{/forum}">
+        <i class="bi bi-arrow-left me-1"></i><span th:text="#{forum.page.title}">Community Discussion Board</span>
+    </a>
 
-    <div class="space-y-3">
-        <h2 class="text-xl font-semibold" th:text="#{forum.label.replies}">Answers &amp; Replies</h2>
-        <div th:each="ans : ${post.answers}" class="border rounded p-3 space-y-2">
-            <p th:text="${ans.body}">Answer body</p>
-            <div class="flex items-center justify-between text-sm text-gray-500">
-                <div>
-                    <span th:text="${ans.author.fullName}">Responder</span>
-                    <span th:if="${ans.verified}"
-                          class="ml-2 px-2 py-0.5 rounded bg-emerald-100 text-emerald-800"
-                          th:text="#{forum.label.verified}">Verified</span>
-                </div>
-                <form th:if="${!ans.verified}"
-                      th:action="@{/forum/answers/{answerId}/verify(answerId=${ans.id})}"
-                      method="post">
-                    <input type="hidden" name="postId" th:value="${post.id}"/>
-                    <button type="submit"
-                            class="px-2 py-1 rounded bg-blue-600 text-white text-xs"
-                            th:text="#{forum.action.verify}">Verify Answer</button>
+    <div th:if="${successMessage}" class="alert alert-success mt-3" th:text="#{${successMessage}}">Saved</div>
+    <div th:if="${errorMessage}" class="alert alert-danger mt-3" th:text="#{${errorMessage}}">Error</div>
+
+    <article class="card mt-3 mb-4">
+        <div class="card-body">
+            <div class="d-flex align-items-start justify-content-between gap-2">
+                <h1 class="h4 mb-2" th:text="${post.title}">Thread Title</h1>
+                <form th:action="@{/forum/posts/{id}/hide(id=${post.id})}" method="post" class="m-0">
+                    <button type="submit" class="btn btn-sm btn-outline-secondary">
+                        <i class="bi bi-eye-slash me-1"></i><span th:text="#{forum.action.hidePost}">Hide Post</span>
+                    </button>
                 </form>
+            </div>
+            <p class="mb-2" th:text="${post.body}">Thread body</p>
+            <div class="forum-meta">
+                <span><i class="bi bi-person me-1"></i><span th:text="${post.author.fullName}">Author</span></span>
+                <span th:if="${post.cropTag != null}"><i class="bi bi-tag me-1"></i><span th:text="${post.cropTag.nameEn}">Crop</span></span>
+            </div>
+        </div>
+    </article>
+
+    <h2 class="h5 mb-3" th:text="#{forum.label.replies}">Answers &amp; Replies</h2>
+    <div class="d-flex flex-column gap-2 mb-4">
+        <div th:each="ans : ${post.answers}" class="card">
+            <div class="card-body">
+                <p class="mb-2" th:text="${ans.body}">Answer body</p>
+                <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap">
+                    <div class="forum-meta">
+                        <span><i class="bi bi-person me-1"></i><span th:text="${ans.author.fullName}">Responder</span></span>
+                        <span th:if="${ans.verified}" class="badge text-bg-success">
+                            <i class="bi bi-patch-check me-1"></i><span th:text="#{forum.label.verified}">Verified</span>
+                        </span>
+                    </div>
+                    <form th:if="${!ans.verified}"
+                          th:action="@{/forum/answers/{answerId}/verify(answerId=${ans.id})}"
+                          method="post" class="m-0">
+                        <input type="hidden" name="postId" th:value="${post.id}"/>
+                        <button type="submit" class="btn btn-sm btn-outline-success"
+                                th:text="#{forum.action.verify}">Verify Answer</button>
+                    </form>
+                </div>
             </div>
         </div>
     </div>
@@ -52,27 +57,35 @@
     <form th:action="@{/forum/posts/{id}/answers(id=${post.id})}"
           th:object="${answerForm}"
           method="post"
-          class="space-y-3 border rounded p-4">
-        <label class="block font-medium" th:text="#{forum.label.addReply}">Write a Reply</label>
-        <textarea rows="4" th:field="*{body}" class="w-full border rounded p-2"></textarea>
-        <p class="text-red-600 text-sm" th:if="${#fields.hasErrors('body')}" th:errors="*{body}"></p>
-        <button type="submit"
-                class="px-4 py-2 rounded bg-emerald-600 text-white"
-                th:text="#{forum.action.postReply}">Post Reply</button>
+          class="card mb-3">
+        <div class="card-body">
+            <label class="form-label" for="body" th:text="#{forum.label.addReply}">Write a Reply</label>
+            <textarea rows="4" th:field="*{body}" class="form-control" th:errorclass="is-invalid"></textarea>
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('body')}" th:errors="*{body}"></div>
+        </div>
+        <div class="card-footer text-end">
+            <button type="submit" class="btn btn-success" th:text="#{forum.action.postReply}">Post Reply</button>
+        </div>
     </form>
 
     <form th:action="@{/forum/flag}"
           th:object="${flagForm}"
           method="post"
-          class="space-y-3 border rounded p-4 bg-amber-50">
-        <input type="hidden" th:field="*{targetType}"/>
-        <input type="hidden" th:field="*{targetId}"/>
-        <label class="block font-medium" th:text="#{forum.label.flagReason}">Flag for Moderation</label>
-        <input type="text" th:field="*{reason}" class="w-full border rounded p-2"/>
-        <button type="submit"
-                class="px-3 py-1.5 rounded bg-amber-600 text-white text-sm"
-                th:text="#{forum.action.flag}">Submit Flag</button>
+          class="card">
+        <div class="card-body">
+            <input type="hidden" th:field="*{targetType}"/>
+            <input type="hidden" th:field="*{targetId}"/>
+            <label class="form-label" for="reason">
+                <i class="bi bi-flag me-1 text-warning"></i><span th:text="#{forum.label.flagReason}">Flag for Moderation</span>
+            </label>
+            <div class="d-flex gap-2 flex-wrap">
+                <input type="text" th:field="*{reason}" class="form-control flex-grow-1" style="min-width: 14rem"/>
+                <button type="submit" class="btn btn-outline-secondary" th:text="#{forum.action.flag}">Submit Flag</button>
+            </div>
+        </div>
     </form>
-</section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
 </body>
 </html>
