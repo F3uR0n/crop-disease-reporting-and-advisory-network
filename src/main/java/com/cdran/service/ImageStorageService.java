@@ -50,6 +50,28 @@ public class ImageStorageService {
         return target;
     }
 
+    /** Stores already-processed image bytes (e.g. a converted chatbot photo) and returns the relative path. */
+    public String store(byte[] data, String extension, String folder) {
+        String relativePath = folder + "/" + UUID.randomUUID() + extension;
+        Path target = uploadRoot.resolve(relativePath);
+        try {
+            Files.createDirectories(target.getParent());
+            Files.write(target, data);
+        } catch (IOException e) {
+            throw new UncheckedIOException("Could not save image", e);
+        }
+        return relativePath;
+    }
+
+    /** Removes a stored file if it exists (used when a request fails after the photo was saved). */
+    public void delete(String relativePath) {
+        try {
+            Files.deleteIfExists(resolve(relativePath));
+        } catch (IOException e) {
+            throw new UncheckedIOException("Could not delete stored image", e);
+        }
+    }
+
     /** Absolute upload folder, logged at startup so a missing volume mount is easy to spot. */
     public Path getUploadRoot() {
         return uploadRoot;

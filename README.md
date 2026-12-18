@@ -6,7 +6,10 @@ This repository contains the code & documentation for a CSE470 Software Engineer
 Sprint 0 (foundation) is complete: project skeleton, MVC layout, role-based login, registration
 and Bangla/English switching. Implemented so far: **F1 Disease Case Submission**, **F4 Case Tracking**
 (status history, dashboard, notifications), **F7 Treatment Prescription**, **F10 Follow-up and
-Recovery Check**, and **F11 Outbreak Detection**.
+Recovery Check**, **F11 Outbreak Detection**, and **F21 Advisory Chatbot**.
+The chatbot (`/chat`, farmers and field officers) first asks for English or Bangla, then answers questions
+and crop photos through the OpenAI Chat Completions API, grounded in published knowledge-base articles.
+Set `AI_API_KEY` and `AI_CHAT_MODEL` (a vision-capable model) in `.env` or Railway Variables, never in code.
 Experts can attach or update a diagnosis and treatment instructions on a case. Outbreaks are flagged
 when at least three expert-prescribed cases with the same disease are within 10 km and diagnosed within
 30 days; the threshold, distance, and window are configurable with `app.outbreak.*` settings.
