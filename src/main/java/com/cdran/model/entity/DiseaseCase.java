@@ -1,8 +1,17 @@
 package com.cdran.model.entity;
 
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
+
 import com.cdran.exception.BusinessRuleException;
 import com.cdran.model.enums.CaseStatus;
 import com.cdran.model.enums.GrowthStage;
+
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -15,13 +24,6 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OrderBy;
 import jakarta.persistence.Table;
-import org.hibernate.annotations.JdbcTypeCode;
-import org.hibernate.type.SqlTypes;
-
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
 
 /**
  * A crop disease case reported by a farmer (Feature 1) and tracked through its statuses (Feature 4).
@@ -38,6 +40,10 @@ public class DiseaseCase extends BaseEntity {
     @ManyToOne(optional = false)
     @JoinColumn(name = "crop_id")
     private Crop crop;
+
+    @ManyToOne
+    @JoinColumn(name = "assigned_expert_id")
+    private Expert assignedExpert;
 
     @Enumerated(EnumType.STRING)
     @JdbcTypeCode(SqlTypes.VARCHAR)
@@ -149,4 +155,15 @@ public class DiseaseCase extends BaseEntity {
     public List<CaseStatusHistory> getHistory() {
         return history;
     }
+    public Expert getAssignedExpert() {
+    return assignedExpert;
+}
+
+public void setAssignedExpert(Expert assignedExpert) {
+    this.assignedExpert = assignedExpert;
+}
+    
+
+
+
 }

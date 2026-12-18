@@ -1,11 +1,14 @@
 package com.cdran.repository;
 
-import com.cdran.model.entity.DiseaseCase;
-import com.cdran.model.enums.CaseStatus;
-import org.springframework.data.jpa.repository.JpaRepository;
-
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.cdran.model.entity.DiseaseCase;
+import com.cdran.model.entity.Expert;
+import com.cdran.model.enums.CaseStatus;
 
 /**
  * Queries for disease cases. Farmers are identified by their login phone number,
@@ -23,4 +26,9 @@ public interface DiseaseCaseRepository extends JpaRepository<DiseaseCase, Long> 
     long countByFarmerPhoneAndStatus(String phone, CaseStatus status);
 
     List<DiseaseCase> findAllByOrderByCreatedAtDesc();
+    long countByAssignedExpertAndStatusIn(Expert expert, Collection<CaseStatus> statuses);
+
+List<DiseaseCase> findByAssignedExpertIsNullAndStatusIn(Collection<CaseStatus> statuses);
+
+List<DiseaseCase> findByStatusIn(Collection<CaseStatus> statuses);
 }
