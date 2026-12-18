@@ -1,5 +1,11 @@
 package com.cdran.service;
 
+import java.util.Comparator;
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import com.cdran.exception.BusinessRuleException;
 import com.cdran.exception.ResourceNotFoundException;
 import com.cdran.model.entity.DiseaseCase;
@@ -8,22 +14,20 @@ import com.cdran.model.enums.CaseStatus;
 import com.cdran.model.enums.NotificationType;
 import com.cdran.model.enums.ReviewDecision;
 import com.cdran.repository.DiseaseCaseRepository;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
-import java.util.Comparator;
-import java.util.List;
 
 @Service
 public class ExpertReviewQueueService {
 
-    private final DiseaseCaseRepository diseaseCaseRepository;
+       private final DiseaseCaseRepository diseaseCaseRepository;
     private final NotificationService notificationService;
+    private final ExpertWorkloadService expertWorkloadService;
 
     public ExpertReviewQueueService(DiseaseCaseRepository diseaseCaseRepository,
-                                    NotificationService notificationService) {
+                                    NotificationService notificationService,
+                                    ExpertWorkloadService expertWorkloadService) {
         this.diseaseCaseRepository = diseaseCaseRepository;
         this.notificationService = notificationService;
+        this.expertWorkloadService = expertWorkloadService;
     }
 
     @Transactional(readOnly = true)
@@ -38,15 +42,25 @@ public class ExpertReviewQueueService {
                 .toList();
     }
 
-    @Transactional
+        @Transactional
     public DiseaseCase startOrClaimReview(Long caseId, Expert expert) {
         DiseaseCase diseaseCase = findCase(caseId);
+
+        // Feature: Expert Workload Balancing — pick the least-loaded expert if none assigned.
+        if (diseaseCase.getAssignedExpert() == null) {
+            Expert assigned = expertWorkloadService.pickLeastLoadedExpert()
+                    .orElse(expert);
+            diseaseCase.setAssignedExpert(assigned);
+        }
+
+        Expert assignedExpert = diseaseCase.getAssignedExpert();
         if (diseaseCase.getStatus() != CaseStatus.UNDER_REVIEW) {
             diseaseCase.transitionTo(CaseStatus.UNDER_REVIEW,
-                    "Assigned to expert " + expert.getFullName() + " for review");
+                    "Assigned to expert " + assignedExpert.getFullName() + " for review");
         }
         DiseaseCase saved = diseaseCaseRepository.save(diseaseCase);
-        notifyFarmer(saved, "Case #" + saved.getId() + " is under review by " + expert.getFullName());
+        notifyFarmer(saved, "Case #" + saved.getId() + " is under review by "
+                + assignedExpert.getFullName());
         return saved;
     }
 
