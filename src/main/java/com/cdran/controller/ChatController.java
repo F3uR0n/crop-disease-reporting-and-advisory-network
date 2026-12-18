@@ -78,6 +78,7 @@ public class ChatController {
     private String showConversation(Long id, String phone, Model model) {
         model.addAttribute("chatSession", chatbotService.getSession(id, phone));
         model.addAttribute("messages", chatbotService.listMessages(id, phone));
+        model.addAttribute("sessions", chatbotService.listSessions(phone));
         model.addAttribute("remainingToday", chatbotService.remainingToday(phone));
         model.addAttribute("assistantAvailable", chatbotService.isAssistantAvailable());
         return "chat/session";

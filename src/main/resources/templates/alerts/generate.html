@@ -1,29 +1,32 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>Generate Location Alerts</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-gray-50 p-8">
+<head th:replace="~{fragments/layout :: head('Generate Location Alerts')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
 
-<div class="max-w-xl mx-auto bg-white p-6 rounded-lg shadow-md text-center">
-    <h1 class="text-2xl font-bold text-gray-800 mb-4">Location-Based Alerts</h1>
-    <p class="text-gray-600 mb-6">
-        Click the button below to scan the database. The system will find reported cases within 50km of active outbreaks and generate warning notifications for the farmers.
-    </p>
+<main class="container py-4" style="max-width: 640px">
+    <div class="card text-center">
+        <div class="card-body p-4">
+            <span class="home-feature-icon mb-3"><i class="bi bi-geo-alt"></i></span>
+            <h1 class="h4 mb-2">Location-Based Alerts</h1>
+            <p class="text-muted mb-4">
+                Click the button below to scan the database. The system will find reported cases within 50km of active outbreaks and generate warning notifications for the farmers.
+            </p>
 
-    <!-- Success Message -->
-    <div th:if="${successMessage}" class="bg-green-100 text-green-700 p-3 rounded mb-4">
-        <p th:text="${successMessage}"></p>
+            <!-- Success Message -->
+            <div th:if="${successMessage}" class="alert alert-success text-start">
+                <span th:text="${successMessage}"></span>
+            </div>
+
+            <form th:action="@{/alerts/generate}" method="post">
+                <button type="submit" class="btn btn-success px-4">
+                    <i class="bi bi-broadcast me-1"></i>Generate Alerts Now
+                </button>
+            </form>
+        </div>
     </div>
+</main>
 
-    <form th:action="@{/alerts/generate}" method="post">
-        <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700 transition font-bold">
-            Generate Alerts Now
-        </button>
-    </form>
-</div>
-
+<footer th:replace="~{fragments/layout :: footer}"></footer>
 </body>
 </html>

@@ -4,86 +4,131 @@
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 
-<main class="container py-4 chat-page">
-    <a class="small text-decoration-none" th:href="@{/chat}">
-        <i class="bi bi-arrow-left me-1"></i><span th:text="#{chat.back}">All conversations</span>
-    </a>
-    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-2 mb-3">
-        <h1 class="h5 mb-0"><i class="bi bi-robot text-success me-2"></i><span th:text="#{chat.page.title}">AI crop assistant</span></h1>
-        <span class="badge text-bg-success"><i class="bi bi-translate me-1"></i><span th:text="#{'chat.language.' + ${chatSession.language}}">English</span></span>
-    </div>
+<main class="container-xl py-3 py-md-4">
+    <div class="chat-shell">
+        <section class="chat-panel">
+            <header th:replace="~{chat/fragments :: panelHeader(#{'chat.answersIn.' + ${chatSession.language}})}"></header>
 
-    <div class="alert alert-danger" th:if="${errorMessage}" th:text="#{${errorMessage}}">Error</div>
-    <div class="alert alert-warning" th:unless="${assistantAvailable}" th:text="#{chat.error.notConfigured}">Not available</div>
+            <div class="chat-notice" th:unless="${assistantAvailable}">
+                <i class="bi bi-exclamation-circle me-1"></i><span th:text="#{chat.error.notConfigured}">Not available</span>
+            </div>
 
-    <div class="card mb-3">
-        <div class="card-body chat-thread">
-            <div class="chat-row" th:each="m, it : ${messages}" th:classappend="${m.fromBot} ? 'bot' : 'user'"
-                 th:id="${it.last} ? 'latest'">
-                <div class="chat-avatar"><i class="bi" th:classappend="${m.fromBot} ? 'bi-robot' : 'bi-person'"></i></div>
-                <div class="chat-bubble">
-                    <a th:if="${m.imagePath}" th:href="@{'/uploads/' + ${m.imagePath}}" target="_blank">
-                        <img class="chat-photo" th:src="@{'/uploads/' + ${m.imagePath}}" th:alt="#{chat.photo}">
-                    </a>
-                    <div class="chat-text" th:if="${m.content}" th:text="${m.content}">message</div>
-                    <small class="chat-time" th:text="${#temporals.format(m.createdAt, 'HH:mm')}">10:00</small>
+            <div class="chat-thread" id="thread">
+                <div class="chat-msg" th:each="m, it : ${messages}" th:classappend="${m.fromBot} ? 'bot' : 'user'"
+                     th:id="${it.last} ? 'latest'">
+                    <span class="chat-avatar" th:if="${m.fromBot}"><i class="bi bi-robot"></i></span>
+                    <div class="chat-msg-body">
+                        <div class="chat-bubble">
+                            <a th:if="${m.imagePath}" th:href="@{'/uploads/' + ${m.imagePath}}" target="_blank" class="chat-photo-link">
+                                <img class="chat-photo" th:src="@{'/uploads/' + ${m.imagePath}}" th:alt="#{chat.photo}">
+                            </a>
+                            <div class="chat-text" th:if="${m.content}" th:text="${m.content}">message</div>
+                        </div>
+                        <time class="chat-time" th:text="${#temporals.format(m.createdAt, 'HH:mm')}">10:00</time>
+                    </div>
                 </div>
             </div>
+
+            <footer class="chat-composer">
+                <div class="chat-error" th:if="${errorMessage}" role="alert">
+                    <i class="bi bi-exclamation-circle me-1"></i><span th:text="#{${errorMessage}}">Error</span>
+                </div>
+                <div class="chat-error d-none" id="imageError" role="alert"></div>
+
+                <form method="post" enctype="multipart/form-data" id="chatForm"
+                      th:action="@{/chat/sessions/{id}/messages(id=${chatSession.id})}" th:object="${form}">
+                    <div class="composer-box">
+                        <div class="composer-attachment d-none" id="attachment">
+                            <img id="imagePreview" class="d-none" alt="">
+                            <span class="composer-attachment-icon d-none" id="attachmentIcon"><i class="bi bi-image"></i></span>
+                            <span class="composer-attachment-name" id="imageName"></span>
+                            <button type="button" class="btn-close btn-sm ms-1" id="removeImage"
+                                    th:attr="aria-label=#{chat.form.removePhoto}" th:title="#{chat.form.removePhoto}"></button>
+                        </div>
+                        <label class="visually-hidden" for="message" th:text="#{chat.form.message}">Your question</label>
+                        <textarea class="composer-input" id="message" rows="1" maxlength="1000" th:field="*{message}"
+                                  th:placeholder="#{'chat.form.placeholder.' + ${chatSession.language}}"></textarea>
+                        <div class="composer-actions">
+                            <label class="composer-icon-btn" for="image" th:title="#{chat.form.photo}">
+                                <i class="bi bi-image"></i><span class="visually-hidden" th:text="#{chat.form.photo}">Add photo</span>
+                            </label>
+                            <input class="d-none" type="file" id="image" name="image" accept="image/*"
+                                   th:data-msg-type="#{chat.error.imageType}" th:data-msg-size="#{chat.error.imageSize}">
+                            <small class="composer-meta" th:text="#{chat.form.remaining(${remainingToday})}">30 questions left today</small>
+                            <button type="submit" class="btn btn-success composer-send" id="sendButton"
+                                    th:disabled="${!assistantAvailable or remainingToday == 0}">
+                                <span class="spinner-border spinner-border-sm d-none" id="sendSpinner" aria-hidden="true"></span>
+                                <i class="bi bi-send-fill" id="sendIcon"></i>
+                                <span class="d-none d-sm-inline ms-1" th:text="#{chat.form.send}">Send</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="invalid-feedback d-block" th:errors="*{message}"></div>
+                </form>
+                <small class="chat-disclaimer" th:text="#{chat.disclaimer}">The assistant can make mistakes.</small>
+            </footer>
+        </section>
+
+        <aside th:replace="~{chat/fragments :: sidebar(${sessions}, ${chatSession.id}, 'd-none d-lg-flex')}"></aside>
+    </div>
+</main>
+
+<!-- Templates copied by the script below when a question is sent (shown until the answer arrives). -->
+<template id="pendingTemplate">
+    <div class="chat-msg user">
+        <div class="chat-msg-body">
+            <div class="chat-bubble">
+                <img class="chat-photo d-none" alt="">
+                <div class="chat-text"></div>
+            </div>
         </div>
     </div>
-
-    <form method="post" enctype="multipart/form-data" class="card chat-form" id="chatForm"
-          th:action="@{/chat/sessions/{id}/messages(id=${chatSession.id})}" th:object="${form}">
-        <div class="card-body">
-            <label class="form-label visually-hidden" for="message" th:text="#{chat.form.message}">Your question</label>
-            <textarea class="form-control mb-2" id="message" rows="2" maxlength="1000" th:field="*{message}"
-                      th:placeholder="#{'chat.form.placeholder.' + ${chatSession.language}}"></textarea>
-            <div class="invalid-feedback d-block" th:errors="*{message}"></div>
-            <img id="imagePreview" class="chat-photo d-none mb-2" th:alt="#{chat.photo}">
-            <div class="text-danger small mb-2 d-none" id="imageError"></div>
-            <div class="d-flex flex-wrap gap-2 align-items-center">
-                <label class="btn btn-outline-success mb-0" for="image">
-                    <i class="bi bi-camera me-1"></i><span th:text="#{chat.form.photo}">Add photo</span>
-                </label>
-                <input class="d-none" type="file" id="image" name="image" accept="image/*"
-                       th:data-msg-type="#{chat.error.imageType}" th:data-msg-size="#{chat.error.imageSize}">
-                <small class="text-muted text-truncate" id="imageName" style="max-width: 12rem"></small>
-                <small class="text-muted" th:text="#{chat.form.remaining(${remainingToday})}">30 questions left today</small>
-                <button type="submit" class="btn btn-success ms-auto" id="sendButton"
-                        th:disabled="${!assistantAvailable or remainingToday == 0}">
-                    <span class="spinner-border spinner-border-sm me-1 d-none" id="sendSpinner"></span>
-                    <i class="bi bi-send me-1" id="sendIcon"></i><span th:text="#{chat.form.send}">Send</span>
-                </button>
+    <div class="chat-msg bot">
+        <span class="chat-avatar"><i class="bi bi-robot"></i></span>
+        <div class="chat-msg-body">
+            <div class="chat-bubble chat-typing" th:attr="aria-label=#{chat.thinking}">
+                <span></span><span></span><span></span>
             </div>
-            <small class="text-muted d-block mt-2" th:text="#{chat.disclaimer}">The assistant can make mistakes.</small>
         </div>
-    </form>
-</main>
+    </div>
+</template>
 
 <footer th:replace="~{fragments/layout :: footer}"></footer>
 <script>
-    // Display only: photo preview, shrinking photos before upload, "thinking" spinner, Ctrl+Enter to send.
+    // Display only: photo handling, auto-growing input, pending bubbles, Enter to send.
     (function () {
         const MAX_SIDE = 1600;                     // longest side sent to the server (same as ChatImageService)
         const MAX_BYTES = 10 * 1024 * 1024;        // server upload limit (spring.servlet.multipart.max-file-size)
         const form = document.getElementById('chatForm');
+        const thread = document.getElementById('thread');
         const file = document.getElementById('image');
+        const text = document.getElementById('message');
+        const attachment = document.getElementById('attachment');
         const preview = document.getElementById('imagePreview');
+        const attachmentIcon = document.getElementById('attachmentIcon');
         const imageName = document.getElementById('imageName');
         const imageError = document.getElementById('imageError');
-        const text = document.getElementById('message');
         const sendButton = document.getElementById('sendButton');
+        const canSend = !sendButton.disabled;
         let converting = false;
 
         function showError(message) {
-            imageError.textContent = message;
+            imageError.textContent = message || '';
             imageError.classList.toggle('d-none', !message);
+        }
+
+        function showAttachment(fileToShow, previewable) {
+            attachment.classList.remove('d-none');
+            preview.classList.toggle('d-none', !previewable);
+            attachmentIcon.classList.toggle('d-none', previewable);
+            if (previewable) { preview.src = URL.createObjectURL(fileToShow); }
+            imageName.textContent = fileToShow.name;
         }
 
         function clearPhoto() {
             file.value = '';
-            preview.classList.add('d-none');
-            imageName.textContent = '';
+            attachment.classList.add('d-none');
+            preview.removeAttribute('src');
         }
 
         // Any image the browser can open (PNG, WebP, BMP, GIF, AVIF, HEIC on iPhone...) becomes a small JPEG.
@@ -112,6 +157,11 @@
             });
         }
 
+        function autoGrow() {
+            text.style.height = 'auto';
+            text.style.height = Math.min(text.scrollHeight, 160) + 'px';
+        }
+
         file.addEventListener('change', async function () {
             showError('');
             const original = file.files && file.files[0];
@@ -126,25 +176,31 @@
                 const list = new DataTransfer();
                 list.items.add(small);
                 file.files = list.files;
-                preview.src = URL.createObjectURL(small);
-                preview.classList.remove('d-none');
-                imageName.textContent = '';
+                showAttachment(small, true);
             } catch (e) {
                 // This browser cannot open the format: send the original and let the server decide.
-                preview.classList.add('d-none');
                 if (original.size > MAX_BYTES) { clearPhoto(); showError(file.dataset.msgSize); }
-                else { imageName.textContent = original.name; }
+                else { showAttachment(original, false); }
             } finally {
                 converting = false;
-                sendButton.disabled = false;
+                sendButton.disabled = !canSend;
             }
         });
 
+        document.getElementById('removeImage').addEventListener('click', function () {
+            clearPhoto();
+            showError('');
+            text.focus();
+        });
+
+        text.addEventListener('input', autoGrow);
         text.addEventListener('keydown', function (e) {
-            if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
-                form.requestSubmit();
+            if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+                e.preventDefault();
+                if (!sendButton.disabled) { form.requestSubmit(); }
             }
         });
+
         form.addEventListener('submit', function (e) {
             const chosen = file.files && file.files[0];
             if (converting || (chosen && chosen.size > MAX_BYTES)) {
@@ -152,14 +208,30 @@
                 if (!converting) { showError(file.dataset.msgSize); }
                 return;
             }
+            if (!text.value.trim() && !chosen) {
+                e.preventDefault();
+                text.focus();
+                return;
+            }
+            // Show the question and a "typing" bubble right away; the page reloads with the answer.
+            const pending = document.getElementById('pendingTemplate').content.cloneNode(true);
+            pending.querySelector('.chat-text').textContent = text.value.trim();
+            if (chosen && !preview.classList.contains('d-none')) {
+                const img = pending.querySelector('.chat-photo');
+                img.src = preview.src;
+                img.classList.remove('d-none');
+            }
+            thread.appendChild(pending);
+            thread.scrollTop = thread.scrollHeight;
             sendButton.disabled = true;
+            text.readOnly = true;
             document.getElementById('sendSpinner').classList.remove('d-none');
             document.getElementById('sendIcon').classList.add('d-none');
         });
-        const latest = document.getElementById('latest');
-        if (latest) {
-            latest.scrollIntoView({block: 'end'});
-        }
+
+        autoGrow();
+        thread.scrollTop = thread.scrollHeight;
+        if (canSend) { text.focus(); }
     })();
 </script>
 </body>

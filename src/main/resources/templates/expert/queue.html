@@ -1,53 +1,67 @@
 ﻿<!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{fragments/layout :: layout(~{::title}, ~{::section})}">
-<head>
-    <title th:text="#{expert.queue.title}">Expert Review Queue</title>
-</head>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(#{expert.queue.title})}"></head>
 <body>
-<section>
-    <h1 th:text="#{expert.queue.title}">Expert Review Queue</h1>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container py-4">
+    <div class="page-title">
+        <h1 class="h4"><i class="bi bi-inboxes text-success me-2"></i><span th:text="#{expert.queue.title}">Expert Review Queue</span></h1>
+    </div>
 
     <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
     <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
 
-    <p th:if="${#lists.isEmpty(queueCases)}" th:text="#{expert.queue.empty}">
-        No cases are currently waiting in the review queue.
-    </p>
+    <div class="card" th:if="${#lists.isEmpty(queueCases)}">
+        <div class="empty-state">
+            <i class="bi bi-inbox"></i>
+            <p class="mb-0" th:text="#{expert.queue.empty}">No cases are currently waiting in the review queue.</p>
+        </div>
+    </div>
 
-    <table th:unless="${#lists.isEmpty(queueCases)}" class="table">
-        <thead>
-        <tr>
-            <th>#</th>
-            <th th:text="#{expert.queue.crop}">Crop</th>
-            <th th:text="#{expert.queue.status}">Status</th>
-            <th th:text="#{expert.queue.actions}">Actions</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr th:each="c : ${queueCases}">
-            <td th:text="${c.id}">1</td>
-            <td th:text="${c.crop != null ? c.crop.name : '-'}">Rice</td>
-            <td th:text="${c.status}">SUBMITTED</td>
-            <td>
-                <a th:href="@{/cases/{id}(id=${c.id})}" th:text="#{expert.queue.openCase}">Open Case</a>
+    <div th:unless="${#lists.isEmpty(queueCases)}" class="table-card">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                <tr>
+                    <th>#</th>
+                    <th th:text="#{expert.queue.crop}">Crop</th>
+                    <th th:text="#{expert.queue.status}">Status</th>
+                    <th th:text="#{expert.queue.actions}">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="c : ${queueCases}">
+                    <td class="fw-semibold" th:text="${c.id}">1</td>
+                    <td th:text="${c.crop != null ? c.crop.name(#locale.language) : '-'}">Rice</td>
+                    <td><span th:replace="~{fragments/layout :: statusBadge(${c.status})}"></span></td>
+                    <td>
+                        <div class="d-flex flex-wrap gap-2 align-items-center">
+                            <a class="btn btn-sm btn-outline-secondary" th:href="@{/expert/cases/{id}(id=${c.id})}">
+                                <i class="bi bi-eye me-1"></i><span th:text="#{expert.queue.openCase}">Open Case</span>
+                            </a>
+                            <form th:action="@{/expert/queue/{id}/claim(id=${c.id})}" method="post" class="m-0">
+                                <button type="submit" class="btn btn-sm btn-outline-success" th:text="#{expert.queue.claim}">Claim Case</button>
+                            </form>
+                        </div>
+                        <form th:action="@{/expert/queue/{id}/review(id=${c.id})}" method="post"
+                              class="d-flex flex-wrap gap-2 mt-2">
+                            <select name="decision" class="form-select form-select-sm w-auto" aria-label="Review Decision">
+                                <option th:each="d : ${decisions}" th:value="${d}" th:text="${d}">CONFIRMED</option>
+                            </select>
+                            <input type="text" name="correctedLabel" class="form-control form-control-sm w-auto"
+                                   placeholder="Corrected label (if CORRECTED)"/>
+                            <input type="text" name="notes" class="form-control form-control-sm w-auto" placeholder="Review notes"/>
+                            <button type="submit" class="btn btn-sm btn-success" th:text="#{expert.queue.submitReview}">Save Review</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
 
-                <form th:action="@{/expert/queue/{id}/claim(id=${c.id})}" method="post" style="display:inline;">
-                    <button type="submit" th:text="#{expert.queue.claim}">Claim Case</button>
-                </form>
-
-                <form th:action="@{/expert/queue/{id}/review(id=${c.id})}" method="post" style="display:inline;">
-                    <select name="decision" aria-label="Review Decision">
-                        <option th:each="d : ${decisions}" th:value="${d}" th:text="${d}">CONFIRMED</option>
-                    </select>
-                    <input type="text" name="correctedLabel" placeholder="Corrected label (if CORRECTED)"/>
-                    <input type="text" name="notes" placeholder="Review notes"/>
-                    <button type="submit" th:text="#{expert.queue.submitReview}">Save Review</button>
-                </form>
-            </td>
-        </tr>
-        </tbody>
-    </table>
-</section>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
 </body>
 </html>

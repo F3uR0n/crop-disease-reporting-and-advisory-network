@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<!-- Shared VIEW pieces of the chatbot pages (Feature 21). Display only. -->
+<body>
+
+<!-- Conversation list. activeId = id of the open conversation, or null on the start page. -->
+<aside th:fragment="sidebar(sessions, activeId, extraClass)" class="chat-sidebar" th:classappend="${extraClass}">
+    <div class="chat-sidebar-header">
+        <h2 class="h6 mb-0" th:text="#{chat.sidebar.title}">Conversations</h2>
+        <a class="btn btn-sm btn-success" th:href="@{/chat}" th:title="#{chat.new}">
+            <i class="bi bi-plus-lg"></i><span class="ms-1" th:text="#{chat.new.short}">New</span>
+        </a>
+    </div>
+    <p class="chat-sidebar-empty" th:if="${sessions.isEmpty()}" th:text="#{chat.history.empty}">No conversations yet.</p>
+    <nav class="chat-sidebar-list" th:unless="${sessions.isEmpty()}">
+        <a th:each="s : ${sessions}" th:href="@{/chat/sessions/{id}(id=${s.id})}"
+           class="chat-sidebar-item" th:classappend="${s.id == activeId} ? 'active'"
+           th:attr="aria-current=${s.id == activeId} ? 'page'">
+            <span class="chat-sidebar-title" th:text="${s.title} ?: #{chat.history.untitled}">Question</span>
+            <span class="chat-sidebar-meta">
+                <span th:text="${s.language.name() == 'BN'} ? 'বাংলা' : 'English'">English</span>
+                <span aria-hidden="true">&middot;</span>
+                <span th:text="${#temporals.format(s.lastMessageAt, 'dd MMM, HH:mm')}">date</span>
+            </span>
+        </a>
+    </nav>
+</aside>
+
+<!-- Header of the chat panel. -->
+<header th:fragment="panelHeader(subtitle)" class="chat-panel-header">
+    <span class="chat-bot-mark"><i class="bi bi-robot"></i></span>
+    <div class="me-auto min-w-0">
+        <h1 class="h6 mb-0" th:text="#{chat.page.title}">AI crop assistant</h1>
+        <small class="text-muted d-block text-truncate" th:text="${subtitle}">subtitle</small>
+    </div>
+    <a class="btn btn-sm btn-outline-secondary d-lg-none" th:href="@{/chat}">
+        <i class="bi bi-list"></i><span class="ms-1" th:text="#{chat.sidebar.title}">Conversations</span>
+    </a>
+</header>
+
+</body>
+</html>
