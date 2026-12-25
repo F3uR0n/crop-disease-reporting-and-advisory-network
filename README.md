@@ -1,23 +1,18 @@
 # Crop Disease Reporting & Advisory Network
 
-## Project Status
+CSE470 Software Engineering · Group 7 · Section 09 · Fall 2026
 
-This repository contains the code & documentation for a CSE470 Software Engineering project.
-Sprint 0 (foundation) is complete: project skeleton, MVC layout, role-based login, registration
-and Bangla/English switching. Implemented so far: **F1 Disease Case Submission**, **F4 Case Tracking**
-(status history, dashboard, notifications), **F7 Treatment Prescription**, **F10 Follow-up and
-Recovery Check**, **F11 Outbreak Detection**, and **F21 Advisory Chatbot**.
-The chatbot (`/chat`, farmers and field officers) first asks for English or Bangla, then answers questions
-and crop photos through the OpenAI Chat Completions API, grounded in published knowledge-base articles.
-Set `AI_API_KEY` and `AI_CHAT_MODEL` (a vision-capable model) in `.env` or Railway Variables, never in code.
-Experts can attach or update a diagnosis and treatment instructions on a case. Outbreaks are flagged
-when at least three expert-prescribed cases with the same disease are within 10 km and diagnosed within
-30 days; the threshold, distance, and window are configurable with `app.outbreak.*` settings.
-After a treatment is prescribed, farmers can submit repeat recovery updates for expert review; experts
-can confirm recovery when the farmer reports the crop recovered.
-Case photos are saved as files in `uploads/` (git-ignored);
-the database stores only their paths. See [docs/roadmap.md](docs/roadmap.md) for the full plan and
-[docs/class-diagram.md](docs/class-diagram.md) for the domain model.
+## Group Members
+
+| # | Name | Student ID | Features | Contribution |
+|---|---|---|---|---|
+| 1 | Farhan Sadik | 24101406 | Disease Case Submission, Case Tracking, Disease and Treatment Knowledge Base, Field Officer Verification and Moderation, Interactive AI Chatbot | 25% |
+| 2 | Safayat Rahman | 24101587 | Low-Confidence Escalation, Farm and Crop Profile Management, Expert Review Queue, Diagnosis Feedback Loop, Community Discussion Board | 25% |
+| 3 | Samia Rahman | 23201064 | Treatment Prescription, Follow-up and Recovery Check, Outbreak Detection, Seasonal Risk Forecast, Multilingual Support | 25% |
+| 4 | S. M. Siam Rahman | 23201653 | Expert Workload Balancing, Regional Outbreak Map, Location-Based Alerts, Analytics Dashboard, Preventive Advisory Engine | 25% |
+
+Feature numbers match the [Proposed Features](#proposed-features) list below. The class diagram is in
+the [Class Diagram](#class-diagram) section.
 
 ## Project Overview
 
@@ -60,48 +55,45 @@ The following 20 features are planned for the project.
 
 1. **Disease Case Submission:** Submit crop photographs, crop type, growth stage,
    symptoms, and GPS location; validate image quality and store the case.
-2. **AI Disease Detection:** Analyze a leaf image through a planned AI/ML service
-   and return a likely disease with a confidence score.
-3. **Low-Confidence Escalation:** Route cases below a defined confidence
+2. **Low-Confidence Escalation:** Route cases below a defined confidence
    threshold to the expert queue instead of presenting an unreliable result.
-4. **Case Tracking:** Show case status, history, and notifications through stages
+3. **Case Tracking:** Show case status, history, and notifications through stages
    such as submitted, AI-analyzed, under review, and resolved.
-5. **Farm and Crop Profile Management:** Manage multiple fields, crops, planting
+4. **Farm and Crop Profile Management:** Manage multiple fields, crops, planting
    dates, and soil type, with each case linked to a field.
-6. **Expert Review Queue:** Prioritize cases using severity, confidence, and
+5. **Expert Review Queue:** Prioritize cases using severity, confidence, and
    waiting time; allow an expert to claim, confirm, or correct a diagnosis.
-7. **Treatment Prescription:** Attach a treatment plan containing product or
+6. **Treatment Prescription:** Attach a treatment plan containing product or
    organic options, dosage, schedule, and precautions.
-8. **Diagnosis Feedback Loop:** Store expert corrections as labeled data for
+7. **Diagnosis Feedback Loop:** Store expert corrections as labeled data for
    later AI accuracy measurement and model retraining.
-9. **Expert Workload Balancing:** Assign cases by crop specialty and current
+8. **Expert Workload Balancing:** Assign cases by crop specialty and current
    workload, with reassignment when an expert does not respond in time.
-10. **Follow-up and Recovery Check:** Let farmers submit recovery updates after
+9. **Follow-up and Recovery Check:** Let farmers submit recovery updates after
     an expert prescribes treatment; experts review each update and can confirm
     recovery when the farmer reports that the crop has recovered.
-11. **Outbreak Detection:** Flag a possible outbreak when confirmed cases of the
+10. **Outbreak Detection:** Flag a possible outbreak when confirmed cases of the
     same disease in an area exceed a threshold within a time window.
-12. **Regional Outbreak Map:** Display disease clusters, severity, and spread over
+11. **Regional Outbreak Map:** Display disease clusters, severity, and spread over
     time, with crop and disease filters.
-13. **Location-Based Alerts:** Alert farmers growing an affected crop within a
+12. **Location-Based Alerts:** Alert farmers growing an affected crop within a
     defined radius and provide preventive steps.
-14. **Seasonal Risk Forecast:** Calculate a rule-based or basic statistical risk
+13. **Seasonal Risk Forecast:** Calculate a rule-based or basic statistical risk
     score for a region and crop using outbreak history and season.
-15. **Analytics Dashboard:** Present trends by disease, region, crop, and month,
+14. **Analytics Dashboard:** Present trends by disease, region, crop, and month,
     together with AI accuracy and expert response time.
-16. **Disease and Treatment Knowledge Base:** Provide a searchable library of
+15. **Disease and Treatment Knowledge Base:** Provide a searchable library of
     symptoms, causes, prevention, and treatments managed by experts.
-17. **Preventive Advisory Engine:** Generate crop-specific tips using a farmer's
+16. **Preventive Advisory Engine:** Generate crop-specific tips using a farmer's
     crops, growth stage, and current regional risk.
-18. **Community Discussion Board:** Allow farmers to ask questions and experts
+17. **Community Discussion Board:** Allow farmers to ask questions and experts
     to provide answers that may be marked as verified.
-19. **Multilingual Support:** Plan the interface and advisories for Bangla and
+18. **Multilingual Support:** Plan the interface and advisories for Bangla and
     English, with content stored per language.
-20. **Field Officer Verification and Moderation:** Support on-ground report
+19. **Field Officer Verification and Moderation:** Support on-ground report
     verification and administrative handling of expert approval, flagged
     content, and duplicate or fake reports.
-
-21. **Farmer Advisory Chatbot:** Answer farmers' questions in Bangla or English
+20. **Farmer Advisory Chatbot:** Answer farmers' questions in Bangla or English
     using their crops, their case and the knowledge base as context.
 
 ## MVC Architecture
@@ -122,6 +114,274 @@ Instead of training a CNN, the application calls an external LLM API (vision
 model for diagnosis, chat model for the chatbot) directly from Java through the
 `DiseaseClassifier` interface. There is no Python service. Low-confidence or
 failed AI results are escalated to an expert.
+
+## Class Diagram
+
+Domain model of the application: every JPA entity and its relationships, as built in
+`src/main/java/com/cdran/model/entity`. The service layer, controllers and enumerations are drawn in
+[docs/class-diagram.md](docs/class-diagram.md).
+
+```mermaid
+classDiagram
+    direction TB
+
+    class BaseEntity {
+        <<abstract>>
+        -Long id
+        -LocalDateTime createdAt
+        -LocalDateTime updatedAt
+    }
+    class User {
+        <<abstract>>
+        -String fullName
+        -String phone
+        -String email
+        -String passwordHash
+        -Language preferredLanguage
+        -AccountStatus status
+        +getRole()* Role
+        +isActive() boolean
+    }
+    class Farmer {
+        -String village
+    }
+    class Expert {
+        -String qualification
+        -String institution
+        -int maxActiveCases
+        -LocalDateTime approvedAt
+        +approve(LocalDateTime when) void
+    }
+    class FieldOfficer {
+        -String employeeId
+    }
+    class Admin {
+        -String designation
+    }
+    class Crop {
+        -String nameEn
+        -String nameBn
+        +name(String lang) String
+    }
+    class Symptom {
+        -String nameEn
+        -String nameBn
+        +name(String lang) String
+    }
+    class Farm {
+        -String farmName
+        -String location
+        -Double totalAreaInAcres
+    }
+    class DiseaseCase {
+        -GrowthStage growthStage
+        -String description
+        -double latitude
+        -double longitude
+        -CaseStatus status
+        +transitionTo(CaseStatus next, String note) void
+        +addImage(CaseImage image) void
+        +hasReached(CaseStatus s) boolean
+    }
+    class CaseImage {
+        -String filePath
+        -int width
+        -int height
+        -double sharpnessScore
+    }
+    class CaseStatusHistory {
+        -CaseStatus fromStatus
+        -CaseStatus toStatus
+        -String note
+    }
+    class CaseEscalation {
+        -String predictedLabel
+        -double confidence
+        -double threshold
+        -String reason
+        -boolean resolved
+        +markResolved() void
+    }
+    class TreatmentPrescription {
+        -String diseaseName
+        -TreatmentType treatmentType
+        -String productOrMethod
+        -String dosage
+        -String schedule
+        -String precautions
+        -LocalDateTime confirmedAt
+    }
+    class CaseFollowUp {
+        -RecoveryOutcome recoveryOutcome
+        -String farmerNotes
+        -String expertNotes
+        -boolean recoveryConfirmed
+        -LocalDateTime reviewedAt
+        +review(Expert e, boolean confirm, String notes, LocalDateTime at) void
+        +isReviewed() boolean
+    }
+    class DiagnosisFeedback {
+        -ReviewDecision decision
+        -RecoveryOutcome recoveryOutcome
+        -FollowUpStatus followUpStatus
+        -String aiLabel
+        -String expertLabel
+        -double aiConfidence
+        -boolean aiWasCorrect
+        -String notes
+    }
+    class FieldVerification {
+        -VerificationResult result
+        -String notes
+        -LocalDateTime verifiedAt
+        +needsAdminReview() boolean
+    }
+    class KnowledgeArticle {
+        -String diseaseNameEn
+        -String diseaseNameBn
+        -String symptomsEn
+        -String symptomsBn
+        -String causesEn
+        -String causesBn
+        -String preventionEn
+        -String preventionBn
+        -String treatmentEn
+        -String treatmentBn
+        -ArticleStatus status
+        -LocalDateTime publishedAt
+        +changeStatus(ArticleStatus s) void
+        +diseaseName(String lang) String
+        +isPublished() boolean
+    }
+    class ForumPost {
+        -String title
+        -String body
+        -PostStatus status
+        +addAnswer(ForumAnswer a) void
+        +hasVerifiedAnswer() boolean
+        +hide() void
+    }
+    class ForumAnswer {
+        -String body
+        -boolean verified
+        -LocalDateTime verifiedAt
+        +verify(User by, LocalDateTime when) void
+    }
+    class ContentFlag {
+        -FlagTarget targetType
+        -Long targetId
+        -String reason
+        -FlagStatus status
+        -String actionTaken
+        -LocalDateTime resolvedAt
+        +resolve(User by, String action) void
+        +dismiss(User by) void
+    }
+    class AdminActionLog {
+        -AdminActionType action
+        -FlagTarget targetType
+        -Long targetId
+        -String details
+    }
+    class ChatSession {
+        -Language language
+        -String title
+        -LocalDateTime lastMessageAt
+        +addMessage(SenderType s, String text, String imagePath, int tokens) ChatMessage
+        +isOwnedBy(String phone) boolean
+    }
+    class ChatMessage {
+        -SenderType sender
+        -String content
+        -String imagePath
+        -int tokensUsed
+        +isFromBot() boolean
+    }
+    class Notification {
+        -NotificationType type
+        -String messageKey
+        -String messageArg
+        -String link
+        -LocalDateTime readAt
+        +markRead() void
+        +isRead() boolean
+    }
+    class Outbreak {
+        -String diseaseName
+        -double centerLatitude
+        -double centerLongitude
+        -int confirmedCaseCount
+        -OutbreakStatus status
+        +updateConfirmedCaseCount(int n) void
+    }
+    class AdvisoryRule {
+        -String cropType
+        -String growthStage
+        -String season
+        -String region
+        -String adviceEn
+        -String adviceBn
+        -Severity severity
+        -Integer priority
+    }
+    class SeasonalRisk {
+        -Long id
+        -String region
+        -String crop
+        -Season season
+        -int riskScore
+        -RiskLevel riskLevel
+        -LocalDateTime lastCalculatedAt
+    }
+
+    BaseEntity <|-- User
+    User <|-- Farmer
+    User <|-- Expert
+    User <|-- FieldOfficer
+    User <|-- Admin
+
+    Farm "0..*" --> "1" Farmer : farmer
+    Farm "0..*" --> "0..*" Crop : currentCrops
+
+    DiseaseCase "0..*" --> "1" Farmer : farmer
+    DiseaseCase "0..*" --> "1" Crop : crop
+    DiseaseCase "0..*" --> "0..1" Expert : assignedExpert
+    DiseaseCase "0..*" --> "0..*" Symptom : symptoms
+    DiseaseCase "1" *-- "1..5" CaseImage : images
+    DiseaseCase "1" *-- "1..*" CaseStatusHistory : history
+
+    CaseEscalation "0..*" --> "1" DiseaseCase
+    CaseEscalation "0..*" --> "0..1" User : escalatedBy
+    TreatmentPrescription "0..1" --> "1" DiseaseCase
+    TreatmentPrescription "0..*" --> "1" Expert : prescribedBy
+    CaseFollowUp "0..*" --> "1" DiseaseCase
+    CaseFollowUp "0..*" --> "0..1" Expert : reviewedBy
+    DiagnosisFeedback "0..1" --> "1" DiseaseCase
+    DiagnosisFeedback "0..*" --> "1" User : submittedBy
+    FieldVerification "0..1" --> "1" DiseaseCase
+    FieldVerification "0..*" --> "1" FieldOfficer : officer
+
+    KnowledgeArticle "0..*" --> "1" Crop
+    KnowledgeArticle "0..*" --> "1" Expert : author
+    ForumPost "0..*" --> "1" User : author
+    ForumPost "0..*" --> "0..1" Crop : cropTag
+    ForumPost "1" *-- "0..*" ForumAnswer : answers
+    ForumAnswer "0..*" --> "1" User : author
+    ForumAnswer "0..*" --> "0..1" User : verifiedBy
+    ContentFlag "0..*" --> "1" User : reporter
+    ContentFlag "0..*" --> "0..1" User : resolvedBy
+    AdminActionLog "0..*" --> "1" User : admin
+
+    ChatSession "0..*" --> "1" User : user
+    ChatMessage "0..*" --> "1" ChatSession : session
+    Notification "0..*" --> "1" User : user
+
+    note for DiseaseCase "Status changes only through transitionTo(),\nwhich checks CaseStatus.canMoveTo() and\nappends a CaseStatusHistory row."
+    note for Outbreak "Outbreak, AdvisoryRule and SeasonalRisk have no\nforeign keys: they match cases and crops by\ndisease name, crop name and region text."
+```
+
+All entities except `SeasonalRisk` extend `BaseEntity` (`id`, `createdAt`, `updatedAt`); `User` uses
+JPA `JOINED` inheritance and the login id is the phone number.
 
 ## Technology Stack
 
