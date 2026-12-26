@@ -1,117 +1,97 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Analytics Dashboard')}"></head>
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head(#{analytics.title})}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 
 <main class="container py-4">
-    <div class="page-title">
-        <h1 class="h4"><i class="bi bi-bar-chart text-success me-2"></i>System Analytics Dashboard</h1>
-        <a th:href="@{/outbreak-map}" class="btn btn-outline-success">
-            <i class="bi bi-geo-alt me-1"></i>View Outbreak Map
-        </a>
-    </div>
+    <h1 class="h3" th:text="#{analytics.title}">Analytics</h1>
+    <p class="page-subtitle mb-3" th:text="#{analytics.subtitle}">Source of the figures</p>
 
-    <!-- Stats Row -->
-    <div class="row g-3 mb-3">
-        <div class="col-md-6">
-            <div class="metric">
-                <div class="metric-label">AI Diagnosis Accuracy</div>
-                <div class="metric-value" th:text="${analytics.aiAccuracy} + ' %'">0 %</div>
-            </div>
+    <dl class="stat-strip">
+        <div>
+            <dt th:text="#{analytics.total}">Cases</dt>
+            <dd th:text="${analytics.totalCases}">0</dd>
         </div>
-        <div class="col-md-6">
-            <div class="metric">
-                <div class="metric-label">Avg. Expert Response Time</div>
-                <div class="metric-value" th:text="${analytics.avgExpertResponseTimeHours} + ' hrs'">0 hrs</div>
-            </div>
+        <div>
+            <dt th:text="#{analytics.accuracy}">AI accuracy</dt>
+            <dd th:if="${analytics.aiAccuracy != null}" th:text="|${analytics.aiAccuracy}%|">0%</dd>
+            <dd class="stat-none" th:if="${analytics.aiAccuracy == null}" th:text="#{analytics.noData}">No data yet</dd>
         </div>
-    </div>
+        <div>
+            <dt th:text="#{analytics.responseTime}">Average time to resolve</dt>
+            <dd th:if="${analytics.avgExpertResponseTimeHours != null}" th:text="#{analytics.hours(${analytics.avgExpertResponseTimeHours})}">0 hours</dd>
+            <dd class="stat-none" th:if="${analytics.avgExpertResponseTimeHours == null}" th:text="#{analytics.noData}">No data yet</dd>
+        </div>
+    </dl>
 
-    <!-- Charts Row -->
     <div class="row g-3">
-        <div class="col-md-6">
-            <div class="card h-100">
-                <div class="card-body">
-                    <h2 class="h6 card-title">Cases by Disease</h2>
-                    <canvas id="diseaseChart" style="max-height: 320px;"></canvas>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-6">
-            <div class="card h-100">
-                <div class="card-body">
-                    <h2 class="h6 card-title">Cases by Region</h2>
-                    <canvas id="regionChart" style="max-height: 320px;"></canvas>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-12">
-            <div class="card">
-                <div class="card-body">
-                    <h2 class="h6 card-title">Cases by Crop</h2>
-                    <canvas id="cropChart" style="max-height: 300px;"></canvas>
-                </div>
-            </div>
-        </div>
+        <section class="col-12 col-lg-6">
+            <div class="card h-100"><div class="card-body">
+                <h2 class="h6" th:text="#{analytics.byMonth}">Chart</h2>
+                <p class="text-muted mb-0" th:if="${analytics.monthLabels.isEmpty()}" th:text="#{analytics.noData}">No data yet</p>
+                <div class="chart-box" th:unless="${analytics.monthLabels.isEmpty()}"><canvas id="monthChart" role="img" th:attr="aria-label=#{analytics.byMonth}"></canvas></div>
+            </div></div>
+        </section>
+        <section class="col-12 col-lg-6">
+            <div class="card h-100"><div class="card-body">
+                <h2 class="h6" th:text="#{analytics.byDisease}">Chart</h2>
+                <p class="text-muted mb-0" th:if="${analytics.diseaseLabels.isEmpty()}" th:text="#{analytics.noData}">No data yet</p>
+                <div class="chart-box" th:unless="${analytics.diseaseLabels.isEmpty()}"><canvas id="diseaseChart" role="img" th:attr="aria-label=#{analytics.byDisease}"></canvas></div>
+            </div></div>
+        </section>
+        <section class="col-12 col-lg-6">
+            <div class="card h-100"><div class="card-body">
+                <h2 class="h6" th:text="#{analytics.byRegion}">Chart</h2>
+                <p class="text-muted mb-0" th:if="${analytics.regionLabels.isEmpty()}" th:text="#{analytics.noData}">No data yet</p>
+                <div class="chart-box" th:unless="${analytics.regionLabels.isEmpty()}"><canvas id="regionChart" role="img" th:attr="aria-label=#{analytics.byRegion}"></canvas></div>
+            </div></div>
+        </section>
+        <section class="col-12 col-lg-6">
+            <div class="card h-100"><div class="card-body">
+                <h2 class="h6" th:text="#{analytics.byCrop}">Chart</h2>
+                <p class="text-muted mb-0" th:if="${analytics.cropLabels.isEmpty()}" th:text="#{analytics.noData}">No data yet</p>
+                <div class="chart-box" th:unless="${analytics.cropLabels.isEmpty()}"><canvas id="cropChart" role="img" th:attr="aria-label=#{analytics.byCrop}"></canvas></div>
+            </div></div>
+        </section>
     </div>
 </main>
 
 <footer th:replace="~{fragments/layout :: footer}"></footer>
 
-<!-- Chart.js -->
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<!-- JavaScript to render the charts -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 <script th:inline="javascript">
-    const diseaseLabels = /*[[${analytics.diseaseLabels}]]*/ [];
-    const diseaseCounts = /*[[${analytics.diseaseCounts}]]*/ [];
+    (function () {
+        const casesLabel = /*[[#{analytics.cases}]]*/ 'Cases';
+        Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
+        Chart.defaults.color = '#59665e';
 
-    const regionLabels = /*[[${analytics.regionLabels}]]*/ [];
-    const regionCounts = /*[[${analytics.regionCounts}]]*/ [];
-
-    const cropLabels = /*[[${analytics.cropLabels}]]*/ [];
-    const cropCounts = /*[[${analytics.cropCounts}]]*/ [];
-
-    new Chart(document.getElementById('diseaseChart'), {
-        type: 'pie',
-        data: {
-            labels: diseaseLabels,
-            datasets: [{
-                data: diseaseCounts,
-                backgroundColor: ['#dc3545', '#ffc107', '#0dcaf0', '#198754']
-            }]
+        // Every chart compares one count, so all use the same single colour. Names go on the side to stay readable.
+        function bars(id, labels, counts, sideways) {
+            const canvas = document.getElementById(id);
+            if (!canvas) { return; }
+            const countAxis = {beginAtZero: true, ticks: {precision: 0}, grid: {color: '#e6ebe7'}, border: {display: false}};
+            const nameAxis = {grid: {display: false}};
+            new Chart(canvas, {
+                type: 'bar',
+                data: {labels: labels, datasets: [{label: casesLabel, data: counts, backgroundColor: '#1b7a43', maxBarThickness: 26}]},
+                options: {
+                    indexAxis: sideways ? 'y' : 'x',
+                    maintainAspectRatio: false,
+                    plugins: {legend: {display: false}},
+                    scales: sideways ? {x: countAxis, y: nameAxis} : {x: nameAxis, y: countAxis}
+                }
+            });
         }
-    });
 
-    new Chart(document.getElementById('regionChart'), {
-        type: 'bar',
-        data: {
-            labels: regionLabels,
-            datasets: [{
-                label: 'Number of Cases',
-                data: regionCounts,
-                backgroundColor: '#1b7a43'
-            }]
-        },
-        options: { scales: { y: { beginAtZero: true } } }
-    });
-
-    new Chart(document.getElementById('cropChart'), {
-        type: 'line',
-        data: {
-            labels: cropLabels,
-            datasets: [{
-                label: 'Cases per Crop',
-                data: cropCounts,
-                borderColor: '#1b7a43',
-                tension: 0.3,
-                fill: false
-            }]
-        },
-        options: { scales: { y: { beginAtZero: true } } }
-    });
+        const locale = document.documentElement.lang || 'en';
+        const months = /*[[${analytics.monthLabels}]]*/ [];
+        bars('monthChart', months.map(m => new Date(m + '-01T00:00:00').toLocaleDateString(locale, {month: 'short', year: 'numeric'})),
+            /*[[${analytics.monthCounts}]]*/ [], false);
+        bars('diseaseChart', /*[[${analytics.diseaseLabels}]]*/ [], /*[[${analytics.diseaseCounts}]]*/ [], true);
+        bars('regionChart', /*[[${analytics.regionLabels}]]*/ [], /*[[${analytics.regionCounts}]]*/ [], true);
+        bars('cropChart', /*[[${analytics.cropLabels}]]*/ [], /*[[${analytics.cropCounts}]]*/ [], true);
+    })();
 </script>
 </body>
 </html>

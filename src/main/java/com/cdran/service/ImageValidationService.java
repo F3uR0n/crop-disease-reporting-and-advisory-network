@@ -14,7 +14,7 @@ import java.io.IOException;
 import java.util.Set;
 
 /**
- * Image quality check for case photos (Feature 1). Rejects, in this order:
+ * Image quality check for case photos. Rejects, in this order:
  * 1. wrong file type (only JPEG / PNG),
  * 2. files larger than 5 MB,
  * 3. images narrower than app.image.min-width pixels,

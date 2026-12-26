@@ -1,5 +1,6 @@
 package com.cdran.service;
 
+import org.hibernate.Hibernate;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -55,7 +56,9 @@ public class ForumService {
     @Transactional(readOnly = true)
     public List<ForumPost> searchPosts(Long cropId, String keyword) {
         String normalizedKeyword = keyword != null ? keyword.trim() : "";
-        return postRepository.searchVisible(PostStatus.HIDDEN, cropId, normalizedKeyword);
+        List<ForumPost> posts = postRepository.searchVisible(PostStatus.HIDDEN, cropId, normalizedKeyword);
+        posts.forEach(this::loadDetails);
+        return posts;
     }
 
     @Transactional(readOnly = true)
@@ -65,7 +68,16 @@ public class ForumService {
         if (post.getStatus() == PostStatus.HIDDEN) {
             throw new ResourceNotFoundException("Forum post not found", postId);
         }
+        loadDetails(post);
         return post;
+    }
+
+    /** Author, crop and answers are lazy; load them while the session is open, the page is rendered later. */
+    private void loadDetails(ForumPost post) {
+        Hibernate.initialize(post.getAuthor());
+        Hibernate.initialize(post.getCropTag());
+        Hibernate.initialize(post.getAnswers());
+        post.getAnswers().forEach(answer -> Hibernate.initialize(answer.getAuthor()));
     }
 
     @Transactional

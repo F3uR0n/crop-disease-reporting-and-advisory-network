@@ -16,7 +16,7 @@ import com.cdran.repository.DiseaseCaseRepository;
 import com.cdran.repository.UserRepository;
 
 /**
- * Feature: Expert Workload Balancing.
+ * Expert workload balancing.
  * Picks the least-loaded active expert whose open case count is below maxActiveCases.
  */
 @Service

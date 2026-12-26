@@ -15,8 +15,8 @@ import org.hibernate.type.SqlTypes;
 import java.time.LocalDateTime;
 
 /**
- * MODEL - Feature 16: one knowledge-base article describes one disease of one crop.
- * English text is required; Bangla is optional and falls back to English (Feature 19).
+ * MODEL - one knowledge-base article describes one disease of one crop.
+ * English text is required; Bangla is optional and falls back to English.
  * Domain rules (status changes, language fallback) live here, not in the controller or the view.
  */
 @Entity
@@ -27,9 +27,9 @@ public class KnowledgeArticle extends BaseEntity {
     @JoinColumn(name = "crop_id", nullable = false)
     private Crop crop;
 
-    /** Expert who first wrote the article. */
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "author_id", nullable = false)
+    /** Expert who first wrote the article; null for the starter articles that come with the application. */
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "author_id")
     private Expert author;
 
     @Column(name = "disease_name_en", nullable = false, length = 160)

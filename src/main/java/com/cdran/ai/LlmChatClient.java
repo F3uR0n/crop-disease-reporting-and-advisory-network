@@ -3,7 +3,7 @@ package com.cdran.ai;
 import java.util.List;
 
 /**
- * Contract for the advisory chatbot's language model (Feature 21).
+ * Contract for the advisory chatbot's language model.
  * ChatbotService depends on this interface only (Strategy pattern): the provider (OpenAI today)
  * can be swapped, and tests use a fake, without touching the service or controller.
  */

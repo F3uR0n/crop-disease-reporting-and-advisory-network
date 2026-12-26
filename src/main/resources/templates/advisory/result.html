@@ -1,39 +1,25 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Advisory Results')}"></head>
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head(#{advisory.title})}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 
-<main class="container py-4" style="max-width: 760px">
-    <a class="small text-decoration-none" th:href="@{/advisory}"><i class="bi bi-arrow-left me-1"></i>Search Again</a>
-    <h1 class="h4 mt-2 mb-1">Advisory Results</h1>
-    <p class="page-subtitle mb-3" th:text="'Showing advice for ' + ${searchCrop} + ' (' + ${searchStage} + ')'"></p>
+<main class="container container-form py-4">
+    <a class="back-link" th:href="@{/advisory}" th:text="#{advisory.again}">Choose again</a>
+    <h1 class="h3 mb-3" th:with="crop=#{'advisory.crop.' + ${searchCrop}}, stage=#{'advisory.stage.' + ${searchStage}}"
+        th:text="#{advisory.result.title(${crop}, ${stage})}">Advice</h1>
 
-    <!-- If no rules found -->
-    <div th:if="${#lists.isEmpty(rules)}" class="alert alert-warning">
-        No specific preventive advice found for this combination.
+    <div class="card empty-state" th:if="${rules.isEmpty()}">
+        <p th:text="#{advisory.result.empty}">No advice for this combination.</p>
+        <a class="btn btn-outline-success" th:href="@{/knowledge}" th:text="#{nav.knowledge}">Knowledge base</a>
     </div>
 
-    <!-- Loop through rules -->
-    <div class="d-flex flex-column gap-3">
-        <div th:each="rule : ${rules}" class="card advice-card"
-             th:classappend="|level-edge-${rule.severity.name()}|">
-            <div class="card-body">
-                <span class="level-badge mb-2"
-                      th:classappend="${rule.severity.name() == 'HIGH' or rule.severity.name() == 'CRITICAL'} ? 'level-CRITICAL' : (${rule.severity.name() == 'MEDIUM'} ? 'level-HIGH' : 'level-LOW')"
-                      th:text="${rule.severity}">SEVERITY</span>
-
-                <!-- Bilingual Text Display -->
-                <p class="fs-5 mb-0 mt-2" th:text="${#locale.language == 'bn' ? rule.adviceBn : rule.adviceEn}">Advice text here</p>
-
-                <!-- Show both languages as a fallback so you can see it works -->
-                <div class="mt-3 pt-3 border-top small text-muted">
-                    <p class="mb-1"><strong>EN:</strong> <span th:text="${rule.adviceEn}"></span></p>
-                    <p class="mb-0"><strong>BN:</strong> <span th:text="${rule.adviceBn}"></span></p>
-                </div>
-            </div>
-        </div>
-    </div>
+    <ul class="task-list" th:unless="${rules.isEmpty()}">
+        <li class="advice" th:each="rule : ${rules}">
+            <span class="level-badge" th:classappend="|level-${rule.severity.name()}|" th:text="#{'level.' + ${rule.severity}}">High</span>
+            <p th:text="${#locale.language == 'bn' ? rule.adviceBn : rule.adviceEn}">Advice text</p>
+        </li>
+    </ul>
 </main>
 
 <footer th:replace="~{fragments/layout :: footer}"></footer>

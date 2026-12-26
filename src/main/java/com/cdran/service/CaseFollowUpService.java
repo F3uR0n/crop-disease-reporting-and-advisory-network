@@ -1,5 +1,6 @@
 package com.cdran.service;
 
+import com.cdran.model.enums.CaseStatus;
 import com.cdran.dto.ExpertFollowUpReviewForm;
 import com.cdran.dto.FarmerFollowUpForm;
 import com.cdran.exception.BusinessRuleException;
@@ -50,6 +51,12 @@ public class CaseFollowUpService {
         return followUpRepository.findByCaseIdWithDetails(caseId);
     }
 
+    /** For experts, who may see the follow-ups of any case. */
+    @Transactional(readOnly = true)
+    public List<CaseFollowUp> listForCase(Long caseId) {
+        return followUpRepository.findByCaseIdWithDetails(caseId);
+    }
+
     @Transactional
     public CaseFollowUp submit(Long caseId, FarmerFollowUpForm form, String farmerPhone) {
         DiseaseCase diseaseCase = requireFarmerOwnedCase(caseId, farmerPhone);
@@ -61,6 +68,11 @@ public class CaseFollowUpService {
         notificationService.notify(prescription.getPrescribedBy(), NotificationType.FOLLOW_UP,
                 "notification.followup.submitted", String.valueOf(caseId), "/expert/follow-ups");
         return followUp;
+    }
+
+    @Transactional(readOnly = true)
+    public long countWaitingForReview() {
+        return followUpRepository.countByReviewedAtIsNull();
     }
 
     @Transactional(readOnly = true)
@@ -82,6 +94,9 @@ public class CaseFollowUpService {
         CaseFollowUp saved = followUpRepository.save(followUp);
 
         DiseaseCase diseaseCase = followUp.getDiseaseCase();
+        if (saved.isRecoveryConfirmed() && diseaseCase.getStatus().canMoveTo(CaseStatus.CLOSED)) {
+            diseaseCase.transitionTo(CaseStatus.CLOSED, saved.getExpertNotes());
+        }
         notificationService.notify(diseaseCase.getFarmer(), NotificationType.FOLLOW_UP,
                 "notification.followup.reviewed", String.valueOf(diseaseCase.getId()),
                 "/farmer/cases/" + diseaseCase.getId());

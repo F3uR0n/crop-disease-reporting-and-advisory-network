@@ -18,7 +18,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import java.security.Principal;
 
 /**
- * Feature 21: Advisory chatbot for farmers and field officers.
+ * Advisory chatbot for farmers and field officers.
  * GET  /chat                         - language choice + past conversations
  * POST /chat/sessions                - start a conversation in the chosen language
  * GET  /chat/sessions/{id}           - the conversation

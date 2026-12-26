@@ -10,5 +10,7 @@ public interface CaseEscalationRepository extends JpaRepository<CaseEscalation, 
 
     List<CaseEscalation> findByDiseaseCaseIdOrderByCreatedAtDesc(Long diseaseCaseId);
 
+    List<CaseEscalation> findByDiseaseCaseIdAndResolvedFalse(Long diseaseCaseId);
+
     boolean existsByDiseaseCaseIdAndResolvedFalse(Long diseaseCaseId);
 }

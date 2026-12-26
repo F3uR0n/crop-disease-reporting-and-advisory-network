@@ -5,7 +5,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 /**
- * Form object for creating/editing a knowledge-base article (Feature 16).
+ * Form object for creating/editing a knowledge-base article.
  * English fields are required; Bangla fields are optional (the page falls back to English).
  */
 public class KnowledgeArticleForm {

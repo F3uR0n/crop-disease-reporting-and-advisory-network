@@ -18,7 +18,7 @@ import com.cdran.repository.UserRepository;
 import com.cdran.service.ExpertWorkloadService;
 
 /**
- * Feature: Expert Workload Balancing — admin dashboard.
+ * Expert workload balancing — admin dashboard.
  * URL prefix /admin/** is restricted to ADMIN in SecurityConfig.
  */
 @Controller
@@ -58,12 +58,12 @@ public class AdminWorkloadController {
         User user = userRepository.findById(expertId)
                 .orElseThrow(() -> new IllegalStateException("Expert not found: " + expertId));
         if (!(user instanceof Expert expert)) {
-            redirect.addFlashAttribute("errorMessage", "Selected user is not an expert.");
+            redirect.addFlashAttribute("errorMessage", "workload.error.notExpert");
             return "redirect:/admin/workload";
         }
         workloadService.assignCase(caseId, expert);
-        redirect.addFlashAttribute("successMessage",
-                "Case #" + caseId + " assigned to " + expert.getFullName() + ".");
+        redirect.addFlashAttribute("successMessage", "workload.assigned");
+        redirect.addFlashAttribute("messageArgs", List.of(String.valueOf(caseId), expert.getFullName()));
         return "redirect:/admin/workload";
     }
 }

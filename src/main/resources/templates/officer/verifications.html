@@ -1,19 +1,18 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/layout :: head(#{verification.queue.title})}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 
-<!-- Feature 20: field officer's queue of high-risk cases + own verification history. -->
+<!-- field officer's queue of high-risk cases + own verification history. -->
 <main class="container py-4">
-    <h1 class="h3 mb-1"><i class="bi bi-shield-check text-success me-2"></i><span th:text="#{verification.queue.title}">Verify reports</span></h1>
+    <h1 class="h3 mb-1"><span th:text="#{verification.queue.title}">Verify reports</span></h1>
     <p class="text-muted" th:text="#{verification.queue.rule(${radiusKm})}">High-risk rule</p>
 
     <div class="alert alert-success" th:if="${successMessage}" th:text="#{${successMessage}}">Saved</div>
     <div class="alert alert-danger" th:if="${errorMessage}" th:text="#{${errorMessage}}">Error</div>
 
-    <div class="card empty-state mb-4" th:if="${queue.isEmpty()}">
-        <i class="bi bi-check2-circle"></i><span th:text="#{verification.queue.empty}">Nothing to verify.</span>
+    <div class="card empty-state mb-4" th:if="${queue.isEmpty()}"><span th:text="#{verification.queue.empty}">Nothing to verify.</span>
     </div>
 
     <div class="card mb-4" th:unless="${queue.isEmpty()}">
@@ -43,8 +42,7 @@
                     </td>
                     <td class="d-none d-md-table-cell text-muted small" th:text="${#temporals.format(c.createdAt, 'dd MMM yyyy, HH:mm')}">date</td>
                     <td class="text-end pe-3">
-                        <a class="btn btn-sm btn-success" th:href="@{/officer/verifications/{id}(id=${c.id})}">
-                            <i class="bi bi-clipboard-check"></i> <span class="d-none d-sm-inline" th:text="#{verification.action.verify}">Verify</span>
+                        <a class="btn btn-sm btn-success" th:href="@{/officer/verifications/{id}(id=${c.id})}"><span class="" th:text="#{verification.action.verify}">Verify</span>
                         </a>
                     </td>
                 </tr>
@@ -53,9 +51,8 @@
         </div>
     </div>
 
-    <h2 class="h5 mb-3"><i class="bi bi-clock-history text-success me-2"></i><span th:text="#{verification.history.title}">My verifications</span></h2>
-    <div class="card empty-state" th:if="${history.isEmpty()}">
-        <i class="bi bi-inbox"></i><span th:text="#{verification.history.empty}">No verifications yet.</span>
+    <h2 class="h5 mb-3"><span th:text="#{verification.history.title}">My verifications</span></h2>
+    <div class="card empty-state" th:if="${history.isEmpty()}"><span th:text="#{verification.history.empty}">No verifications yet.</span>
     </div>
     <div class="card" th:unless="${history.isEmpty()}">
         <div class="table-responsive">

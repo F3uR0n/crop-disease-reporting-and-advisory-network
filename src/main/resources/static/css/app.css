@@ -13,8 +13,13 @@
     --app-surface: #fff;
     --app-border: #dfe5e1;
     --app-text: #1f2a24;
-    --app-muted: #66736b;
-    --app-radius: .75rem;
+    --app-muted: #59665e;
+    --app-radius: .375rem;
+
+    --bs-body-font-family: "Hind Siliguri", "Noto Sans Bengali", "Nirmala UI", system-ui, sans-serif;
+    --bs-border-radius: .375rem;
+    --bs-border-radius-sm: .25rem;
+    --bs-border-radius-lg: .375rem;
 
     --bs-body-color: var(--app-text);
     --bs-body-bg: #fff; /* used by cards, inputs, tables; the page colour is set on body */
@@ -32,11 +37,57 @@
 
 body {
     font-size: 1.05rem;
-    background-color: var(--app-bg);
+    background: transparent; /* the farm scenes are drawn behind the body */
     color: var(--app-text);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+}
+
+/* ---------- Farm scenes behind every page: photo, then video, then a light veil that keeps text readable ---------- */
+html {
+    background-color: var(--app-bg);
+}
+
+body::before,
+body::after,
+.backdrop-video {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+body::before {
+    background: url("../images/bangladesh-farms.jpg") center / cover;
+}
+
+.backdrop-video {
+    object-fit: cover;
+    opacity: 0;
+}
+
+.backdrop-video.ready {
+    opacity: 1;
+}
+
+body::after {
+    background: rgba(244, 247, 243, .84);
+}
+
+/* The home page shows the field clearly; its text sits on solid panels instead. */
+body:has(.home-hero)::after {
+    background: rgba(20, 40, 25, .12);
+}
+
+/* Grey text that sits directly on the field, outside a card, needs more contrast */
+main > .text-muted,
+main > div:not(.card) > .text-muted,
+.page-subtitle {
+    color: #3d4a42 !important;
 }
 
 body > main {
@@ -45,7 +96,7 @@ body > main {
 
 h1, h2, h3, .h1, .h2, .h3 {
     font-weight: 600;
-    letter-spacing: -.01em;
+    line-height: 1.3;
 }
 
 h4, h5, h6, .h4, .h5, .h6 {
@@ -63,7 +114,7 @@ a {
 /* ---------- Header: top bar + section menu ---------- */
 .app-header {
     background: var(--app-surface);
-    box-shadow: 0 1px 0 var(--app-border);
+    border-bottom: 1px solid var(--app-border);
 }
 
 .app-topbar {
@@ -89,27 +140,14 @@ a {
     color: #fff;
 }
 
-.app-brand-mark {
-    flex: 0 0 auto;
-    width: 2rem;
-    height: 2rem;
-    border-radius: .5rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(255, 255, 255, .14);
-}
-
 .app-brand-name {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    line-height: 1.2;
 }
 
 .app-lang {
     display: inline-flex;
     border: 1px solid rgba(255, 255, 255, .35);
-    border-radius: .5rem;
+    border-radius: .3rem;
     overflow: hidden;
 }
 
@@ -135,7 +173,7 @@ a {
 .app-icon-btn {
     width: 2.4rem;
     height: 2.4rem;
-    border-radius: .5rem;
+    border-radius: .3rem;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -171,7 +209,7 @@ a {
     min-height: 36px;
     padding: .3rem .75rem;
     border: 1px solid rgba(255, 255, 255, .35);
-    border-radius: .5rem;
+    border-radius: .3rem;
     background: transparent;
     color: #fff;
     font-size: .9rem;
@@ -212,71 +250,129 @@ a {
 }
 
 .app-nav-list {
-    display: flex;
-    gap: .15rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 1rem;
     margin: 0;
-    padding: 0;
+    padding: .5rem 0;
     list-style: none;
-    overflow-x: auto;
-    white-space: nowrap;
-    scrollbar-width: none;
-}
-
-.app-nav-list::-webkit-scrollbar {
-    display: none;
 }
 
 .app-nav-link {
-    display: inline-flex;
-    align-items: center;
-    gap: .4rem;
-    padding: .75rem .7rem;
-    border-bottom: 2px solid transparent;
-    color: #4d5a52;
-    font-size: .93rem;
-    font-weight: 500;
+    display: block;
+    padding: .6rem 0;
+    border: 0;
+    background: none;
+    color: #3d4a42;
+    font-size: .95rem;
     text-decoration: none;
-}
-
-.app-nav-link i {
-    color: #7d8a82;
 }
 
 .app-nav-link:hover {
     color: var(--app-green-dark);
+    text-decoration: underline;
 }
 
 .app-nav-link.active {
     color: var(--app-green-dark);
-    border-bottom-color: var(--app-green);
+    font-weight: 600;
 }
 
-.app-nav-link.active i,
-.app-nav-link:hover i {
-    color: var(--app-green);
+@media (min-width: 992px) {
+    .app-nav-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 1.35rem;
+        padding: 0;
+    }
+
+    .app-nav-link {
+        padding: .65rem 0 .5rem;
+        border-bottom: 3px solid transparent;
+    }
+
+    .app-nav-link.active {
+        border-bottom-color: var(--app-green);
+    }
 }
 
 /* ---------- Footer ---------- */
 .app-footer {
     flex-shrink: 0;
-    margin-top: 2.5rem;
-    padding: 1.25rem 0;
-    border-top: 1px solid var(--app-border);
-    background: var(--app-surface);
-    color: var(--app-muted);
+    margin-top: 3rem;
+    padding: 2.25rem 0 1.25rem;
+    background: var(--app-green-dark);
+    color: #d5e6da;
+    font-size: .95rem;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 1.75rem 2.5rem;
+}
+
+.app-footer h2,
+.footer-name {
+    margin: 0 0 .5rem;
+    color: #fff;
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+.app-footer ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.app-footer li {
+    padding: .2rem 0;
+}
+
+.app-footer a {
+    color: #fff;
+    text-decoration-color: rgba(255, 255, 255, .4);
+}
+
+.app-footer a:hover {
+    text-decoration-color: #fff;
+}
+
+.footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: .5rem 1.5rem;
+    margin-top: 1.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, .2);
     font-size: .85rem;
+}
+
+.footer-bottom button {
+    min-height: 34px;
+    padding: .2rem .75rem;
+    border: 1px solid rgba(255, 255, 255, .4);
+    border-radius: .3rem;
+    background: transparent;
+    color: #fff;
 }
 
 /* ---------- Bootstrap components in the app style ---------- */
 .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     min-height: 44px;
-    border-radius: .55rem;
+    border-radius: .3rem;
     font-weight: 500;
 }
 
 .btn-sm {
     min-height: 34px;
-    border-radius: .45rem;
+    border-radius: .3rem;
 }
 
 .btn-success {
@@ -316,7 +412,6 @@ a {
 .card {
     border: 1px solid var(--app-border);
     border-radius: var(--app-radius);
-    box-shadow: 0 1px 2px rgba(16, 24, 20, .04);
 }
 
 .card-header,
@@ -341,7 +436,7 @@ a {
 .form-control,
 .form-select {
     border-color: #cfd8d2;
-    border-radius: .55rem;
+    border-radius: .3rem;
 }
 
 .form-control:focus,
@@ -368,10 +463,8 @@ a {
 
 .table > thead th {
     color: var(--app-muted);
-    font-size: .78rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: .03em;
+    font-size: .88rem;
+    font-weight: 500;
     background: #fafcfb;
     border-bottom-color: var(--app-border);
     white-space: nowrap;
@@ -395,7 +488,7 @@ a {
 }
 
 .alert {
-    border-radius: .6rem;
+    border-radius: .3rem;
 }
 
 .badge {
@@ -429,15 +522,7 @@ a {
     color: var(--app-green);
 }
 
-/* ---------- Page header box used at the top of many pages ---------- */
-.page-header {
-    background: var(--app-surface);
-    border: 1px solid var(--app-border);
-    border-radius: var(--app-radius);
-    padding: 1.25rem 1.5rem;
-}
-
-/* Simple title row for pages that do not use a page-header box */
+/* ---------- Page titles ---------- */
 .page-title {
     display: flex;
     align-items: center;
@@ -457,104 +542,210 @@ a {
     font-size: .95rem;
 }
 
-/* ---------- Dashboard feature cards ---------- */
-.feature-card {
-    height: 100%;
-    transition: border-color .15s, box-shadow .15s;
+.page-title + .alert,
+.back-link + .alert {
+    margin-top: .5rem;
 }
 
-a .feature-card:hover,
-a.feature-card:hover {
-    border-color: var(--app-green-border);
-    box-shadow: 0 2px 8px rgba(16, 24, 20, .06);
+.section-title {
+    font-size: 1.1rem;
+    margin-bottom: .6rem;
 }
 
-.feature-card .card-title {
-    color: var(--app-text);
+.back-link {
+    display: inline-block;
+    margin-bottom: .5rem;
+    font-size: .95rem;
 }
 
-.feature-card .badge {
-    font-weight: 500;
+.back-link::before {
+    content: "\2190\00a0";
 }
 
-/* ---------- Case status colours (Feature 4) ---------- */
-.status-badge {
-    font-weight: 500;
-    padding: .4em .7em;
+.container-form {
+    max-width: 44rem;
 }
 
-.status-SUBMITTED { background-color: #6c757d; }
-.status-AI_ANALYZED { background-color: #0d6efd; }
-.status-UNDER_REVIEW { background-color: #e8740c; }
-.status-RESOLVED { background-color: #198754; }
-.status-CLOSED { background-color: #343a40; }
-.status-REJECTED { background-color: #dc3545; }
-
-/* Dashboard counter cards: coloured left edge matching the status */
-.stat-card {
-    border-left: 4px solid #adb5bd;
+.text-prewrap {
+    white-space: pre-line;
 }
 
-.stat-card.stat-SUBMITTED { border-left-color: #6c757d; }
-.stat-card.stat-AI_ANALYZED { border-left-color: #0d6efd; }
-.stat-card.stat-UNDER_REVIEW { border-left-color: #e8740c; }
-.stat-card.stat-RESOLVED { border-left-color: #198754; }
-
-.stat-card .stat-number {
-    font-size: 2rem;
-    font-weight: 700;
-    line-height: 1;
-}
-
-.stat-card .stat-icon {
-    font-size: 1.6rem;
-    opacity: .35;
-}
-
-/* Plain figure box (analytics) */
-.metric {
+/* ---------- Lists of links or items: dashboards, outbreaks, advice, review queue ---------- */
+.task-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
     background: var(--app-surface);
     border: 1px solid var(--app-border);
     border-radius: var(--app-radius);
-    padding: 1.1rem 1.25rem;
-    height: 100%;
 }
 
-.metric-label {
-    color: var(--app-muted);
-    font-size: .9rem;
+.task-list > li + li {
+    border-top: 1px solid var(--app-border);
 }
 
-.metric-value {
-    font-size: 2rem;
-    font-weight: 700;
-    line-height: 1.2;
+.task-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .8rem 1rem;
     color: var(--app-text);
+    text-decoration: none;
+}
+
+a.task-row:hover {
+    background: #f5f8f6;
+}
+
+.task-title {
+    display: block;
+    font-weight: 600;
+    color: var(--app-text);
+}
+
+a.task-row .task-title,
+a.task-title {
+    color: var(--app-green-dark);
+}
+
+a.task-row:hover .task-title {
+    text-decoration: underline;
+}
+
+.task-desc {
+    display: block;
+    color: var(--app-muted);
+    font-size: .92rem;
+    line-height: 1.4;
+}
+
+.task-count {
+    flex: none;
+    font-size: .9rem;
+    font-weight: 600;
+    color: #8a4b08;
+}
+
+.advice {
+    padding: 1rem;
+}
+
+.advice p {
+    margin: .4rem 0 0;
+    font-size: 1.1rem;
+}
+
+.queue-item {
+    padding: .8rem 1rem;
+}
+
+.queue-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem 1.25rem;
+}
+
+.queue-name {
+    flex: 1 1 14rem;
+}
+
+.queue-item summary {
+    display: inline-block;
+    padding: .35rem 0;
+    color: var(--app-green);
+    font-size: .95rem;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: .15em;
+}
+
+.queue-item details[open] {
+    padding-bottom: .4rem;
+}
+
+/* ---------- Case status: plain text with a coloured dot ---------- */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    font-weight: 500;
+    font-size: .95rem;
+    white-space: nowrap;
+}
+
+.status-badge::before {
+    content: "";
+    flex: none;
+    width: .6rem;
+    height: .6rem;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.status-SUBMITTED::before { background: #6c757d; }
+.status-AI_ANALYZED::before { background: #1f6feb; }
+.status-UNDER_REVIEW::before { background: #d9730d; }
+.status-RESOLVED::before { background: #1b7a43; }
+.status-CLOSED::before { background: #343a40; }
+.status-REJECTED::before { background: #c62f3b; }
+
+/* A row of figures in one box */
+.stat-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+    gap: 1px;
+    margin: 0 0 1.5rem;
+    background: var(--app-border);
+    border: 1px solid var(--app-border);
+    border-radius: var(--app-radius);
+    overflow: hidden;
+}
+
+.stat-strip > div {
+    padding: .85rem 1rem;
+    background: var(--app-surface);
+}
+
+.stat-strip dt {
+    font-weight: 400;
+    color: var(--app-muted);
+    font-size: .95rem;
+}
+
+.stat-strip dd {
+    margin: .15rem 0 0;
+    font-size: 1.7rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.stat-strip dd.stat-none {
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 2;
+    color: var(--app-muted);
+}
+
+.chart-box {
+    position: relative;
+    height: 260px;
 }
 
 /* ---------- Risk / severity levels (forecasts, advisories) ---------- */
 .level-badge {
     display: inline-block;
-    padding: .25em .65em;
-    border-radius: 1rem;
-    font-size: .78rem;
-    font-weight: 600;
-    letter-spacing: .02em;
+    padding: .15em .55em;
+    border-radius: .25rem;
+    font-size: .88rem;
+    font-weight: 500;
 }
 
 .level-LOW { background: #e8f5ec; color: #145c32; }
 .level-MEDIUM { background: #fff4d6; color: #7a5a00; }
 .level-HIGH { background: #ffe7d4; color: #9a4100; }
 .level-CRITICAL { background: #fde2e4; color: #a51d2d; }
-
-.advice-card {
-    border-left: 4px solid #adb5bd;
-}
-
-.advice-card.level-edge-LOW { border-left-color: #198754; }
-.advice-card.level-edge-MEDIUM { border-left-color: #e8740c; }
-.advice-card.level-edge-HIGH,
-.advice-card.level-edge-CRITICAL { border-left-color: #dc3545; }
 
 /* ---------- Forum ---------- */
 .forum-post-title {
@@ -585,36 +776,65 @@ a.feature-card:hover {
     overflow: hidden;
 }
 
+.map-key {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    font-size: .95rem;
+}
+
+.map-key::before {
+    content: "";
+    width: .8rem;
+    height: .8rem;
+    border-radius: 50%;
+}
+
+.map-key-ACTIVE::before { background: #b42318; }
+.map-key-CONTAINED::before { background: #b25e09; }
+.map-key-RESOLVED::before { background: #1b7a43; }
+
 /* ---------- Case page: progress bar of the 4 main stages ---------- */
 .case-steps {
     display: flex;
-    gap: .5rem;
-    flex-wrap: wrap;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    list-style: none;
 }
 
-.case-steps .step {
+.case-steps li {
+    position: relative;
     flex: 1 1 0;
-    min-width: 7rem;
-    text-align: center;
-    padding: .75rem .5rem;
-    border-radius: .6rem;
-    background: #eef1ef;
-    border: 1px solid transparent;
-    color: #8a9399;
-    font-size: .9rem;
+    padding: 1.4rem .5rem 0 0;
+    border-top: 3px solid var(--app-border);
+    color: var(--app-muted);
+    font-size: .95rem;
+    line-height: 1.3;
+    margin-top: .5rem;
+    padding-top: .75rem;
 }
 
-.case-steps .step i {
-    display: block;
-    font-size: 1.4rem;
-    margin-bottom: .2rem;
+.case-steps li::before {
+    content: "";
+    position: absolute;
+    top: -.55rem;
+    left: 0;
+    width: .85rem;
+    height: .85rem;
+    border-radius: 50%;
+    border: 3px solid #b9c4bd;
+    background: #fff;
 }
 
-.case-steps .step.done {
-    background: var(--app-green-light);
-    border-color: var(--app-green-border);
-    color: var(--app-green-dark);
+.case-steps li.done {
+    border-top-color: var(--app-green);
+    color: var(--app-text);
     font-weight: 600;
+}
+
+.case-steps li.done::before {
+    border-color: var(--app-green);
+    background: var(--app-green);
 }
 
 /* Case page: vertical status history */
@@ -645,14 +865,13 @@ a.feature-card:hover {
     height: 12px;
     border-radius: 50%;
     background: var(--app-green);
-    box-shadow: 0 0 0 3px var(--app-green-light);
 }
 
 .case-photo {
     width: 100%;
     height: 180px;
     object-fit: cover;
-    border-radius: .6rem;
+    border-radius: .3rem;
     border: 1px solid var(--app-border);
     transition: opacity .15s;
 }
@@ -679,7 +898,7 @@ a.feature-card:hover {
 /* Clickable upload area */
 .upload-box {
     display: block;
-    border: 2px dashed #b6c7b8;
+    border: 1px dashed #8fa796;
     border-radius: var(--app-radius);
     padding: 1.75rem 1rem;
     text-align: center;
@@ -702,13 +921,13 @@ a.feature-card:hover {
     width: 100%;
     height: 90px;
     object-fit: cover;
-    border-radius: .5rem;
+    border-radius: .3rem;
 }
 
 /* Symptom checklist rendered as tappable tiles */
 .symptom-tile {
     border: 1px solid #dfe5de;
-    border-radius: .6rem;
+    border-radius: .3rem;
     padding: .55rem .75rem .55rem 2.2rem;
     background: #fff;
     height: 100%;
@@ -722,63 +941,103 @@ a.feature-card:hover {
 /* ---------- Notifications ---------- */
 .notification-item {
     border: 1px solid var(--app-border);
-    border-radius: .65rem !important;
+    margin-bottom: -1px;
+    background: var(--app-surface);
 }
 
-.notification-unread {
-    border-left: 4px solid var(--app-green) !important;
-    background: #fff;
-}
-
-.notification-icon {
-    width: 2.4rem;
-    height: 2.4rem;
+.notification-item::before {
+    content: "";
+    flex: none;
+    width: .6rem;
+    height: .6rem;
     border-radius: 50%;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--app-green-light);
-    color: var(--app-green);
-    flex-shrink: 0;
 }
 
+.notification-unread::before {
+    background: var(--app-green);
+}
+
+/* Shown instead of an empty table or list */
 .empty-state {
-    text-align: center;
-    padding: 2.5rem 1rem;
-    color: #7a867c;
+    display: block;
+    padding: 1.25rem 1rem;
+    color: var(--app-muted);
 }
 
-.empty-state i {
-    font-size: 2.6rem;
-    display: block;
-    margin-bottom: .5rem;
+.empty-state p:last-child {
+    margin-bottom: 0;
 }
 
 /* ---------- Home page ---------- */
 .home-hero {
-    background: var(--app-surface);
-    border: 1px solid var(--app-border);
-    border-radius: var(--app-radius);
-    padding: 3rem 1.5rem;
-}
-
-.home-feature {
     display: flex;
-    gap: .85rem;
-    align-items: flex-start;
+    align-items: center;
+    min-height: min(42rem, 80vh);
+    padding: 3rem 0;
 }
 
-.home-feature-icon {
-    flex: 0 0 2.6rem;
-    width: 2.6rem;
-    height: 2.6rem;
-    border-radius: .6rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--app-green-light);
-    color: var(--app-green-dark);
-    font-size: 1.2rem;
+.home-panel {
+    max-width: 30rem; /* leaves the right side free, so the farmers in the video are visible */
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    background: rgba(255, 255, 255, .94);
+    border-radius: var(--app-radius);
+}
+
+@media (max-width: 767.98px) {
+    .home-hero {
+        align-items: flex-end;
+        padding-bottom: 1rem;
+    }
+}
+
+.home-about {
+    padding: 2.5rem 0;
+    background: var(--app-surface);
+}
+
+
+main:has(.home-about) + .app-footer {
+    margin-top: 0;
+}
+
+.home-hero h1 {
+    max-width: 18ch;
+    font-size: clamp(1.9rem, 1.3rem + 2.6vw, 3rem);
+    line-height: 1.2;
+    text-wrap: balance;
+}
+
+html[lang="bn"] .home-hero h1 {
+    line-height: 1.35;
+}
+
+.home-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: .25rem 2.5rem;
+    margin: 0;
+    padding-left: 1.4rem;
+}
+
+.home-steps li {
+    padding: .35rem 0 .35rem .25rem;
+}
+
+.home-steps li::marker {
+    font-weight: 600;
+    color: var(--app-green);
+}
+
+.home-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1.5rem 2rem;
+    margin: 0 auto;
+}
+
+.home-features dd {
+    margin: .15rem 0 0;
+    color: var(--app-muted);
 }
 
 /* ---------- Login / register ---------- */
@@ -791,7 +1050,7 @@ a.feature-card:hover {
     max-width: 560px;
 }
 
-/* ---------- AI crop assistant (Feature 21) ---------- */
+/* ---------- AI crop assistant ---------- */
 .chat-shell {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -802,7 +1061,7 @@ a.feature-card:hover {
 .chat-sidebar {
     background: #fff;
     border: 1px solid #dfe5e1;
-    border-radius: .75rem;
+    border-radius: var(--app-radius);
     min-height: 0;
 }
 
@@ -841,18 +1100,6 @@ a.feature-card:hover {
 
 .chat-panel-header .min-w-0 {
     min-width: 0;
-}
-
-.chat-bot-mark {
-    flex: 0 0 2.25rem;
-    height: 2.25rem;
-    border-radius: .6rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--app-green-light);
-    color: var(--app-green-dark);
-    font-size: 1.1rem;
 }
 
 .chat-notice {
@@ -896,18 +1143,6 @@ a.feature-card:hover {
     align-items: flex-end;
 }
 
-.chat-avatar {
-    flex: 0 0 1.9rem;
-    height: 1.9rem;
-    border-radius: 50%;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--app-green-light);
-    color: var(--app-green-dark);
-    font-size: .95rem;
-}
-
 .chat-bubble {
     padding: .6rem .85rem;
     border-radius: .9rem;
@@ -936,7 +1171,7 @@ a.feature-card:hover {
 
 .chat-time {
     font-size: .7rem;
-    color: #8a948f;
+    color: #66736b;
     margin-top: .25rem;
     padding: 0 .25rem;
 }
@@ -949,7 +1184,7 @@ a.feature-card:hover {
     display: block;
     max-width: min(100%, 280px);
     max-height: 240px;
-    border-radius: .55rem;
+    border-radius: .3rem;
     object-fit: cover;
 }
 
@@ -974,7 +1209,7 @@ a.feature-card:hover {
     padding: .55rem .9rem;
     background: #fff;
     border: 1px solid var(--app-green);
-    border-radius: .6rem;
+    border-radius: .3rem;
     color: var(--app-green-dark);
     text-align: left;
     transition: background-color .15s ease;
@@ -1042,7 +1277,7 @@ a.feature-card:hover {
 .chat-error {
     margin-bottom: .5rem;
     padding: .45rem .7rem;
-    border-radius: .5rem;
+    border-radius: .3rem;
     background: #fdecee;
     color: #a51d2d;
     font-size: .875rem;
@@ -1050,7 +1285,7 @@ a.feature-card:hover {
 
 .composer-box {
     border: 1px solid #ced8d2;
-    border-radius: .75rem;
+    border-radius: var(--app-radius);
     padding: .45rem .5rem .4rem;
     background: #fff;
     transition: border-color .15s ease, box-shadow .15s ease;
@@ -1083,7 +1318,7 @@ a.feature-card:hover {
 .composer-icon-btn {
     width: 2.1rem;
     height: 2.1rem;
-    border-radius: .5rem;
+    border-radius: .3rem;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1098,7 +1333,7 @@ a.feature-card:hover {
 }
 
 .composer-meta {
-    color: #8a948f;
+    color: #66736b;
     font-size: .75rem;
 }
 
@@ -1107,7 +1342,7 @@ a.feature-card:hover {
     display: inline-flex;
     align-items: center;
     gap: .25rem;
-    border-radius: .55rem;
+    border-radius: .3rem;
 }
 
 .composer-attachment {
@@ -1118,7 +1353,7 @@ a.feature-card:hover {
     margin: .1rem .1rem .35rem;
     padding: .3rem .4rem;
     border: 1px solid #e1e7e3;
-    border-radius: .5rem;
+    border-radius: .3rem;
     background: #f7f9f8;
 }
 
@@ -1151,7 +1386,7 @@ a.feature-card:hover {
     display: block;
     margin-top: .4rem;
     text-align: center;
-    color: #8a948f;
+    color: #66736b;
     font-size: .72rem;
 }
 
@@ -1185,10 +1420,9 @@ a.feature-card:hover {
 .chat-sidebar-item {
     display: block;
     padding: .55rem .7rem;
-    border-radius: .5rem;
+    border-radius: .3rem;
     color: inherit;
     text-decoration: none;
-    border-left: 3px solid transparent;
 }
 
 .chat-sidebar-item:hover {
@@ -1198,7 +1432,6 @@ a.feature-card:hover {
 
 .chat-sidebar-item.active {
     background: var(--app-green-light);
-    border-left-color: var(--app-green);
 }
 
 .chat-sidebar-title {
@@ -1213,5 +1446,5 @@ a.feature-card:hover {
     display: flex;
     gap: .35rem;
     font-size: .72rem;
-    color: #8a948f;
+    color: #66736b;
 }

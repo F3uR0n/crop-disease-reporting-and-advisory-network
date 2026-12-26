@@ -52,7 +52,9 @@ public class Notification extends BaseEntity {
         this.user = user;
         this.type = type;
         this.messageKey = messageKey;
-        this.messageArg = messageArg;
+        // Disease names may be longer than this column.
+        this.messageArg = messageArg != null && messageArg.length() > 100
+                ? messageArg.substring(0, 97) + "..." : messageArg;
         this.link = link;
     }
 

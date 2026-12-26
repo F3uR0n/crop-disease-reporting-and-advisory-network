@@ -1,5 +1,7 @@
 package com.cdran.controller;
 
+import jakarta.validation.Valid;
+import org.springframework.validation.BindingResult;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Controller;
@@ -45,7 +47,12 @@ public class FarmController {
     }
 
     @PostMapping("/save")
-    public String saveFarm(@ModelAttribute Farm farm, @AuthenticationPrincipal(expression = "username") String phone) {
+    public String saveFarm(@Valid @ModelAttribute("farm") Farm farm, BindingResult result, Model model,
+                           @AuthenticationPrincipal(expression = "username") String phone) {
+        if (result.hasErrors()) {
+            model.addAttribute("allCrops", cropRepository.findAll());
+            return "farmer/farm-form";
+        }
         farmService.saveFarm(farm, requireFarmer(phone));
         return "redirect:/farmer/farms";
     }

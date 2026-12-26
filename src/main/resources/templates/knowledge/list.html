@@ -1,15 +1,14 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
-<!-- VIEW - Feature 16: searchable library of published articles (all logged-in users). -->
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<!-- VIEW - searchable library of published articles (all logged-in users). -->
 <head th:replace="~{fragments/layout :: head(#{knowledge.page.title})}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 
 <main class="container py-4">
     <div class="d-flex align-items-center flex-wrap gap-2 mb-3">
-        <h1 class="h3 me-auto mb-0"><i class="bi bi-book text-success me-2"></i><span th:text="#{knowledge.page.title}">Disease and treatment library</span></h1>
-        <a sec:authorize="hasRole('EXPERT')" class="btn btn-outline-success btn-sm" th:href="@{/expert/knowledge}">
-            <i class="bi bi-pencil-square me-1"></i><span th:text="#{knowledge.action.manage}">Manage articles</span>
+        <h1 class="h3 me-auto mb-0"><span th:text="#{knowledge.page.title}">Disease and treatment library</span></h1>
+        <a sec:authorize="hasRole('EXPERT')" class="btn btn-outline-success btn-sm" th:href="@{/expert/knowledge}"><span th:text="#{knowledge.action.manage}">Manage articles</span>
         </a>
     </div>
 
@@ -27,12 +26,11 @@
                    th:placeholder="#{knowledge.search.placeholder}">
         </div>
         <div class="col-12 col-md-2 d-grid">
-            <button class="btn btn-success" type="submit"><i class="bi bi-search me-1"></i><span th:text="#{knowledge.action.search}">Search</span></button>
+            <button class="btn btn-success" type="submit"><span th:text="#{knowledge.action.search}">Search</span></button>
         </div>
     </form>
 
-    <div class="card empty-state" th:if="${articles.isEmpty()}">
-        <i class="bi bi-journal-x"></i><span th:text="#{knowledge.empty}">No articles found.</span>
+    <div class="card empty-state" th:if="${articles.isEmpty()}"><span th:text="#{knowledge.empty}">No articles found.</span>
     </div>
 
     <div class="row g-3" th:unless="${articles.isEmpty()}">

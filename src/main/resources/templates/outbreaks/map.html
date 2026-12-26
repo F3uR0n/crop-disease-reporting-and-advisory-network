@@ -1,76 +1,78 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Regional Outbreak Map')}"></head>
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head(#{outbreak.map.title})}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 
-<!-- Leaflet CSS -->
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-
 <main class="container py-4">
-    <div class="page-title">
-        <div>
-            <h1 class="h4"><i class="bi bi-map text-success me-2"></i>Regional Outbreak Map</h1>
-            <p class="page-subtitle">Live tracking of active disease outbreaks</p>
-        </div>
-        <a th:href="@{/dashboard}" class="btn btn-outline-secondary">
-            <i class="bi bi-arrow-left me-1"></i>Back to Dashboard
-        </a>
+    <h1 class="h3" th:text="#{outbreak.map.title}">Outbreak map</h1>
+    <p class="page-subtitle mb-3" th:text="#{outbreak.map.subtitle}">What the circles mean.</p>
+    <ul th:replace="~{fragments/layout :: outbreakTabs('map')}"></ul>
+
+    <div class="d-flex flex-wrap align-items-center gap-3 mb-3">
+        <select class="form-select w-auto" id="diseaseFilter" th:attr="aria-label=#{outbreak.map.disease}">
+            <option value="" th:text="#{outbreak.map.allDiseases}">All diseases</option>
+        </select>
+        <span class="map-key map-key-ACTIVE" th:text="#{outbreak.status.ACTIVE}">Active</span>
+        <span class="map-key map-key-CONTAINED" th:text="#{outbreak.status.CONTAINED}">Contained</span>
+        <span class="map-key map-key-RESOLVED" th:text="#{outbreak.status.RESOLVED}">Resolved</span>
     </div>
 
-    <!-- The Map Container -->
     <div id="map" class="map-frame"></div>
 </main>
 
 <footer th:replace="~{fragments/layout :: footer}"></footer>
 
-<!-- Leaflet JS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
 <script th:inline="javascript">
-    /*
-     * Thymeleaf will automatically convert the Java List<Outbreak>
-     * into a JSON array here!
-     */
-    const outbreaks = /*[[${outbreaks}]]*/ [];
+    (function () {
+        const outbreaks = /*[[${outbreaks}]]*/ [];
+        const casesLabel = /*[[#{outbreak.map.cases}]]*/ 'Confirmed cases';
+        const statusText = {
+            ACTIVE: /*[[#{outbreak.status.ACTIVE}]]*/ 'Active',
+            CONTAINED: /*[[#{outbreak.status.CONTAINED}]]*/ 'Contained',
+            RESOLVED: /*[[#{outbreak.status.RESOLVED}]]*/ 'Resolved'
+        };
+        const colours = {ACTIVE: '#b42318', CONTAINED: '#b25e09', RESOLVED: '#1b7a43'};
 
-    // Initialize the map and set the view to Bangladesh [Lat, Long] and Zoom Level
-    const map = L.map('map').setView([23.6850, 90.3563], 7);
+        // Centre of Bangladesh
+        const map = L.map('map').setView([23.6850, 90.3563], 7);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+        const layer = L.layerGroup().addTo(map);
 
-    // Add the OpenStreetMap tiles
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: '© OpenStreetMap contributors'
-    }).addTo(map);
-
-    // Loop through the outbreaks and add markers
-    outbreaks.forEach(function(outbreak) {
-
-        // Determine marker color based on status
-        let markerColor = 'red';
-        if (outbreak.status === 'RESOLVED') {
-            markerColor = 'green';
-        } else if (outbreak.status === 'MONITORING') {
-            markerColor = 'orange';
+        // Disease names are typed by people, so they are added as text and never as HTML.
+        function popup(outbreak) {
+            const box = document.createElement('div');
+            const name = document.createElement('strong');
+            name.textContent = outbreak.diseaseName;
+            const details = document.createElement('div');
+            details.textContent = casesLabel + ': ' + outbreak.confirmedCaseCount + ' (' + statusText[outbreak.status] + ')';
+            box.append(name, details);
+            return box;
         }
 
-        // Create a custom colored circle marker
-        const marker = L.circleMarker([outbreak.centerLatitude, outbreak.centerLongitude], {
-            color: markerColor,
-            fillColor: markerColor,
-            fillOpacity: 0.5,
-            radius: Math.min(10 + outbreak.confirmedCaseCount, 30) // Radius grows with cases, max 30
-        }).addTo(map);
+        function draw(disease) {
+            layer.clearLayers();
+            outbreaks.filter(o => !disease || o.diseaseName.toLowerCase() === disease).forEach(function (o) {
+                L.circleMarker([o.centerLatitude, o.centerLongitude], {
+                    color: colours[o.status],
+                    fillColor: colours[o.status],
+                    fillOpacity: 0.4,
+                    radius: Math.min(10 + o.confirmedCaseCount, 30)
+                }).bindPopup(popup(o)).addTo(layer);
+            });
+        }
 
-        // Add a popup with the disease details
-        marker.bindPopup(`
-            <div class="text-center">
-                <strong class="d-block text-danger">${outbreak.diseaseName}</strong>
-                <span class="small">Cases: <b>${outbreak.confirmedCaseCount}</b></span><br/>
-                <span class="small text-uppercase fw-semibold text-muted">${outbreak.status}</span>
-            </div>
-        `);
-    });
+        const filter = document.getElementById('diseaseFilter');
+        const names = new Map(outbreaks.map(o => [o.diseaseName.toLowerCase(), o.diseaseName]));
+        names.forEach((label, value) => filter.add(new Option(label, value)));
+        filter.addEventListener('change', () => draw(filter.value));
+        draw('');
+    })();
 </script>
 </body>
 </html>

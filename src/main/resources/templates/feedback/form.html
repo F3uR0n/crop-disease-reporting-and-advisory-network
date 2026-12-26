@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/layout :: head(#{feedback.page.title})}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 
 <main class="container py-4" style="max-width: 760px">
-    <h1 class="h4 mb-3"><i class="bi bi-clipboard-check text-success me-2"></i><span th:text="#{feedback.page.title}">Diagnosis &amp; Recovery Feedback</span></h1>
+    <a class="back-link" th:href="@{/cases/{id}(id=${caseId})}" th:text="#{case.backToCase}">Back to case</a>
+    <h1 class="h3 mb-3"><span th:text="#{feedback.page.title}">Diagnosis &amp; Recovery Feedback</span></h1>
 
     <div th:if="${successMessage}" class="alert alert-success" th:text="#{${successMessage}}">Feedback saved</div>
 
@@ -18,23 +19,23 @@
                 <div class="col-12 col-md-4">
                     <label class="form-label" for="decision" th:text="#{feedback.label.decision}">Diagnosis Accuracy Decision</label>
                     <select th:field="*{decision}" class="form-select" th:errorclass="is-invalid">
-                        <option value="">--</option>
-                        <option th:each="d : ${decisions}" th:value="${d}" th:text="${d}">CONFIRMED</option>
+                        <option value="" th:text="#{case.field.choose}">Choose...</option>
+                        <option th:each="d : ${decisions}" th:value="${d}" th:text="#{'reviewDecision.' + ${d}}">Confirmed</option>
                     </select>
                     <div class="invalid-feedback" th:if="${#fields.hasErrors('decision')}" th:errors="*{decision}"></div>
                 </div>
                 <div class="col-12 col-md-4">
                     <label class="form-label" for="recoveryOutcome" th:text="#{feedback.label.outcome}">Recovery Outcome</label>
                     <select th:field="*{recoveryOutcome}" class="form-select" th:errorclass="is-invalid">
-                        <option value="">--</option>
-                        <option th:each="o : ${outcomes}" th:value="${o}" th:text="${o}">RECOVERED</option>
+                        <option value="" th:text="#{case.field.choose}">Choose...</option>
+                        <option th:each="o : ${outcomes}" th:value="${o}" th:text="#{'followup.outcome.' + ${o}}">Recovered</option>
                     </select>
                     <div class="invalid-feedback" th:if="${#fields.hasErrors('recoveryOutcome')}" th:errors="*{recoveryOutcome}"></div>
                 </div>
                 <div class="col-12 col-md-4">
                     <label class="form-label" for="followUpStatus" th:text="#{feedback.label.followUpStatus}">Follow-Up Status</label>
                     <select th:field="*{followUpStatus}" class="form-select" th:errorclass="is-invalid">
-                        <option th:each="s : ${followUpStatuses}" th:value="${s}" th:text="${s}">ANSWERED</option>
+                        <option th:each="s : ${followUpStatuses}" th:value="${s}" th:text="#{'followUpStatus.' + ${s}}">Answered</option>
                     </select>
                     <div class="invalid-feedback" th:if="${#fields.hasErrors('followUpStatus')}" th:errors="*{followUpStatus}"></div>
                 </div>

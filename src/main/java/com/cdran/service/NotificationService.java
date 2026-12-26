@@ -11,7 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
 /**
- * Creates and reads in-app notifications (Feature 4).
+ * Creates and reads in-app notifications.
  * Other features (expert review, outbreak alerts, follow-ups...) also call notify().
  */
 @Service

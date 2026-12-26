@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/layout :: head(#{moderation.tab.log})}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
@@ -7,8 +7,7 @@
 <main class="container py-4">
     <div th:replace="~{admin/moderation/tabs :: tabs('log')}"></div>
 
-    <div class="card empty-state" th:if="${actions.isEmpty()}">
-        <i class="bi bi-journal"></i><span th:text="#{moderation.log.empty}">No actions yet.</span>
+    <div class="card empty-state" th:if="${actions.isEmpty()}"><span th:text="#{moderation.log.empty}">No actions yet.</span>
     </div>
 
     <div class="card" th:unless="${actions.isEmpty()}">

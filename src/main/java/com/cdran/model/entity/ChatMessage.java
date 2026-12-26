@@ -13,7 +13,7 @@ import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
 /**
- * One message in a {@link ChatSession} (Feature 21): a question from the user (optionally with a crop photo)
+ * One message in a {@link ChatSession}: a question from the user (optionally with a crop photo)
  * or an answer from the bot. Created only through {@link ChatSession#addMessage}.
  */
 @Entity

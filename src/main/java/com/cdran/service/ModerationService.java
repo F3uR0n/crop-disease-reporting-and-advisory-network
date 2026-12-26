@@ -36,7 +36,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Feature 20 (admin side): expert approval, flagged-content moderation, duplicate / fake report handling.
+ * Admin moderation: expert approval, flagged-content moderation, duplicate / fake report handling.
  * Every state-changing method writes one AdminActionLog row, so the audit trail is complete.
  * Re-uses existing services instead of duplicating rules:
  * CaseService.changeStatus (case state machine + farmer notification) and ForumService.hidePost.

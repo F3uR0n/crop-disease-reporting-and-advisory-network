@@ -1,6 +1,6 @@
 package com.cdran.model.enums;
 
-/** Kind of treatment plan (Feature 7). */
+/** Kind of treatment plan. */
 public enum TreatmentType {
     CHEMICAL, ORGANIC, MIXED
 }

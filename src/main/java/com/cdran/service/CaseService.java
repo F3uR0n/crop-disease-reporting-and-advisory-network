@@ -28,13 +28,19 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Business rules for submitting (Feature 1) and tracking (Feature 4) disease cases.
+ * Business rules for submitting and tracking disease cases.
  * Farmers are identified by their login phone number (the Spring Security username).
  */
 @Service
 public class CaseService {
 
     static final int MAX_IMAGES = 5;
+
+    /** If the typed place is further than this from the phone, the farmer is reporting a field somewhere else. */
+    private static final double SAME_PLACE_KM = 60;
+
+    private record Location(String name, double latitude, double longitude, boolean exact) {
+    }
 
     private final DiseaseCaseRepository caseRepository;
     private final CropRepository cropRepository;
@@ -43,11 +49,12 @@ public class CaseService {
     private final ImageValidationService imageValidationService;
     private final ImageStorageService imageStorageService;
     private final NotificationService notificationService;
+    private final PlaceService placeService;
 
     public CaseService(DiseaseCaseRepository caseRepository, CropRepository cropRepository,
                        SymptomRepository symptomRepository, UserRepository userRepository,
                        ImageValidationService imageValidationService, ImageStorageService imageStorageService,
-                       NotificationService notificationService) {
+                       NotificationService notificationService, PlaceService placeService) {
         this.caseRepository = caseRepository;
         this.cropRepository = cropRepository;
         this.symptomRepository = symptomRepository;
@@ -55,9 +62,10 @@ public class CaseService {
         this.imageValidationService = imageValidationService;
         this.imageStorageService = imageStorageService;
         this.notificationService = notificationService;
+        this.placeService = placeService;
     }
 
-    // ---------------------------------------------------------------- Feature 1: submission
+    // ---------------------------------------------------------------- Submission
 
     /** Values for the crop dropdown on the form. */
     @Transactional(readOnly = true)
@@ -82,6 +90,8 @@ public class CaseService {
             throw new BusinessRuleException("symptomIds", "case.error.noSymptoms");
         }
 
+        Location location = locate(form);
+
         // An empty file input still sends one empty file, so ignore empty ones.
         List<MultipartFile> files = form.getImages().stream().filter(f -> !f.isEmpty()).toList();
         if (files.isEmpty() || files.size() > MAX_IMAGES) {
@@ -96,7 +106,8 @@ public class CaseService {
 
         String description = StringUtils.hasText(form.getDescription()) ? form.getDescription().trim() : null;
         DiseaseCase diseaseCase = new DiseaseCase(farmer, crop, form.getGrowthStage(), description,
-                form.getLatitude(), form.getLongitude(), new HashSet<>(symptoms));
+                location.latitude(), location.longitude(), new HashSet<>(symptoms));
+        diseaseCase.setLocation(location.name(), location.exact());
 
         for (int i = 0; i < files.size(); i++) {
             String path = imageStorageService.store(files.get(i));
@@ -109,11 +120,11 @@ public class CaseService {
         return diseaseCase;
     }
 
-    // ---------------------------------------------------------------- Feature 4: tracking
+    // ---------------------------------------------------------------- Tracking
 
     /**
      * The single place where a case changes status. Writes the history row (inside the entity)
-     * and notifies the farmer. Will be called by AI diagnosis (F2/F3) and expert review (F6).
+     * and notifies the farmer. Also used by admin moderation.
      */
     @Transactional
     public void changeStatus(Long caseId, CaseStatus next, String note) {
@@ -166,6 +177,24 @@ public class CaseService {
     }
 
     // ---------------------------------------------------------------- helpers
+
+    /** Uses the phone's position if there is one, otherwise the upazila or district named in the typed text. */
+    private Location locate(CaseSubmissionForm form) {
+        String name = StringUtils.hasText(form.getLocationName()) ? form.getLocationName().trim() : null;
+        boolean hasGps = form.getLatitude() != null && form.getLongitude() != null;
+        if (name == null && !hasGps) {
+            throw new BusinessRuleException("locationName", "case.error.locationRequired");
+        }
+        PlaceService.Place typed = placeService.find(name).orElse(null);
+        if (hasGps && (typed == null || GeoDistance.km(form.getLatitude(), form.getLongitude(),
+                typed.latitude(), typed.longitude()) <= SAME_PLACE_KM)) {
+            return new Location(name, form.getLatitude(), form.getLongitude(), true);
+        }
+        if (typed == null) {
+            throw new BusinessRuleException("locationName", "case.error.locationUnknown");
+        }
+        return new Location(name, typed.latitude(), typed.longitude(), false);
+    }
 
     /**
      * Images, symptoms and history are loaded lazily. The page is rendered after this transaction ends,

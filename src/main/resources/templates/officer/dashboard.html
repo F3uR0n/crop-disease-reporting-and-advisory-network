@@ -1,18 +1,34 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head th:replace="~{fragments/layout :: head(#{dashboard.officer})}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 
 <main class="container py-4">
-    <h1 class="h3" th:text="#{dashboard.officer}">Dashboard</h1>
-    <p class="text-muted"><span th:text="#{dashboard.signedInAs}">Signed in as</span> <span sec:authentication="name"></span></p>
-
-    <!-- Placeholder cards: each one becomes a link when its feature is built (see docs/roadmap.md). -->
-    <div class="row g-3">
-        <div class="col-12 col-md-6 col-lg-4"><a class="text-decoration-none" th:href="@{/officer/verifications}"><div class="card feature-card"><div class="card-body"><h2 class="h6 card-title" th:text="#{verification.queue.title}">Verify on-ground reports</h2><span class="badge text-bg-success">F20</span></div></div></a></div>
-        <div class="col-12 col-md-6 col-lg-4"><a class="text-decoration-none" th:href="@{/chat}"><div class="card feature-card"><div class="card-body"><h2 class="h6 card-title"><i class="bi bi-robot me-2 text-success"></i><span th:text="#{nav.chat}">AI assistant</span></h2><span class="badge text-bg-success">F21</span></div></div></a></div>
-        <div class="col-12 col-md-6 col-lg-4"><div class="card feature-card"><div class="card-body"><h2 class="h6 card-title">F12 Outbreak map</h2><span class="badge text-bg-secondary">Sprint 3</span></div></div></div>
+    <div class="page-title">
+        <div>
+            <h1 class="h3" th:text="${userName}">Name</h1>
+            <p class="page-subtitle" th:text="#{dashboard.officer}">Dashboard</p>
+        </div>
+    </div>
+    <div class="row g-4">
+        <section class="col-12 col-lg-6">
+            <h2 class="section-title" th:text="#{dashboard.section.work}">Section</h2>
+            <ul class="task-list">
+                <li th:replace="~{fragments/layout :: taskRow('/officer/verifications', 'nav.verifications', 'dashboard.desc.verifications', ${verificationCount})}"></li>
+                <li th:replace="~{fragments/layout :: taskRow('/chat', 'nav.chat', 'dashboard.desc.chat', null)}"></li>
+            </ul>
+        </section>
+        <section class="col-12 col-lg-6">
+            <h2 class="section-title" th:text="#{dashboard.section.information}">Section</h2>
+            <ul class="task-list">
+                <li th:replace="~{fragments/layout :: taskRow('/outbreaks', 'nav.outbreaks', 'dashboard.desc.outbreaks', null)}"></li>
+                <li th:replace="~{fragments/layout :: taskRow('/outbreak-map', 'nav.map', 'dashboard.desc.map', null)}"></li>
+                <li th:replace="~{fragments/layout :: taskRow('/advisory/forecasts', 'nav.forecasts', 'dashboard.desc.forecasts', null)}"></li>
+                <li th:replace="~{fragments/layout :: taskRow('/knowledge', 'nav.knowledge', 'dashboard.desc.knowledge', null)}"></li>
+                <li th:replace="~{fragments/layout :: taskRow('/forum', 'nav.community', 'dashboard.desc.community', null)}"></li>
+            </ul>
+        </section>
     </div>
 </main>
 

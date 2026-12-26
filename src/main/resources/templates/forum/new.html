@@ -1,14 +1,12 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/layout :: head(#{forum.action.newPost})}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 
 <main class="container py-4" style="max-width: 760px">
-    <a class="small text-decoration-none" th:href="@{/forum}">
-        <i class="bi bi-arrow-left me-1"></i><span th:text="#{forum.page.title}">Community Discussion Board</span>
-    </a>
-    <h1 class="h4 mt-2 mb-3" th:text="#{forum.action.newPost}">Ask a Question</h1>
+    <a class="back-link" th:href="@{/forum}" th:text="#{forum.page.title}">Community Discussion Board</a>
+    <h1 class="h3 mt-2 mb-3" th:text="#{forum.action.newPost}">Ask a Question</h1>
 
     <form th:action="@{/forum/posts}"
           th:object="${postForm}"
@@ -24,8 +22,8 @@
             <div class="mb-3">
                 <label class="form-label" for="cropId" th:text="#{forum.label.crop}">Crop Tag</label>
                 <select th:field="*{cropId}" class="form-select">
-                    <option value="" th:text="#{forum.filter.allCrops}">None</option>
-                    <option th:each="c : ${crops}" th:value="${c.id}" th:text="${c.nameEn}">Crop</option>
+                    <option value="" th:text="#{forum.crop.none}">None</option>
+                    <option th:each="c : ${crops}" th:value="${c.id}" th:text="${c.name(#locale.language)}">Crop</option>
                 </select>
             </div>
 

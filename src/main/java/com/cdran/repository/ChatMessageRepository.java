@@ -10,7 +10,7 @@ import org.springframework.data.repository.query.Param;
 import java.time.LocalDateTime;
 import java.util.List;
 
-/** Data access for chatbot messages (Feature 21). */
+/** Data access for chatbot messages. */
 public interface ChatMessageRepository extends JpaRepository<ChatMessage, Long> {
 
     /** Whole conversation, oldest first, for the chat page. */

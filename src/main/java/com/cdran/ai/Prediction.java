@@ -5,7 +5,7 @@ package com.cdran.ai;
  *
  * @param label       disease name as returned by the model (matched against the Disease table later)
  * @param confidence  0.0 - 1.0. For an LLM this is self-reported, not calibrated, so the
- *                    escalation threshold is tuned from measured accuracy (Feature 8)
+ *                    escalation threshold is tuned from measured accuracy
  * @param reasoning   short explanation shown to the expert reviewer
  * @param modelName   which model produced it (stored for accuracy analytics)
  * @param rawResponse full provider response, stored for debugging/audit

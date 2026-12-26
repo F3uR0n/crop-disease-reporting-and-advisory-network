@@ -9,7 +9,7 @@ import jakarta.persistence.Table;
 
 /**
  * Farmer: reports cases, manages fields, tracks cases, gets alerts and advice.
- * TODO (Sprint 1, Feature 5): add @ManyToOne Region and @OneToMany List&lt;Field&gt; once Region/Field entities exist.
+ * TODO: add @ManyToOne Region and @OneToMany List&lt;Field&gt; once Region/Field entities exist.
  */
 @Entity
 @Table(name = "farmers")

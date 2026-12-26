@@ -1,13 +1,14 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head th:replace="~{fragments/layout :: head(#{error.notFound})}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
-<main class="container py-5 text-center">
-    <h1 class="h3" th:text="#{error.notFound}">Not found</h1>
-    <p class="text-muted" th:if="${message}" th:text="${message}"></p>
-    <a class="btn btn-success" th:href="@{/}" th:text="#{nav.home}">Home</a>
+
+<main class="container container-form py-5">
+    <h1 class="h3" th:text="#{error.notFound}">Error</h1>
+    <a class="btn btn-success mt-3" th:href="@{/}" th:text="#{nav.home}">Home</a>
 </main>
+
 <footer th:replace="~{fragments/layout :: footer}"></footer>
 </body>
 </html>

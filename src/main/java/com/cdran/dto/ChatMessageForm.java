@@ -4,7 +4,7 @@ import jakarta.validation.constraints.Size;
 import org.springframework.web.multipart.MultipartFile;
 
 /**
- * What the user sends to the chatbot (Feature 21): a question, a crop photo, or both.
+ * What the user sends to the chatbot: a question, a crop photo, or both.
  * "At least one of the two" is checked in ChatbotService because it depends on both fields.
  */
 public class ChatMessageForm {

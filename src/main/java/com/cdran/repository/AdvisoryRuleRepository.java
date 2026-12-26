@@ -13,7 +13,7 @@ public interface AdvisoryRuleRepository extends JpaRepository<AdvisoryRule, Long
 
     @Query("SELECT a FROM AdvisoryRule a WHERE a.cropType = :crop " +
            "AND a.growthStage = :stage " +
-           "AND (a.season IS NULL OR a.season = :season) " +
+           "AND (:season IS NULL OR a.season IS NULL OR a.season = :season) " +
            "AND (a.region IS NULL OR a.region = :region) " +
            "ORDER BY a.priority DESC")
     List<AdvisoryRule> findMatchingRules(

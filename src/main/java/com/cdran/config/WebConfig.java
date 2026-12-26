@@ -16,7 +16,7 @@ import java.util.Locale;
 import java.util.concurrent.TimeUnit;
 
 /**
- * Bangla / English switching (Feature 19) and serving uploaded case photos.
+ * Bangla / English switching and serving uploaded case photos.
  * Any URL with ?lang=bn or ?lang=en changes the language for the session.
  * Views use #{key} and Spring picks messages_bn.properties or messages.properties.
  */

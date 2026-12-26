@@ -18,7 +18,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import java.security.Principal;
 
 /**
- * Feature 20, field officer pages. URL prefix /officer/** is restricted to FIELD_OFFICER in SecurityConfig.
+ * Field officer pages. URL prefix /officer/** is restricted to FIELD_OFFICER in SecurityConfig.
  * Flow: queue of high-risk cases -> open one -> submit VERIFIED / SUSPICIOUS / FAKE (Post/Redirect/Get).
  */
 @Controller

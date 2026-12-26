@@ -1,111 +1,70 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Expert Workload')}"></head>
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head(#{workload.title})}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 
 <main class="container py-4">
-    <h1 class="h4 mb-3"><i class="bi bi-people text-success me-2"></i>Expert Workload Balancing</h1>
+    <h1 class="h3 mb-3" th:text="#{workload.title}">Expert workload</h1>
+    <th:block th:replace="~{fragments/layout :: flash}"></th:block>
 
-    <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
-    <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
-
-    <h2 class="h5 mt-4 mb-2">Experts</h2>
-    <p class="text-muted" th:if="${#lists.isEmpty(experts)}">No active experts yet.</p>
-    <div class="table-card" th:unless="${#lists.isEmpty(experts)}">
+    <h2 class="section-title" th:text="#{workload.experts}">Experts</h2>
+    <div class="card empty-state mb-4" th:if="${experts.isEmpty()}" th:text="#{workload.experts.empty}">No active experts.</div>
+    <div class="table-card mb-4" th:unless="${experts.isEmpty()}">
         <div class="table-responsive">
-            <table class="table table-hover">
+            <table class="table">
                 <thead>
                 <tr>
-                    <th>Expert</th>
-                    <th>Phone</th>
-                    <th>Open cases</th>
-                    <th>Cap</th>
-                    <th>Available?</th>
+                    <th th:text="#{workload.expert}">Expert</th>
+                    <th th:text="#{workload.phone}">Phone</th>
+                    <th th:text="#{workload.open}">Open cases</th>
+                    <th th:text="#{workload.available}">Can take more</th>
                 </tr>
                 </thead>
                 <tbody>
                 <tr th:each="e : ${experts}">
                     <td class="fw-semibold" th:text="${e.fullName}">Name</td>
                     <td th:text="${e.phone}">Phone</td>
-                    <td th:text="${workloadCounts.get(e.id)}">0</td>
-                    <td th:text="${e.maxActiveCases}">10</td>
-                    <td>
-                        <span class="badge" th:classappend="${available.get(e.id)} ? 'text-bg-success' : 'text-bg-secondary'"
-                              th:text="${available.get(e.id) ? 'Yes' : 'No'}">Yes</span>
-                    </td>
+                    <td th:text="|${workloadCounts.get(e.id)} / ${e.maxActiveCases}|">0 / 10</td>
+                    <td th:text="${available.get(e.id)} ? #{workload.yes} : #{workload.no}">Yes</td>
                 </tr>
                 </tbody>
             </table>
         </div>
     </div>
 
-    <h2 class="h5 mt-4 mb-2">Unassigned open cases</h2>
-    <p class="text-muted" th:if="${#lists.isEmpty(unassigned)}">None — every open case has an expert.</p>
-    <div class="table-card" th:unless="${#lists.isEmpty(unassigned)}">
-        <div class="table-responsive">
-            <table class="table table-hover">
-                <thead>
-                <tr>
-                    <th>#</th>
-                    <th>Crop</th>
-                    <th>Status</th>
-                    <th>Assign to</th>
-                </tr>
-                </thead>
-                <tbody>
-                <tr th:each="c : ${unassigned}">
-                    <td class="fw-semibold" th:text="${c.id}">1</td>
-                    <td th:text="${c.crop != null ? c.crop.nameEn : '-'}">Rice</td>
-                    <td th:text="${c.status}">SUBMITTED</td>
-                    <td>
-                        <form th:action="@{/admin/workload/assign/{id}(id=${c.id})}" method="post" class="d-flex gap-2 m-0">
-                            <select name="expertId" class="form-select form-select-sm w-auto">
-                                <option th:each="e : ${experts}"
-                                        th:value="${e.id}"
-                                        th:text="${e.fullName + ' (' + workloadCounts.get(e.id) + '/' + e.maxActiveCases + ')'}">
-                                    Expert
-                                </option>
-                            </select>
-                            <button type="submit" class="btn btn-sm btn-success">Assign</button>
-                        </form>
-                    </td>
-                </tr>
-                </tbody>
-            </table>
-        </div>
+    <div class="d-flex justify-content-between align-items-baseline">
+        <h2 class="section-title" th:text="#{workload.cases}">Open cases</h2>
+        <span class="task-count" th:unless="${unassigned.isEmpty()}" th:text="#{workload.unassigned(${unassigned.size()})}">3 without an expert</span>
     </div>
-
-    <h2 class="h5 mt-4 mb-2">All open cases (reassign)</h2>
-    <p class="text-muted" th:if="${#lists.isEmpty(openCases)}">No open cases.</p>
-    <div class="table-card" th:unless="${#lists.isEmpty(openCases)}">
+    <div class="card empty-state" th:if="${openCases.isEmpty()}" th:text="#{workload.cases.empty}">No open cases.</div>
+    <div class="table-card" th:unless="${openCases.isEmpty()}">
         <div class="table-responsive">
-            <table class="table table-hover">
+            <table class="table">
                 <thead>
                 <tr>
                     <th>#</th>
-                    <th>Crop</th>
-                    <th>Status</th>
-                    <th>Current expert</th>
-                    <th>Reassign</th>
+                    <th th:text="#{case.field.crop}">Crop</th>
+                    <th th:text="#{case.status}">Status</th>
+                    <th th:text="#{case.assignedExpert}">Assigned expert</th>
+                    <th th:text="#{workload.assignTo}">Assign to</th>
                 </tr>
                 </thead>
                 <tbody>
                 <tr th:each="c : ${openCases}">
-                    <td class="fw-semibold" th:text="${c.id}">1</td>
-                    <td th:text="${c.crop != null ? c.crop.nameEn : '-'}">Rice</td>
-                    <td th:text="${c.status}">SUBMITTED</td>
-                    <td th:text="${c.assignedExpert != null ? c.assignedExpert.fullName : '-'}">-</td>
+                    <td><a th:href="@{/admin/cases/{id}(id=${c.id})}" th:text="${c.id}">1</a></td>
+                    <td th:text="${c.crop.name(#locale.language)}">Rice</td>
+                    <td><span th:replace="~{fragments/layout :: statusBadge(${c.status})}"></span></td>
+                    <td th:classappend="${c.assignedExpert == null} ? 'text-muted'"
+                        th:text="${c.assignedExpert != null} ? ${c.assignedExpert.fullName} : #{case.notAssigned}">Expert</td>
                     <td>
-                        <form th:action="@{/admin/workload/assign/{id}(id=${c.id})}" method="post" class="d-flex gap-2 m-0">
-                            <select name="expertId" class="form-select form-select-sm w-auto">
-                                <option th:each="e : ${experts}"
-                                        th:value="${e.id}"
-                                        th:text="${e.fullName + ' (' + workloadCounts.get(e.id) + '/' + e.maxActiveCases + ')'}">
-                                    Expert
-                                </option>
+                        <form th:unless="${experts.isEmpty()}" th:action="@{/admin/workload/assign/{id}(id=${c.id})}" method="post" class="d-flex gap-2 m-0">
+                            <select name="expertId" class="form-select form-select-sm w-auto" th:attr="aria-label=#{workload.assignTo}">
+                                <option th:each="e : ${experts}" th:value="${e.id}"
+                                        th:selected="${c.assignedExpert != null and c.assignedExpert.id == e.id}"
+                                        th:text="|${e.fullName} (${workloadCounts.get(e.id)}/${e.maxActiveCases})|">Expert</option>
                             </select>
-                            <button type="submit" class="btn btn-sm btn-outline-success">Reassign</button>
+                            <button type="submit" class="btn btn-sm btn-outline-success" th:text="#{workload.assign}">Assign</button>
                         </form>
                     </td>
                 </tr>

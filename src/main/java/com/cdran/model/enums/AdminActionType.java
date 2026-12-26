@@ -1,6 +1,6 @@
 package com.cdran.model.enums;
 
-/** Kind of moderation action an admin took; stored in admin_action_logs (Feature 20). */
+/** Kind of moderation action an admin took; stored in admin_action_logs. */
 public enum AdminActionType {
     EXPERT_APPROVED,
     EXPERT_REJECTED,

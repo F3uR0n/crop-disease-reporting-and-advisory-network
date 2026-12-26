@@ -4,10 +4,10 @@ import jakarta.validation.constraints.NotBlank;
 
 public class AdvisoryQueryForm {
 
-    @NotBlank(message = "Crop type is required")
+    @NotBlank(message = "{validation.required}")
     private String cropType;
 
-    @NotBlank(message = "Growth stage is required")
+    @NotBlank(message = "{validation.required}")
     private String growthStage;
 
     private String season;

@@ -1,11 +1,11 @@
 package com.cdran.ai;
 
 /**
- * Contract for anything that can diagnose a crop image (Feature 2).
+ * Contract for anything that can diagnose a crop image.
  * Services depend on this interface, never on a concrete provider (Strategy pattern):
  * swap the LLM provider, or plug in a real CNN service later, without touching services or controllers.
  *
- * TODO (Sprint 2): implement LlmVisionClassifier using Spring RestClient + AiProperties.
+ * TODO: implement LlmVisionClassifier using Spring RestClient + AiProperties.
  */
 public interface DiseaseClassifier {
 

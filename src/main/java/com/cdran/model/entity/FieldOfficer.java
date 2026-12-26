@@ -9,7 +9,7 @@ import jakarta.persistence.Table;
 
 /**
  * Field officer: verifies on-ground reports in high-risk areas. Accounts are created by an admin.
- * TODO (Sprint 4, Feature 20): add @ManyToMany Set&lt;Region&gt; coveredRegions.
+ * TODO: add @ManyToMany Set&lt;Region&gt; coveredRegions.
  */
 @Entity
 @Table(name = "field_officers")

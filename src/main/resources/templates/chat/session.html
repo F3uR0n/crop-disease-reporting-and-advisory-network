@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/layout :: head(#{chat.page.title})}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
@@ -16,7 +16,6 @@
             <div class="chat-thread" id="thread">
                 <div class="chat-msg" th:each="m, it : ${messages}" th:classappend="${m.fromBot} ? 'bot' : 'user'"
                      th:id="${it.last} ? 'latest'">
-                    <span class="chat-avatar" th:if="${m.fromBot}"><i class="bi bi-robot"></i></span>
                     <div class="chat-msg-body">
                         <div class="chat-bubble">
                             <a th:if="${m.imagePath}" th:href="@{'/uploads/' + ${m.imagePath}}" target="_blank" class="chat-photo-link">
@@ -84,7 +83,6 @@
         </div>
     </div>
     <div class="chat-msg bot">
-        <span class="chat-avatar"><i class="bi bi-robot"></i></span>
         <div class="chat-msg-body">
             <div class="chat-bubble chat-typing" th:attr="aria-label=#{chat.thinking}">
                 <span></span><span></span><span></span>

@@ -18,7 +18,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import java.security.Principal;
 
 /**
- * Feature 20, admin moderation pages. URL prefix /admin/** is restricted to ADMIN in SecurityConfig.
+ * Admin moderation pages. URL prefix /admin/** is restricted to ADMIN in SecurityConfig.
  * Four areas: pending experts, flagged content, duplicate reports, audit log.
  * Each POST calls one service method, then redirects back with a flash message (Post/Redirect/Get).
  */

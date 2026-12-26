@@ -3,7 +3,7 @@ package com.cdran.model.enums;
 import java.util.List;
 
 /**
- * Disease case lifecycle (Feature 4).
+ * Disease case lifecycle.
  * The allowed moves (State pattern) are written once here and checked by DiseaseCase.transitionTo().
  */
 public enum CaseStatus {

@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 
 /**
  * Expert (agronomist). Starts as PENDING_APPROVAL and cannot log in until an admin approves.
- * TODO (Sprint 2, Feature 9): add @ManyToMany Set&lt;Crop&gt; specialties and currentLoad()/canTakeCase(Crop).
+ * TODO: add @ManyToMany Set&lt;Crop&gt; specialties and currentLoad()/canTakeCase(Crop).
  */
 @Entity
 @Table(name = "experts")

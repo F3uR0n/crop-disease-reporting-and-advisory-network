@@ -5,7 +5,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 /**
- * Form backing object for an officer's on-ground verdict (Feature 20).
+ * Form backing object for an officer's on-ground verdict.
  * "Notes required for SUSPICIOUS/FAKE" depends on two fields, so that rule is checked in the
  * FieldVerification entity instead of here.
  */

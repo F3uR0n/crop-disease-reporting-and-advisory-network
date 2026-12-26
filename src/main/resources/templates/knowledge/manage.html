@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<!-- VIEW - Feature 16: expert management list (all statuses). -->
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<!-- VIEW - expert management list (all statuses). -->
 <head th:replace="~{fragments/layout :: head(#{knowledge.manage.title})}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
@@ -8,15 +8,13 @@
 <main class="container py-4">
     <div class="d-flex align-items-center flex-wrap gap-2 mb-3">
         <h1 class="h3 me-auto mb-0" th:text="#{knowledge.manage.title}">Manage knowledge base</h1>
-        <a class="btn btn-success" th:href="@{/expert/knowledge/new}">
-            <i class="bi bi-plus-lg me-1"></i><span th:text="#{knowledge.action.new}">New article</span>
+        <a class="btn btn-success" th:href="@{/expert/knowledge/new}"><span th:text="#{knowledge.action.new}">New article</span>
         </a>
     </div>
 
     <div class="alert alert-success" th:if="${successKey}" th:text="#{${successKey}}">Saved</div>
 
-    <div class="card empty-state" th:if="${articles.isEmpty()}">
-        <i class="bi bi-journal-plus"></i><span th:text="#{knowledge.manage.empty}">No articles yet.</span>
+    <div class="card empty-state" th:if="${articles.isEmpty()}"><span th:text="#{knowledge.manage.empty}">No articles yet.</span>
     </div>
 
     <div class="card" th:unless="${articles.isEmpty()}">

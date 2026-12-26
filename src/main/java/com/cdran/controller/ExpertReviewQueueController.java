@@ -1,5 +1,8 @@
 package com.cdran.controller;
 
+import java.util.List;
+import com.cdran.exception.BusinessRuleException;
+import com.cdran.model.entity.DiseaseCase;
 import com.cdran.model.entity.Expert;
 import com.cdran.model.entity.User;
 import com.cdran.model.enums.ReviewDecision;
@@ -42,8 +45,14 @@ public class ExpertReviewQueueController {
                             Principal principal,
                             RedirectAttributes redirectAttributes) {
         Expert expert = requireExpert(principal);
-        expertReviewQueueService.startOrClaimReview(caseId, expert);
-        redirectAttributes.addFlashAttribute("successMessage", "Case #" + caseId + " moved to review.");
+        try {
+            DiseaseCase claimed = expertReviewQueueService.startOrClaimReview(caseId, expert);
+            redirectAttributes.addFlashAttribute("successMessage", "expert.queue.claimed");
+            redirectAttributes.addFlashAttribute("messageArgs",
+                    List.of(String.valueOf(caseId), claimed.getAssignedExpert().getFullName()));
+        } catch (BusinessRuleException ex) {
+            redirectAttributes.addFlashAttribute("errorMessage", ex.getMessageKey());
+        }
         return "redirect:/expert/queue";
     }
 
@@ -55,9 +64,14 @@ public class ExpertReviewQueueController {
                                Principal principal,
                                RedirectAttributes redirectAttributes) {
         Expert expert = requireExpert(principal);
-        expertReviewQueueService.recordReviewDecision(caseId, expert, decision, correctedLabel, notes);
-        redirectAttributes.addFlashAttribute("successMessage", "Review saved for case #" + caseId + ".");
-        return "redirect:/cases/" + caseId;
+        try {
+            expertReviewQueueService.recordReviewDecision(caseId, expert, decision, correctedLabel, notes);
+        } catch (BusinessRuleException ex) {
+            redirectAttributes.addFlashAttribute("errorMessage", ex.getMessageKey());
+            return "redirect:/expert/queue";
+        }
+        redirectAttributes.addFlashAttribute("successMessage", "expert.queue.reviewSaved");
+        return "redirect:/expert/cases/" + caseId;
     }
 
     private Expert requireExpert(Principal principal) {

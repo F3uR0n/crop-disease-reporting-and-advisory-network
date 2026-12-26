@@ -18,7 +18,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import java.security.Principal;
 
 /**
- * CONTROLLER - Feature 16: Disease and Treatment Knowledge Base.
+ * CONTROLLER - Disease and Treatment Knowledge Base.
  * /knowledge/**         : any logged-in user reads published articles (SecurityConfig: anyRequest().authenticated()).
  * /expert/knowledge/**  : experts manage articles (SecurityConfig: /expert/** hasRole EXPERT).
  * Only coordinates request -> service -> view; the rules live in KnowledgeBaseService and KnowledgeArticle.

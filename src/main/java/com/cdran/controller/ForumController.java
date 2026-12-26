@@ -1,5 +1,6 @@
 package com.cdran.controller;
 
+import com.cdran.exception.BusinessRuleException;
 import java.security.Principal;
 
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -112,8 +113,12 @@ public class ForumController {
             @RequestParam Long postId,
             Principal principal,
             RedirectAttributes redirectAttributes) {
-        forumService.verifyAnswer(answerId, principal.getName());
-        redirectAttributes.addFlashAttribute("successMessage", "forum.answer.verified");
+        try {
+            forumService.verifyAnswer(answerId, principal.getName());
+            redirectAttributes.addFlashAttribute("successMessage", "forum.answer.verified");
+        } catch (BusinessRuleException ex) {
+            redirectAttributes.addFlashAttribute("errorMessage", ex.getMessageKey());
+        }
         return "redirect:/forum/posts/" + postId;
     }
 
@@ -122,7 +127,12 @@ public class ForumController {
             @PathVariable Long id,
             Principal principal,
             RedirectAttributes redirectAttributes) {
-        forumService.hidePost(id, principal.getName());
+        try {
+            forumService.hidePost(id, principal.getName());
+        } catch (BusinessRuleException ex) {
+            redirectAttributes.addFlashAttribute("errorMessage", ex.getMessageKey());
+            return "redirect:/forum/posts/" + id;
+        }
         redirectAttributes.addFlashAttribute("successMessage", "forum.post.hidden");
         return "redirect:/forum";
     }

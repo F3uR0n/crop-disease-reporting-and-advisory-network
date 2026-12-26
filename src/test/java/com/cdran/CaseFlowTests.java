@@ -32,6 +32,7 @@ import static org.springframework.security.test.web.servlet.setup.SecurityMockMv
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.model;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -129,6 +130,41 @@ class CaseFlowTests {
                         .with(user(FARMER_PHONE).roles("FARMER")).with(csrf()))
                 .andExpect(view().name("cases/new"))
                 .andExpect(model().attributeHasFieldErrors("form", "symptomIds"));
+    }
+
+    private MockMultipartHttpServletRequestBuilder caseTypedAt(String place) {
+        MockMultipartHttpServletRequestBuilder request = multipart("/farmer/cases");
+        request.file(new MockMultipartFile("images", "leaf.png", "image/png", sharpPng()));
+        request.param("cropId", "1").param("growthStage", "VEGETATIVE").param("symptomIds", "1")
+                .param("latitude", "").param("longitude", "").param("locationName", place)
+                .with(user(FARMER_PHONE).roles("FARMER")).with(csrf());
+        return request;
+    }
+
+    @Test
+    void typedPlaceIsEnoughAndUnknownPlaceIsExplained() throws Exception {
+        for (String place : List.of("", "somewhere")) {
+            mvc.perform(caseTypedAt(place))
+                    .andExpect(view().name("cases/new"))
+                    .andExpect(model().attributeHasFieldErrors("form", "locationName"));
+        }
+        mvc.perform(caseTypedAt("Rampur, Savar, Dhaka")).andExpect(status().is3xxRedirection());
+
+        DiseaseCase saved = caseRepository.findByFarmerPhoneOrderByCreatedAtDesc(FARMER_PHONE).get(0);
+        assertThat(saved.getLocationName()).isEqualTo("Rampur, Savar, Dhaka");
+        assertThat(saved.isLocationExact()).isFalse();
+        assertThat(saved.getLatitude()).isBetween(23.7, 24.0);
+        mvc.perform(get("/farmer/cases/" + saved.getId()).with(user(FARMER_PHONE).roles("FARMER")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Rampur, Savar, Dhaka")));
+    }
+
+    @Test
+    void typedPlaceFarFromThePhoneWins() throws Exception {
+        mvc.perform(validCase(sharpPng()).param("locationName", "Paba, Rajshahi")).andExpect(status().is3xxRedirection());
+
+        DiseaseCase saved = caseRepository.findByFarmerPhoneOrderByCreatedAtDesc(FARMER_PHONE).get(0);
+        assertThat(saved.isLocationExact()).isFalse();
+        assertThat(saved.getLongitude()).isLessThan(89.0);
     }
 
     @Test

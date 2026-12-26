@@ -8,7 +8,7 @@ import org.springframework.data.repository.query.Param;
 import java.util.List;
 import java.util.Set;
 
-/** Data access for field officer verdicts (Feature 20). */
+/** Data access for field officer verdicts. */
 public interface FieldVerificationRepository extends JpaRepository<FieldVerification, Long> {
 
     boolean existsByDiseaseCaseId(Long caseId);

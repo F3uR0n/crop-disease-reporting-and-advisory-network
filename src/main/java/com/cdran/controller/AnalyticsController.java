@@ -1,5 +1,6 @@
 package com.cdran.controller;
 
+import java.util.Locale;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -17,8 +18,8 @@ public class AnalyticsController {
     }
 
     @GetMapping("/analytics")
-    public String showAnalyticsDashboard(Model model) {
-        AnalyticsDTO analyticsData = analyticsService.getDashboardData();
+    public String showAnalyticsDashboard(Model model, Locale locale) {
+        AnalyticsDTO analyticsData = analyticsService.getDashboardData(locale.getLanguage());
         model.addAttribute("analytics", analyticsData);
         return "analytics/dashboard"; 
     }

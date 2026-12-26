@@ -2,7 +2,7 @@ package com.cdran.dto;
 
 import jakarta.validation.constraints.Size;
 
-/** Optional admin note attached to a moderation decision (Feature 20). Stored in the audit log. */
+/** Optional admin note attached to a moderation decision. Stored in the audit log. */
 public class ModerationNoteForm {
 
     @Size(max = 300, message = "{moderation.validation.note.size}")

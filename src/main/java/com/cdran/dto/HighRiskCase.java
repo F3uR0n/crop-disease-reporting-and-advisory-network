@@ -3,7 +3,7 @@ package com.cdran.dto;
 import com.cdran.model.entity.DiseaseCase;
 
 /**
- * One row of the field officer's verification queue (Feature 20).
+ * One row of the field officer's verification queue.
  * Why the case is high-risk: it lies inside an active outbreak zone (outbreakDisease + distanceKm set),
  * and/or someone reported it (flagged = true).
  */

@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Form-backing object for "Report a crop problem" (Feature 1).
+ * Form-backing object for "Report a crop problem".
  * Simple field checks are annotations here; rules that need the database or the image
  * contents (symptoms-or-description, image quality) are checked in CaseService.
  */
@@ -28,13 +28,15 @@ public class CaseSubmissionForm {
     @Size(max = 1000, message = "{validation.description.size}")
     private String description;
 
-    /** GPS, limited to the bounding box of Bangladesh. */
-    @NotNull(message = "{validation.gps.required}")
+    /** Where the field is, as the farmer types it: village, upazila, district. */
+    @Size(max = 200, message = "{farm.validation.size}")
+    private String locationName;
+
+    /** Filled only by "Use my current location", never typed. Limited to the bounding box of Bangladesh. */
     @DecimalMin(value = "20.5", message = "{validation.gps.range}")
     @DecimalMax(value = "26.7", message = "{validation.gps.range}")
     private Double latitude;
 
-    @NotNull(message = "{validation.gps.required}")
     @DecimalMin(value = "88.0", message = "{validation.gps.range}")
     @DecimalMax(value = "92.7", message = "{validation.gps.range}")
     private Double longitude;
@@ -72,6 +74,14 @@ public class CaseSubmissionForm {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public String getLocationName() {
+        return locationName;
+    }
+
+    public void setLocationName(String locationName) {
+        this.locationName = locationName;
     }
 
     public Double getLatitude() {

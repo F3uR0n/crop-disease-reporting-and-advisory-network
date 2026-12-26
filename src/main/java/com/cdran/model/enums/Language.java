@@ -1,6 +1,6 @@
 package com.cdran.model.enums;
 
-/** UI and content language (Feature 19). */
+/** UI and content language. */
 public enum Language {
     EN, BN
 }

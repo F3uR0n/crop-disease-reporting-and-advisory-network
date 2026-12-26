@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/layout :: head(#{followup.expert.title})}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
@@ -8,8 +8,7 @@
     <h1 class="h3 mb-3" th:text="#{followup.expert.title}">Farmer follow-up updates</h1>
     <div th:if="${successMessage}" class="alert alert-success" th:text="#{${successMessage}}">Saved</div>
     <div class="alert alert-danger" th:if="${errorMessage}" th:text="#{${errorMessage}}">Unable to review</div>
-    <div class="card empty-state" th:if="${followUps.isEmpty()}">
-        <i class="bi bi-inbox"></i><span th:text="#{followup.expert.empty}">No follow-up reports yet.</span>
+    <div class="card empty-state" th:if="${followUps.isEmpty()}"><span th:text="#{followup.expert.empty}">No follow-up reports yet.</span>
     </div>
     <div class="row g-3" th:unless="${followUps.isEmpty()}">
         <div class="col-12" th:each="check : ${followUps}">

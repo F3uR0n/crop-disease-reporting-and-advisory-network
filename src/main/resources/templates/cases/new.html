@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/layout :: head(#{case.new.title})}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 
 <main class="container py-4" style="max-width: 760px;">
     <div class="mb-4">
-        <h1 class="h3 mb-1"><i class="bi bi-camera text-success me-2"></i><span th:text="#{case.new.title}">Report a crop problem</span></h1>
+        <h1 class="h3 mb-1"><span th:text="#{case.new.title}">Report a crop problem</span></h1>
         <p class="text-muted mb-0" th:text="#{case.new.subtitle}">Subtitle</p>
     </div>
 
@@ -86,36 +86,28 @@
             </div>
         </div>
 
-        <!-- Step 4: GPS location. The button fills both boxes using the phone's GPS. -->
+        <!-- Step 4: location. The farmer types the place, or lets the phone fill it in. -->
         <div class="card mb-4">
             <div class="card-body">
-                <h2 class="h6 mb-3"><span class="step-number">4</span><span th:text="#{case.field.location}">Location</span></h2>
-                <button type="button" class="btn btn-outline-success w-100 mb-2" id="gpsButton">
-                    <i class="bi bi-geo-alt me-1"></i><span th:text="#{case.gps.button}">Use my current location</span>
-                </button>
-                <div class="small text-success d-none mb-2" id="gpsOk">
-                    <i class="bi bi-check-circle me-1"></i><span th:text="#{case.gps.success}">Location captured</span>
-                </div>
-                <div class="small text-danger d-none mb-2" id="gpsError">
-                    <i class="bi bi-exclamation-circle me-1"></i><span th:text="#{case.gps.failed}">GPS failed</span>
-                </div>
-                <div class="row g-2">
-                    <div class="col-6">
-                        <label class="form-label small text-muted" th:text="#{case.field.latitude}">Latitude</label>
-                        <input type="number" step="any" class="form-control" th:field="*{latitude}" th:errorclass="is-invalid">
-                        <div class="invalid-feedback" th:errors="*{latitude}"></div>
-                    </div>
-                    <div class="col-6">
-                        <label class="form-label small text-muted" th:text="#{case.field.longitude}">Longitude</label>
-                        <input type="number" step="any" class="form-control" th:field="*{longitude}" th:errorclass="is-invalid">
-                        <div class="invalid-feedback" th:errors="*{longitude}"></div>
-                    </div>
-                </div>
+                <h2 class="h6 mb-3"><span class="step-number">4</span><label for="locationName" th:text="#{case.field.location}">Location</label></h2>
+                <input type="text" class="form-control" th:field="*{locationName}" maxlength="200" list="places" autocomplete="off"
+                       th:classappend="${#fields.hasErrors('locationName') or #fields.hasErrors('latitude') or #fields.hasErrors('longitude')} ? 'is-invalid'"
+                       th:placeholder="#{farm.location.placeholder}" aria-describedby="locationStatus">
+                <div class="invalid-feedback" th:errors="*{locationName}"></div>
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('latitude') or #fields.hasErrors('longitude')}"
+                     th:text="#{validation.gps.range}">Outside Bangladesh</div>
+                <datalist id="places">
+                    <option th:each="p : ${places}" th:value="${p.label(#locale.language)}"></option>
+                </datalist>
+                <input type="hidden" th:field="*{latitude}">
+                <input type="hidden" th:field="*{longitude}">
+
+                <p class="small mt-2 mb-2" id="locationStatus" role="status" th:text="#{case.location.help}">Help</p>
+                <button type="button" class="btn btn-outline-success" id="gpsButton" th:text="#{case.gps.button}">Use my current location</button>
             </div>
         </div>
 
-        <button type="submit" class="btn btn-success btn-lg w-100">
-            <i class="bi bi-send me-1"></i><span th:text="#{case.submit}">Submit case</span>
+        <button type="submit" class="btn btn-success btn-lg w-100"><span th:text="#{case.submit}">Submit case</span>
         </button>
     </form>
 </main>
@@ -137,25 +129,75 @@
         });
     });
 
-    // Ask the browser for the GPS position and copy it into the latitude/longitude boxes.
-    // Note: browsers only allow GPS on https:// pages or on localhost.
-    document.getElementById('gpsButton').addEventListener('click', function () {
-        var ok = document.getElementById('gpsOk');
-        var error = document.getElementById('gpsError');
-        if (!navigator.geolocation) {
-            error.classList.remove('d-none');
-            return;
+</script>
+<script th:inline="javascript">
+    // Location: check the typed place, or ask the phone where it is and fill in the place name.
+    // Browsers only share the position on https:// pages or on localhost.
+    (function () {
+        const text = {
+            help: /*[[#{case.location.help}]]*/ '',
+            searching: /*[[#{case.gps.searching}]]*/ '',
+            success: /*[[#{case.gps.success}]]*/ '',
+            denied: /*[[#{case.gps.denied}]]*/ '',
+            failed: /*[[#{case.gps.failed}]]*/ '',
+            outside: /*[[#{validation.gps.range}]]*/ '',
+            found: /*[[#{case.location.found}]]*/ '',
+            unknown: /*[[#{case.error.locationUnknown}]]*/ ''
+        };
+        const findUrl = /*[[@{/farmer/places/find}]]*/ '';
+        const nearestUrl = /*[[@{/farmer/places/nearest}]]*/ '';
+        const name = document.getElementById('locationName');
+        const latitude = document.getElementById('latitude');
+        const longitude = document.getElementById('longitude');
+        const status = document.getElementById('locationStatus');
+        const button = document.getElementById('gpsButton');
+
+        function show(message, kind) {
+            status.textContent = message;
+            status.className = 'small mt-2 mb-2' + (kind ? ' text-' + kind : '');
         }
-        navigator.geolocation.getCurrentPosition(function (position) {
-            document.getElementById('latitude').value = position.coords.latitude.toFixed(6);
-            document.getElementById('longitude').value = position.coords.longitude.toFixed(6);
-            ok.classList.remove('d-none');
-            error.classList.add('d-none');
-        }, function () {
-            ok.classList.add('d-none');
-            error.classList.remove('d-none');
+
+        async function label(url, params) {
+            const response = await fetch(url + '?' + new URLSearchParams(params));
+            return response.ok ? (await response.json()).label : '';
+        }
+
+        function forgetPosition() {
+            latitude.value = '';
+            longitude.value = '';
+        }
+
+        name.addEventListener('change', async function () {
+            name.classList.remove('is-invalid');
+            if (!name.value.trim()) { forgetPosition(); show(text.help); return; }
+            if (latitude.value) { return; }        // the phone's position is already known
+            try {
+                const place = await label(findUrl, {text: name.value});
+                if (place) { show(text.found + ' ' + place, 'success'); } else { show(text.unknown, 'danger'); }
+            } catch (e) {
+                show(text.help);                   // offline for a moment: the server checks again on submit
+            }
         });
-    });
+
+        button.addEventListener('click', function () {
+            if (!navigator.geolocation || !window.isSecureContext) { show(text.failed, 'danger'); return; }
+            button.disabled = true;
+            show(text.searching);
+            navigator.geolocation.getCurrentPosition(async function (position) {
+                const lat = position.coords.latitude, lng = position.coords.longitude;
+                button.disabled = false;
+                if (lat < 20.5 || lat > 26.7 || lng < 88 || lng > 92.7) { show(text.outside, 'danger'); return; }
+                latitude.value = lat.toFixed(6);
+                longitude.value = lng.toFixed(6);
+                name.classList.remove('is-invalid');
+                try { name.value = await label(nearestUrl, {latitude: lat, longitude: lng}) || name.value; } catch (e) { /* the position is enough */ }
+                show(text.success, 'success');
+            }, function (error) {
+                button.disabled = false;
+                show(error.code === error.PERMISSION_DENIED ? text.denied : text.failed, 'danger');
+            }, {enableHighAccuracy: true, timeout: 15000, maximumAge: 60000});
+        });
+    })();
 </script>
 </body>
 </html>

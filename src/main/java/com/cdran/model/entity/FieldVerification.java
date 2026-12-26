@@ -17,7 +17,7 @@ import org.hibernate.type.SqlTypes;
 import java.time.LocalDateTime;
 
 /**
- * A field officer's on-ground verdict for one disease case (Feature 20).
+ * A field officer's on-ground verdict for one disease case.
  * One verification per case (unique case_id). The rule "a SUSPICIOUS or FAKE verdict must explain why"
  * lives here in the Model, so no caller can create an unexplained negative verdict.
  */

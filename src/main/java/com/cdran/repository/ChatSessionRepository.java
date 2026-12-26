@@ -8,7 +8,7 @@ import org.springframework.data.repository.query.Param;
 import java.util.List;
 import java.util.Optional;
 
-/** Data access for chatbot conversations (Feature 21). Ownership rules live in ChatbotService. */
+/** Data access for chatbot conversations. Ownership rules live in ChatbotService. */
 public interface ChatSessionRepository extends JpaRepository<ChatSession, Long> {
 
     @Query("select s from ChatSession s join fetch s.user where s.id = :id")

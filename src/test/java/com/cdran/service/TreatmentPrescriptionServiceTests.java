@@ -1,5 +1,6 @@
 package com.cdran.service;
 
+import com.cdran.repository.CaseEscalationRepository;
 import com.cdran.model.entity.DiseaseCase;
 import com.cdran.model.entity.Expert;
 import com.cdran.model.entity.Farmer;
@@ -45,12 +46,15 @@ class TreatmentPrescriptionServiceTests {
     @Mock
     private NotificationService notificationService;
 
+    @Mock
+    private CaseEscalationRepository escalationRepository;
+
     private TreatmentPrescriptionService service;
 
     @BeforeEach
     void setUp() {
         service = new TreatmentPrescriptionService(prescriptionRepository, diseaseCaseRepository,
-                outbreakRepository, userRepository, notificationService, 3, 10, 30);
+                outbreakRepository, userRepository, notificationService, escalationRepository, 3, 10, 30);
     }
 
     @Test

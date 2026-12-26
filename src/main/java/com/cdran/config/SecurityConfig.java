@@ -24,7 +24,7 @@ public class SecurityConfig {
                 .requestMatchers("/farmer/**").hasRole("FARMER")
                 .requestMatchers("/expert/**").hasRole("EXPERT")
                 .requestMatchers("/officer/**").hasRole("FIELD_OFFICER")
-                .requestMatchers("/admin/**").hasRole("ADMIN")
+                .requestMatchers("/admin/**", "/analytics", "/alerts/**").hasRole("ADMIN")
                 .anyRequest().authenticated())
             .formLogin(form -> form
                 .loginPage("/login")

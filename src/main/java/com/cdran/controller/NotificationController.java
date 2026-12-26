@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 
 import java.security.Principal;
 
-/** Notifications page for any logged-in user (Feature 4). */
+/** Notifications page for any logged-in user. */
 @Controller
 public class NotificationController {
 

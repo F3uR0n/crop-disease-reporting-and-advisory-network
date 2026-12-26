@@ -44,7 +44,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 /**
- * Business logic for Feature 21 (Advisory Chatbot) for farmers and field officers.
+ * Business logic for the advisory chatbot for farmers and field officers.
  * <ol>
  *   <li>A conversation starts with the user choosing English or Bangla; the bot then answers only in that language.</li>
  *   <li>Each question (text and/or crop photo) is sent to the AI with a system prompt built from the user's
@@ -335,7 +335,7 @@ public class ChatbotService {
                 .orElseThrow(() -> new ResourceNotFoundException("Chat", sessionId));
     }
 
-    /** Only farmers and field officers use the assistant (Feature 21 scope). */
+    /** Only farmers and field officers use the assistant. */
     private User requireChatUser(String phone) {
         User user = userRepository.findByPhone(phone)
                 .orElseThrow(() -> new ResourceNotFoundException("User", phone));

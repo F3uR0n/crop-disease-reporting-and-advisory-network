@@ -20,7 +20,7 @@ import java.util.Locale;
 import java.util.Optional;
 
 /**
- * Business logic for Feature 16 (Disease and Treatment Knowledge Base).
+ * Business logic for the Disease and Treatment Knowledge Base.
  * - Everyone logged in can search and read PUBLISHED articles.
  * - Experts create, edit, publish and archive articles.
  * - Confirmed diagnoses link to an article by disease name (used by CaseController).
@@ -164,6 +164,8 @@ public class KnowledgeBaseService {
     /** open-in-view is off, so lazy relations the view needs are loaded inside the transaction. */
     private static void initialize(KnowledgeArticle article) {
         article.getCrop().getNameEn();
-        article.getAuthor().getFullName();
+        if (article.getAuthor() != null) {
+            article.getAuthor().getFullName();
+        }
     }
 }

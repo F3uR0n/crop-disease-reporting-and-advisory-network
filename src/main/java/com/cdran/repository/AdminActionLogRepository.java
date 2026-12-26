@@ -7,7 +7,7 @@ import org.springframework.data.jpa.repository.Query;
 
 import java.util.List;
 
-/** Audit trail of admin moderation actions (Feature 20). */
+/** Audit trail of admin moderation actions. */
 public interface AdminActionLogRepository extends JpaRepository<AdminActionLog, Long> {
 
     /** Latest actions with the admin loaded, for the audit log page. Page size limits the count. */

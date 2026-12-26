@@ -27,8 +27,7 @@ public class AlertController {
     public String triggerAlerts(RedirectAttributes redirectAttributes) {
         int count = alertService.generateAlertsForOutbreaks();
         
-        redirectAttributes.addFlashAttribute("successMessage", 
-            "Successfully generated " + count + " location-based alerts!");
+        redirectAttributes.addFlashAttribute("alertCount", count);
         
         return "redirect:/alerts/generate";
     }

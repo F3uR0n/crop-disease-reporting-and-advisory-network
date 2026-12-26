@@ -1,35 +1,36 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Seasonal Risk Forecast')}"></head>
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head(#{forecast.title})}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 
 <main class="container py-4">
-    <h1 class="h4 mb-3"><i class="bi bi-cloud-sun text-success me-2"></i>Seasonal Disease Risk Forecast</h1>
+    <h1 class="h3" th:text="#{forecast.title}">Seasonal disease risk</h1>
+    <p class="page-subtitle mb-3" th:text="#{forecast.subtitle}">How the risk is estimated.</p>
 
-    <div class="table-card">
+    <div class="card empty-state" th:if="${forecasts.isEmpty()}" th:text="#{forecast.empty}">No forecasts.</div>
+
+    <div class="table-card" th:unless="${forecasts.isEmpty()}">
         <div class="table-responsive">
-            <table class="table table-hover">
+            <table class="table">
                 <thead>
                 <tr>
-                    <th>Region</th>
-                    <th>Crop</th>
-                    <th>Season</th>
-                    <th>Risk Level</th>
-                    <th>Last Updated</th>
+                    <th th:text="#{forecast.region}">Region</th>
+                    <th th:text="#{case.field.crop}">Crop</th>
+                    <th th:text="#{forecast.season}">Season</th>
+                    <th th:text="#{forecast.risk}">Risk</th>
+                    <th class="text-end" th:text="#{forecast.score}">Score</th>
+                    <th class="d-none d-md-table-cell" th:text="#{forecast.updated}">Updated</th>
                 </tr>
                 </thead>
                 <tbody>
-                <tr th:each="forecast : ${forecasts}">
-                    <td class="fw-semibold" th:text="${forecast.region}">Dhaka</td>
-                    <td th:text="${forecast.crop}">Rice</td>
-                    <td th:text="${forecast.season}">KHARIF_2</td>
-                    <td>
-                        <span class="level-badge" th:classappend="|level-${forecast.riskLevel.name()}|"
-                              th:text="${forecast.riskLevel}">HIGH</span>
-                    </td>
-                    <td class="text-muted small"
-                        th:text="${#temporals.format(forecast.lastCalculatedAt, 'dd MMM yyyy, HH:mm')}">12 Nov 2026</td>
+                <tr th:each="f : ${forecasts}">
+                    <td class="fw-semibold" th:text="${f.region}">Dhaka</td>
+                    <td th:text="${f.crop}">Rice</td>
+                    <td th:text="#{'season.' + ${f.season}}">Kharif 2</td>
+                    <td><span class="level-badge" th:classappend="|level-${f.riskLevel.name()}|" th:text="#{'level.' + ${f.riskLevel}}">High</span></td>
+                    <td class="text-end" th:text="${f.riskScore}">60</td>
+                    <td class="d-none d-md-table-cell text-muted small" th:text="${#temporals.format(f.lastCalculatedAt, 'dd MMM yyyy')}">date</td>
                 </tr>
                 </tbody>
             </table>

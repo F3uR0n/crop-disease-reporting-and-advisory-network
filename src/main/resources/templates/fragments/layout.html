@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <!--
   Shared VIEW fragments. Every page includes:
     <head th:replace="~{fragments/layout :: head(#{page.title})}"></head>
@@ -13,6 +13,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#145c32">
     <title th:text="${title} + ' | ' + #{app.name}">Page</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- One typeface drawn for both Bangla and Latin text -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&amp;display=swap">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" th:href="@{/css/app.css}">
@@ -24,7 +28,7 @@
     <div class="app-topbar">
         <div class="container-xl d-flex align-items-center gap-2">
             <a class="app-brand" th:href="@{/}">
-                <span class="app-brand-mark"><i class="bi bi-flower1"></i></span>
+                <i class="bi bi-flower1" aria-hidden="true"></i>
                 <span class="app-brand-name" th:text="#{app.name}">App</span>
             </a>
 
@@ -36,17 +40,19 @@
 
                 <a sec:authorize="isAuthenticated()" class="app-icon-btn position-relative"
                    th:href="@{/notifications}" th:title="#{nav.notifications}">
-                    <i class="bi bi-bell"></i>
+                    <i class="bi bi-bell" aria-hidden="true"></i>
                     <span class="visually-hidden" th:text="#{nav.notifications}">Notifications</span>
                     <span class="app-bell-badge" th:if="${unreadCount != null and unreadCount > 0}"
                           th:text="${unreadCount}">1</span>
                 </a>
 
-                <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post" class="m-0">
-                    <button type="submit" class="app-topbar-btn" th:title="#{nav.logout}">
-                        <i class="bi bi-box-arrow-right"></i><span class="d-none d-sm-inline ms-1" th:text="#{nav.logout}">Logout</span>
-                    </button>
+                <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post" class="m-0 d-none d-lg-block">
+                    <button type="submit" class="app-topbar-btn" th:text="#{nav.logout}">Logout</button>
                 </form>
+
+                <button sec:authorize="isAuthenticated()" type="button" class="app-topbar-btn d-lg-none"
+                        data-bs-toggle="collapse" data-bs-target="#appNav" aria-controls="appNav" aria-expanded="false"
+                        th:text="#{nav.menu}">Menu</button>
 
                 <th:block sec:authorize="!isAuthenticated()">
                     <a class="app-topbar-link" th:href="@{/login}" th:text="#{nav.login}">Login</a>
@@ -56,62 +62,162 @@
         </div>
     </div>
 
-    <!-- Section menu (scrolls sideways on small screens) -->
-    <nav class="app-nav" sec:authorize="isAuthenticated()" th:with="p=${currentPath ?: ''}">
+    <!-- Section menu: one row on wide screens, opened with the Menu button on phones -->
+    <nav class="app-nav collapse d-lg-block" id="appNav" sec:authorize="isAuthenticated()" th:with="p=${currentPath ?: ''}">
         <div class="container-xl">
             <ul class="app-nav-list">
-                <li th:replace="~{fragments/layout :: navItem('/dashboard', 'bi-speedometer2', 'nav.dashboard', ${#strings.endsWith(p, '/dashboard')})}"></li>
-                <li th:replace="~{fragments/layout :: navItem('/advisory/forecasts', 'bi-cloud-sun', 'nav.forecasts', ${#strings.startsWith(p, '/advisory/forecasts')})}"></li>
-                <li th:replace="~{fragments/layout :: navItem('/outbreaks', 'bi-exclamation-triangle', 'nav.outbreaks', ${#strings.startsWith(p, '/outbreaks')})}"></li>
-                <li th:replace="~{fragments/layout :: navItem('/knowledge', 'bi-book', 'nav.knowledge', ${#strings.startsWith(p, '/knowledge') or #strings.startsWith(p, '/expert/knowledge')})}"></li>
-                <th:block sec:authorize="hasRole('EXPERT')">
-                    <li th:replace="~{fragments/layout :: navItem('/expert/treatments', 'bi-prescription2', 'nav.treatments', ${#strings.startsWith(p, '/expert/treatments')})}"></li>
-                    <li th:replace="~{fragments/layout :: navItem('/expert/follow-ups', 'bi-clipboard2-pulse', 'nav.followUps', ${#strings.startsWith(p, '/expert/follow-ups')})}"></li>
-                </th:block>
+                <li th:replace="~{fragments/layout :: navItem('/dashboard', 'nav.dashboard', ${#strings.endsWith(p, '/dashboard')})}"></li>
                 <th:block sec:authorize="hasRole('FARMER')">
-                    <li th:replace="~{fragments/layout :: navItem('/farmer/cases', 'bi-folder2-open', 'nav.myCases', ${#strings.startsWith(p, '/farmer/cases') and p != '/farmer/cases/new'})}"></li>
-                    <li th:replace="~{fragments/layout :: navItem('/farmer/cases/new', 'bi-camera', 'nav.reportCase', ${p == '/farmer/cases/new'})}"></li>
-                </th:block>
-                <th:block sec:authorize="hasAnyRole('FARMER','FIELD_OFFICER')">
-                    <li th:replace="~{fragments/layout :: navItem('/chat', 'bi-robot', 'nav.chat', ${#strings.startsWith(p, '/chat')})}"></li>
+                    <li th:replace="~{fragments/layout :: navItem('/farmer/cases', 'nav.myCases', ${#strings.startsWith(p, '/farmer/cases')})}"></li>
+                    <li th:replace="~{fragments/layout :: navItem('/farmer/farms', 'nav.myFarms', ${#strings.startsWith(p, '/farmer/farms')})}"></li>
+                    <li th:replace="~{fragments/layout :: navItem('/advisory', 'nav.advisory', ${p == '/advisory'})}"></li>
                 </th:block>
                 <th:block sec:authorize="hasRole('EXPERT')">
-                    <li th:replace="~{fragments/layout :: navItem('/expert/cases', 'bi-list-check', 'nav.allCases', ${#strings.startsWith(p, '/expert/cases')})}"></li>
+                    <li th:replace="~{fragments/layout :: navItem('/expert/queue', 'nav.queue', ${#strings.startsWith(p, '/expert/queue')})}"></li>
+                    <li th:replace="~{fragments/layout :: navItem('/expert/cases', 'nav.allCases', ${#strings.startsWith(p, '/expert/cases')})}"></li>
+                    <li th:replace="~{fragments/layout :: navItem('/expert/treatments', 'nav.treatments', ${#strings.startsWith(p, '/expert/treatments')})}"></li>
+                    <li th:replace="~{fragments/layout :: navItem('/expert/follow-ups', 'nav.followUps', ${#strings.startsWith(p, '/expert/follow-ups')})}"></li>
+                </th:block>
+                <th:block sec:authorize="hasRole('FIELD_OFFICER')">
+                    <li th:replace="~{fragments/layout :: navItem('/officer/verifications', 'nav.verifications', ${#strings.startsWith(p, '/officer/verifications')})}"></li>
                 </th:block>
                 <th:block sec:authorize="hasRole('ADMIN')">
-                    <li th:replace="~{fragments/layout :: navItem('/admin/cases', 'bi-list-check', 'nav.allCases', ${#strings.startsWith(p, '/admin/cases')})}"></li>
+                    <li th:replace="~{fragments/layout :: navItem('/admin/cases', 'nav.allCases', ${#strings.startsWith(p, '/admin/cases')})}"></li>
+                    <li th:replace="~{fragments/layout :: navItem('/admin/moderation/flags', 'nav.moderation', ${#strings.startsWith(p, '/admin/moderation')})}"></li>
+                    <li th:replace="~{fragments/layout :: navItem('/admin/workload', 'nav.workload', ${#strings.startsWith(p, '/admin/workload')})}"></li>
+                    <li th:replace="~{fragments/layout :: navItem('/analytics', 'nav.analytics', ${#strings.startsWith(p, '/analytics')})}"></li>
+                    <li th:replace="~{fragments/layout :: navItem('/alerts/generate', 'nav.alerts', ${#strings.startsWith(p, '/alerts')})}"></li>
                 </th:block>
+                <li th:replace="~{fragments/layout :: navItem('/outbreaks', 'nav.outbreaks', ${#strings.startsWith(p, '/outbreak')})}"></li>
+                <li th:replace="~{fragments/layout :: navItem('/advisory/forecasts', 'nav.forecasts', ${#strings.startsWith(p, '/advisory/forecasts')})}"></li>
+                <li th:replace="~{fragments/layout :: navItem('/knowledge', 'nav.knowledge', ${#strings.startsWith(p, '/knowledge') or #strings.startsWith(p, '/expert/knowledge')})}"></li>
+                <li th:replace="~{fragments/layout :: navItem('/forum', 'nav.community', ${#strings.startsWith(p, '/forum')})}"></li>
+                <th:block sec:authorize="hasAnyRole('FARMER','FIELD_OFFICER')">
+                    <li th:replace="~{fragments/layout :: navItem('/chat', 'nav.chat', ${#strings.startsWith(p, '/chat')})}"></li>
+                </th:block>
+                <li class="d-lg-none">
+                    <form th:action="@{/logout}" method="post" class="m-0">
+                        <button type="submit" class="app-nav-link" th:text="#{nav.logout}">Logout</button>
+                    </form>
+                </li>
             </ul>
         </div>
     </nav>
 </header>
 
 <!-- One menu entry. active = true when the user is on that section. -->
-<li th:fragment="navItem(href, icon, labelKey, active)" class="app-nav-item">
+<li th:fragment="navItem(href, labelKey, active)" class="app-nav-item">
     <a class="app-nav-link" th:classappend="${active} ? 'active'" th:href="@{${href}}"
-       th:attr="aria-current=${active} ? 'page'">
-        <i class="bi" th:classappend="${icon}"></i><span th:text="#{${labelKey}}">Item</span>
+       th:attr="aria-current=${active} ? 'page'" th:text="#{${labelKey}}">Item</a>
+</li>
+
+<!-- One line of a dashboard list. count = number of things waiting, or null. -->
+<li th:fragment="taskRow(href, titleKey, descKey, count)">
+    <a class="task-row" th:href="@{${href}}">
+        <span>
+            <span class="task-title" th:text="#{${titleKey}}">Title</span>
+            <span class="task-desc" th:text="#{${descKey}}">What it is for</span>
+        </span>
+        <span class="task-count" th:if="${count != null and count > 0}" th:text="#{dashboard.waiting(${count})}">3 waiting</span>
     </a>
 </li>
 
-<!-- Coloured badge with icon + translated status name. Usage: th:replace="~{fragments/layout :: statusBadge(${c.status})}" -->
-<span th:fragment="statusBadge(status)" class="badge status-badge" th:classappend="|status-${status}|">
-    <i th:replace="~{fragments/layout :: statusIcon(${status})}"></i>
-    <span th:text="#{'status.' + ${status}}">status</span>
-</span>
+<!-- Result of the last action. Controllers flash message keys; messageArgs is an optional list of values. -->
+<th:block th:fragment="flash">
+    <div class="alert alert-success" role="status" th:if="${successMessage}"
+         th:text="${messageArgs != null ? #messages.msgWithParams(successMessage, messageArgs.toArray()) : #messages.msg(successMessage)}">Saved</div>
+    <div class="alert alert-danger" role="alert" th:if="${errorMessage}" th:text="#{${errorMessage}}">Error</div>
+</th:block>
 
-<!-- One icon per status, used in badges, dashboard cards and the progress bar. -->
-<i th:fragment="statusIcon(status)" class="bi" th:classappend="${status.name() == 'SUBMITTED'} ? 'bi-upload'
-        : (${status.name() == 'AI_ANALYZED'} ? 'bi-cpu'
-        : (${status.name() == 'UNDER_REVIEW'} ? 'bi-person-check'
-        : (${status.name() == 'RESOLVED'} ? 'bi-check-circle'
-        : (${status.name() == 'REJECTED'} ? 'bi-x-circle' : 'bi-archive'))))"></i>
+<!-- Translated status name with a coloured dot. Usage: th:replace="~{fragments/layout :: statusBadge(${c.status})}" -->
+<span th:fragment="statusBadge(status)" class="status-badge" th:classappend="|status-${status}|"
+      th:text="#{'status.' + ${status}}">status</span>
+
+<!-- Switch between the two views of the same outbreaks. -->
+<ul th:fragment="outbreakTabs(active)" class="nav nav-tabs mb-3">
+    <li class="nav-item"><a class="nav-link" th:classappend="${active == 'list'} ? 'active'" th:href="@{/outbreaks}" th:text="#{outbreak.view.list}">List</a></li>
+    <li class="nav-item"><a class="nav-link" th:classappend="${active == 'map'} ? 'active'" th:href="@{/outbreak-map}" th:text="#{outbreak.view.map}">Map</a></li>
+</ul>
 
 <footer th:fragment="footer" class="app-footer">
-    <div class="container-xl text-center">
-        <i class="bi bi-flower1 me-1"></i><span th:text="#{app.footer}">footer</span>
+    <div class="container-xl">
+        <div class="footer-grid">
+            <div>
+                <p class="footer-name" th:text="#{app.name}">Crop Disease Network</p>
+                <p class="mb-0" th:text="#{footer.about}">What the site does</p>
+            </div>
+            <nav th:attr="aria-label=#{footer.pages}">
+                <h2 th:text="#{footer.pages}">Pages</h2>
+                <ul>
+                    <li sec:authorize="isAuthenticated()"><a th:href="@{/dashboard}" th:text="#{nav.dashboard}">Dashboard</a></li>
+                    <li sec:authorize="hasRole('FARMER')"><a th:href="@{/farmer/cases/new}" th:text="#{nav.reportCase}">Report</a></li>
+                    <li sec:authorize="!isAuthenticated()"><a th:href="@{/login}" th:text="#{nav.login}">Login</a></li>
+                    <li sec:authorize="!isAuthenticated()"><a th:href="@{/register}" th:text="#{nav.register}">Register</a></li>
+                    <li><a th:href="@{/knowledge}" th:text="#{nav.knowledge}">Knowledge base</a></li>
+                    <li><a th:href="@{/outbreak-map}" th:text="#{nav.map}">Outbreak map</a></li>
+                    <li><a th:href="@{/advisory/forecasts}" th:text="#{nav.forecasts}">Forecasts</a></li>
+                    <li><a th:href="@{/forum}" th:text="#{nav.community}">Community</a></li>
+                </ul>
+            </nav>
+            <div>
+                <h2 th:text="#{footer.help}">Government help</h2>
+                <ul>
+                    <li><a href="https://ais.gov.bd" target="_blank" rel="noopener" th:text="#{footer.ais}">Agriculture Information Service</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 th:text="#{footer.team}">Made by</h2>
+                <ul>
+                    <li>Farhan Sadik</li>
+                    <li>Safayat Rahman</li>
+                    <li>Samia Rahman</li>
+                    <li>S. M. Siam Rahman</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <!-- Filmed in Bangladesh, free Pexels licence. Clips: pexels.com/video/14416222, 30697494, 16629080, 13020377 -->
+            <span><span th:text="#{footer.video}">Background videos from Bangladesh:</span>
+                <a href="https://www.pexels.com/license/" target="_blank" rel="noopener">Pexels</a></span>
+            <button type="button" id="backdropToggle" hidden th:attr="data-pause=#{footer.pause},data-play=#{footer.play}"></button>
+        </div>
     </div>
+
+    <!-- Farm scenes behind every page. The still photo comes from app.css; the script adds the video when it suits the device. -->
+    <video class="backdrop-video" id="backdropVideo" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"
+           th:attr="data-src=@{/images/bangladesh-farms.mp4}"></video>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (function () {
+            const video = document.getElementById('backdropVideo');
+            const toggle = document.getElementById('backdropToggle');
+            const connection = navigator.connection || {};
+            // Keep the still photo for people who avoid motion or pay for slow mobile data.
+            if (matchMedia('(prefers-reduced-motion: reduce)').matches || connection.saveData
+                || /2g|3g/.test(connection.effectiveType || '')) { return; }
+
+            function setPaused(paused) {
+                toggle.textContent = paused ? toggle.dataset.play : toggle.dataset.pause;
+                if (paused) { video.pause(); return; }
+                if (!video.src) { video.src = video.dataset.src; }
+                video.play().catch(function () { /* autoplay refused: the photo stays */ });
+            }
+
+            // Continue where the last page stopped, so the scene does not restart on every click.
+            video.addEventListener('loadedmetadata', function () {
+                video.currentTime = Number(sessionStorage.getItem('backdropTime')) || 0;
+            }, {once: true});
+            video.addEventListener('playing', function () { video.classList.add('ready'); });
+            addEventListener('pagehide', function () { sessionStorage.setItem('backdropTime', video.currentTime); });
+            toggle.addEventListener('click', function () {
+                const pause = !video.paused;
+                localStorage.setItem('backdropPaused', pause);
+                setPaused(pause);
+            });
+            toggle.hidden = false;
+            setPaused(localStorage.getItem('backdropPaused') === 'true');
+        })();
+    </script>
 </footer>
 
 </body>

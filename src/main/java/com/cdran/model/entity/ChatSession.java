@@ -16,7 +16,7 @@ import org.hibernate.type.SqlTypes;
 import java.time.LocalDateTime;
 
 /**
- * One conversation with the advisory chatbot (Feature 21).
+ * One conversation with the advisory chatbot.
  * The user picks the language once when the conversation starts; every bot answer uses that language.
  * Owner is a {@link User} (farmer or field officer), not only a Farmer, because officers use the chatbot too.
  */

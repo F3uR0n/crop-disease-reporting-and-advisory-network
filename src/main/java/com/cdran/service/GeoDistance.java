@@ -2,7 +2,7 @@ package com.cdran.service;
 
 /**
  * Great-circle distance between two GPS points (Haversine formula), in kilometres.
- * Used by Feature 20 to decide whether a case lies inside an outbreak zone and whether two
+ * Used by field verification and moderation to decide whether a case lies inside an outbreak zone and whether two
  * reports were made from the same place.
  */
 public final class GeoDistance {

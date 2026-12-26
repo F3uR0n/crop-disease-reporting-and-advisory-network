@@ -14,7 +14,7 @@ import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
 /**
- * Audit trail row: which admin did what to which object (Feature 20, "every admin action is logged").
+ * Audit trail row: which admin did what to which object ("every admin action is logged").
  * Rows are only ever inserted, never changed. The time of the action is createdAt.
  */
 @Entity

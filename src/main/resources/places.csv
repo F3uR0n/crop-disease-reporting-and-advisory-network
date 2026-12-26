@@ -1,0 +1,564 @@
+# Districts (name = district) and upazilas of Bangladesh. Source: Wikidata, CC0.
+# name_en,name_bn,district_en,district_bn,latitude,longitude
+Bagerhat,বাগেরহাট,Bagerhat,বাগেরহাট,22.6667,89.8000
+Bagerhat Sadar,বাগেরহাট সদর,Bagerhat,বাগেরহাট,22.6667,89.8000
+Chitalmari,চিতলমারী,Bagerhat,বাগেরহাট,22.7847,89.8686
+Fakirhat,ফকিরহাট,Bagerhat,বাগেরহাট,22.7689,89.7014
+Kachua,কচুয়া,Bagerhat,বাগেরহাট,22.6500,89.8833
+Mollahat,মোল্লাহাট,Bagerhat,বাগেরহাট,22.9417,89.7000
+Mongla,মোংলা,Bagerhat,বাগেরহাট,22.4833,89.6083
+Morrelganj,মোড়েলগঞ্জ,Bagerhat,বাগেরহাট,22.4500,89.8583
+Rampal,রামপাল,Bagerhat,বাগেরহাট,22.5900,89.6800
+Sarankhola,শরণখোলা,Bagerhat,বাগেরহাট,22.2917,89.7917
+Bandarban,বান্দরবান,Bandarban,বান্দরবান,22.2333,92.1917
+Ali Kadam,আলীকদম,Bandarban,বান্দরবান,21.5800,92.4300
+Bandarban Sadar,বান্দরবান সদর,Bandarban,বান্দরবান,22.2333,92.1917
+Lama,লামা,Bandarban,বান্দরবান,21.7750,92.2000
+Naikhongchhari,নাইক্ষ্যংছড়ি,Bandarban,বান্দরবান,21.4900,92.2600
+Rowangchhari,রোয়াংছড়ি,Bandarban,বান্দরবান,22.1667,92.3333
+Ruma,রুমা,Bandarban,বান্দরবান,22.0500,92.4167
+Thanchi,থানচি,Bandarban,বান্দরবান,21.7861,92.4278
+Barguna,বরগুনা,Barguna,বরগুনা,22.1508,90.1264
+Amtali,আমতলী,Barguna,বরগুনা,22.1294,90.2289
+Bamna,বামনা,Barguna,বরগুনা,22.3014,90.1000
+Barguna Sadar,বরগুনা সদর,Barguna,বরগুনা,22.1508,90.1264
+Betagi,বেতাগী,Barguna,বরগুনা,22.4167,90.1681
+Patharghata,পাথরঘাটা,Barguna,বরগুনা,22.0333,89.9667
+Taltali,তালতলী,Barguna,বরগুনা,21.9840,90.0965
+Barishal,বরিশাল,Barishal,বরিশাল,22.7000,90.3667
+Agailjhara,আগৈলঝাড়া,Barishal,বরিশাল,22.9667,90.1500
+Babuganj,বাবুগঞ্জ,Barishal,বরিশাল,22.8319,90.3222
+Bakerganj,বাকেরগঞ্জ,Barishal,বরিশাল,22.5500,90.3389
+Banaripara,বানারীপাড়া,Barishal,বরিশাল,22.7819,90.1667
+Barisal Sadar,বরিশাল সদর,Barishal,বরিশাল,22.7000,90.3667
+Gournadi,গৌরনদী,Barishal,বরিশাল,22.9736,90.2306
+Hizla,হিজলা,Barishal,বরিশাল,22.9000,90.5083
+Mehendiganj,মেহেন্দিগঞ্জ,Barishal,বরিশাল,22.8319,90.5333
+Muladi,মুলাদী,Barishal,বরিশাল,22.9150,90.4150
+Wazirpur,উজিরপুর,Barishal,বরিশাল,22.8111,90.2444
+Bhola,ভোলা,Bhola,ভোলা,22.6903,90.6525
+Bhola Sadar,ভোলা সদর,Bhola,ভোলা,22.6903,90.6525
+Burhanuddin,বোরহানউদ্দিন,Bhola,ভোলা,22.5000,90.7217
+Char Fasson,চরফ্যাশন,Bhola,ভোলা,22.1847,90.7625
+Daulatkhan,দৌলতখান,Bhola,ভোলা,22.6069,90.7358
+Lalmohan,লালমোহন,Bhola,ভোলা,22.3211,90.7472
+Manpura,মনপুরা,Bhola,ভোলা,22.2986,90.9792
+Tazumuddin,তজুমদ্দিন,Bhola,ভোলা,22.4167,90.8486
+Bogura,বগুড়া,Bogura,বগুড়া,24.8417,89.3750
+Adamdighi,আদমদীঘি,Bogura,বগুড়া,24.8167,89.0000
+Bogura Sadar,বগুড়া সদর,Bogura,বগুড়া,24.8417,89.3750
+Dhunat,ধুনট,Bogura,বগুড়া,24.6833,89.5375
+Dupchanchia,দুপচাঁচিয়া,Bogura,বগুড়া,24.8750,89.1700
+Gabtali,গাবতলী,Bogura,বগুড়া,24.8900,89.4700
+Kahaloo,কাহালু,Bogura,বগুড়া,24.8400,89.2500
+Mokamtola,মোকামতলা,Bogura,বগুড়া,25.0347,89.3508
+Nandigram,নন্দীগ্রাম,Bogura,বগুড়া,24.6800,89.2400
+Sariakandi,সারিয়াকান্দি,Bogura,বগুড়া,24.8900,89.6100
+Shajahanpur,শাজাহানপুর,Bogura,বগুড়া,24.7667,89.4000
+Sherpur,শেরপুর,Bogura,বগুড়া,24.6667,89.4167
+Shibganj,শিবগঞ্জ,Bogura,বগুড়া,25.0181,89.3675
+Sonatala,সোনাতলা,Bogura,বগুড়া,25.0333,89.4917
+Brahmanbaria,ব্রাহ্মণবাড়িয়া,Brahmanbaria,ব্রাহ্মণবাড়িয়া,23.9700,91.1400
+Akhaura,আখাউড়া,Brahmanbaria,ব্রাহ্মণবাড়িয়া,23.8833,91.2166
+Ashuganj,আশুগঞ্জ,Brahmanbaria,ব্রাহ্মণবাড়িয়া,24.0366,91.0050
+Bancharampur,বাঞ্ছারামপুর,Brahmanbaria,ব্রাহ্মণবাড়িয়া,23.7778,90.8083
+Bijoynagar,বিজয়নগর,Brahmanbaria,ব্রাহ্মণবাড়িয়া,24.0211,91.2797
+Brahmanbaria Sadar,ব্রাহ্মণবাড়িয়া সদর,Brahmanbaria,ব্রাহ্মণবাড়িয়া,23.9700,91.1400
+Kasba,কসবা,Brahmanbaria,ব্রাহ্মণবাড়িয়া,23.7700,91.1200
+Nabinagar,নবীনগর,Brahmanbaria,ব্রাহ্মণবাড়িয়া,23.8833,90.9833
+Nasirnagar,নাসিরনগর,Brahmanbaria,ব্রাহ্মণবাড়িয়া,24.1800,91.2000
+Sarail,সরাইল,Brahmanbaria,ব্রাহ্মণবাড়িয়া,24.0925,91.1198
+Chandpur,চাঁদপুর,Chandpur,চাঁদপুর,23.2400,90.6600
+Chandpur Sadar,চাঁদপুর সদর,Chandpur,চাঁদপুর,23.2400,90.6600
+Faridganj,ফরিদগঞ্জ,Chandpur,চাঁদপুর,23.1400,90.7600
+Haimchar,হাইমচর,Chandpur,চাঁদপুর,23.0700,90.6600
+Haziganj,হাজীগঞ্জ,Chandpur,চাঁদপুর,23.2600,90.8300
+Kachua,কচুয়া,Chandpur,চাঁদপুর,23.3500,90.8917
+Matlab Dakshin,মতলব দক্ষিণ,Chandpur,চাঁদপুর,23.3500,90.7083
+Matlab Uttar,মতলব উত্তর,Chandpur,চাঁদপুর,23.4500,90.6300
+Shahrasti,শাহরাস্তি,Chandpur,চাঁদপুর,23.2222,90.9500
+Chapai Nawabganj,চাঁপাইনবাবগঞ্জ,Chapai Nawabganj,চাঁপাইনবাবগঞ্জ,24.6000,88.2667
+Bholahat,ভোলাহাট,Chapai Nawabganj,চাঁপাইনবাবগঞ্জ,24.9389,88.2028
+Chapai Nawabganj Sadar,চাঁপাইনবাবগঞ্জ সদর,Chapai Nawabganj,চাঁপাইনবাবগঞ্জ,24.6000,88.2667
+Gomastapur,গোমস্তাপুর,Chapai Nawabganj,চাঁপাইনবাবগঞ্জ,24.7750,88.2833
+Nachol,নাচোল,Chapai Nawabganj,চাঁপাইনবাবগঞ্জ,24.7300,88.4200
+Shibganj,শিবগঞ্জ,Chapai Nawabganj,চাঁপাইনবাবগঞ্জ,24.6833,88.1667
+Chattogram,চট্টগ্রাম,Chattogram,চট্টগ্রাম,22.3375,91.8389
+Anwara,আনোয়ারা,Chattogram,চট্টগ্রাম,22.2167,91.9111
+Banshkhali,বাঁশখালী,Chattogram,চট্টগ্রাম,22.0250,91.9550
+Boalkhali,বোয়ালখালী,Chattogram,চট্টগ্রাম,22.3900,91.9300
+Chandanaish,চন্দনাইশ,Chattogram,চট্টগ্রাম,22.2111,92.0417
+Fatikchhari,ফটিকছড়ি,Chattogram,চট্টগ্রাম,22.7500,91.7400
+Hathazari,হাটহাজারী,Chattogram,চট্টগ্রাম,22.5167,91.8000
+Karnaphuli,কর্ণফুলী,Chattogram,চট্টগ্রাম,22.3000,91.9000
+Lohagara,লোহাগাড়া,Chattogram,চট্টগ্রাম,22.0000,92.1300
+Mirsharai,মীরসরাই,Chattogram,চট্টগ্রাম,22.7770,91.5690
+Patiya,পটিয়া,Chattogram,চট্টগ্রাম,22.3000,91.9833
+Rangunia,রাঙ্গুনিয়া,Chattogram,চট্টগ্রাম,22.4667,92.0833
+Raozan,রাউজান,Chattogram,চট্টগ্রাম,22.5333,91.9333
+Sandwip,সন্দ্বীপ,Chattogram,চট্টগ্রাম,22.4833,91.4417
+Satkania,সাতকানিয়া,Chattogram,চট্টগ্রাম,22.0883,92.0850
+Sitakunda,সীতাকুণ্ড,Chattogram,চট্টগ্রাম,22.6167,91.6617
+Chuadanga,চুয়াডাঙ্গা,Chuadanga,চুয়াডাঙ্গা,23.6417,88.8583
+Alamdanga,আলমডাঙ্গা,Chuadanga,চুয়াডাঙ্গা,23.7583,88.9500
+Chuadanga Sadar,চুয়াডাঙ্গা সদর,Chuadanga,চুয়াডাঙ্গা,23.6417,88.8583
+Damurhuda,দামুড়হুদা,Chuadanga,চুয়াডাঙ্গা,23.6167,88.7833
+Jibannagar,জীবননগর,Chuadanga,চুয়াডাঙ্গা,23.4167,88.8208
+Cox's Bazar,কক্সবাজার,Cox's Bazar,কক্সবাজার,21.4500,91.9833
+Chakaria,চকরিয়া,Cox's Bazar,কক্সবাজার,21.7861,92.0778
+Cox's Bazar Sadar,কক্সবাজার সদর,Cox's Bazar,কক্সবাজার,21.4500,91.9833
+Eidgaon,ঈদগাঁও,Cox's Bazar,কক্সবাজার,21.5529,92.0721
+Kutubdia,কুতুবদিয়া,Cox's Bazar,কক্সবাজার,21.8400,91.8700
+Maheshkhali,মহেশখালী,Cox's Bazar,কক্সবাজার,21.5500,91.9500
+Pekua,পেকুয়া,Cox's Bazar,কক্সবাজার,21.8250,91.9750
+Ramu,রামু,Cox's Bazar,কক্সবাজার,21.4400,92.1200
+Teknaf,টেকনাফ,Cox's Bazar,কক্সবাজার,20.8667,92.3000
+Ukhia,উখিয়া,Cox's Bazar,কক্সবাজার,21.2833,92.1000
+Cumilla,কুমিল্লা,Cumilla,কুমিল্লা,23.4583,91.1833
+Barura,বরুড়া,Cumilla,কুমিল্লা,23.3750,91.0583
+Brahmanpara,ব্রাহ্মণপাড়া,Cumilla,কুমিল্লা,23.6167,91.1083
+Burichong,বুড়িচং,Cumilla,কুমিল্লা,23.5500,91.1267
+Chandina,চান্দিনা,Cumilla,কুমিল্লা,23.4833,91.0083
+Chouddagram,চৌদ্দগ্রাম,Cumilla,কুমিল্লা,23.2200,91.3000
+Cumilla Adarsha Sadar,কুমিল্লা আদর্শ সদর,Cumilla,কুমিল্লা,23.4583,91.1833
+Cumilla Sadar Dakshin,কুমিল্লা সদর দক্ষিণ,Cumilla,কুমিল্লা,23.3667,91.2000
+Daudkandi,দাউদকান্দি,Cumilla,কুমিল্লা,23.5333,90.7167
+Debidwar,দেবিদ্বার,Cumilla,কুমিল্লা,23.6000,90.9917
+Homna,হোমনা,Cumilla,কুমিল্লা,23.6833,90.7917
+Laksam,লাকসাম,Cumilla,কুমিল্লা,23.2467,91.1283
+Meghna,মেঘনা,Cumilla,কুমিল্লা,23.6270,90.7037
+Monohorgonj,মনোহরগঞ্জ,Cumilla,কুমিল্লা,23.1667,91.0667
+Muradnagar,মুরাদনগর,Cumilla,কুমিল্লা,23.6385,90.9325
+Nangalkot,নাঙ্গলকোট,Cumilla,কুমিল্লা,23.1667,91.2000
+Sadar Dakshin,সদর দক্ষিণ,Cumilla,কুমিল্লা,23.3590,91.1390
+Titas,তিতাস,Cumilla,কুমিল্লা,23.6000,90.7667
+Dhaka,ঢাকা,Dhaka,ঢাকা,23.7487,90.3921
+Dhamrai,ধামরাই,Dhaka,ঢাকা,23.9083,90.2167
+Dohar,দোহার,Dhaka,ঢাকা,23.5958,90.1222
+Keraniganj,কেরানীগঞ্জ,Dhaka,ঢাকা,23.6833,90.3333
+Nawabganj,নবাবগঞ্জ,Dhaka,ঢাকা,23.6667,90.1667
+Savar,সাভার,Dhaka,ঢাকা,23.8800,90.2800
+Dinajpur,দিনাজপুর,Dinajpur,দিনাজপুর,25.6333,88.6500
+Biral,বিরল,Dinajpur,দিনাজপুর,25.6333,88.5333
+Birampur,বিরামপুর,Dinajpur,দিনাজপুর,25.3783,88.9833
+Birganj,বীরগঞ্জ,Dinajpur,দিনাজপুর,26.0000,88.5833
+Bochaganj,বোচাগঞ্জ,Dinajpur,দিনাজপুর,25.8000,88.4611
+Chirirbandar,চিরিরবন্দর,Dinajpur,দিনাজপুর,25.6625,88.7833
+Dinajpur Sadar,দিনাজপুর সদর,Dinajpur,দিনাজপুর,25.6333,88.6500
+Fulbari,ফুলবাড়ী,Dinajpur,দিনাজপুর,25.4950,88.9503
+Ghoraghat,ঘোড়াঘাট,Dinajpur,দিনাজপুর,25.2458,89.2167
+Hakimpur,হাকিমপুর,Dinajpur,দিনাজপুর,25.2833,89.0167
+Kaharole,কাহারোল,Dinajpur,দিনাজপুর,25.8000,88.6000
+Khansama,খানসামা,Dinajpur,দিনাজপুর,25.9278,88.7333
+Nawabganj,নবাবগঞ্জ,Dinajpur,দিনাজপুর,25.4167,89.0833
+Parbatipur,পার্বতীপুর,Dinajpur,দিনাজপুর,25.6533,88.9155
+Faridpur,ফরিদপুর,Faridpur,ফরিদপুর,23.4764,90.0333
+Alfadanga,আলফাডাঙ্গা,Faridpur,ফরিদপুর,23.2898,89.7028
+Bhanga,ভাঙ্গা,Faridpur,ফরিদপুর,23.3898,89.9825
+Boalmari,বোয়ালমারী,Faridpur,ফরিদপুর,23.3917,89.6833
+Charbhadrasan,চরভদ্রাসন,Faridpur,ফরিদপুর,23.5583,90.0833
+Faridpur Sadar,ফরিদপুর সদর,Faridpur,ফরিদপুর,23.5958,89.8306
+Madhukhali,মধুখালী,Faridpur,ফরিদপুর,23.5417,89.6306
+Nagarkanda,নগরকান্দা,Faridpur,ফরিদপুর,23.4153,89.8917
+Sadarpur,সদরপুর,Faridpur,ফরিদপুর,23.4764,90.0333
+Saltha,সালথা,Faridpur,ফরিদপুর,23.4100,89.8300
+Feni,ফেনী,Feni,ফেনী,23.0167,91.3917
+Chhagalnaiya,ছাগলনাইয়া,Feni,ফেনী,23.0361,91.5194
+Daganbhuiyan,দাগনভূঞা,Feni,ফেনী,22.9375,91.3042
+Feni Sadar,ফেনী সদর,Feni,ফেনী,23.0167,91.3917
+Fulgazi,ফুলগাজী,Feni,ফেনী,23.1333,91.4333
+Parshuram,পরশুরাম,Feni,ফেনী,23.2167,91.4417
+Sonagazi,সোনাগাজী,Feni,ফেনী,22.8500,91.3917
+Gaibandha,গাইবান্ধা,Gaibandha,গাইবান্ধা,25.3250,89.6278
+Gaibandha Sadar,গাইবান্ধা সদর,Gaibandha,গাইবান্ধা,25.3250,89.6278
+Gobindaganj,গোবিন্দগঞ্জ,Gaibandha,গাইবান্ধা,25.1333,89.3917
+Palashbari,পলাশবাড়ী,Gaibandha,গাইবান্ধা,25.2833,89.3500
+Phulchhari,ফুলছড়ি,Gaibandha,গাইবান্ধা,25.2600,89.6500
+Sadullapur,সাদুল্লাপুর,Gaibandha,গাইবান্ধা,25.3833,89.4667
+Saghata,সাঘাটা,Gaibandha,গাইবান্ধা,25.1056,89.5861
+Sundarganj,সুন্দরগঞ্জ,Gaibandha,গাইবান্ধা,25.5644,89.5191
+Gazipur,গাজীপুর,Gazipur,গাজীপুর,24.0200,90.4000
+Gazipur Sadar,গাজীপুর সদর,Gazipur,গাজীপুর,24.0200,90.4000
+Kaliakair,কালিয়াকৈর,Gazipur,গাজীপুর,24.0750,90.2167
+Kaliganj,কালীগঞ্জ,Gazipur,গাজীপুর,23.9250,90.5667
+Kapasia,কাপাসিয়া,Gazipur,গাজীপুর,24.1000,90.5700
+Sreepur,শ্রীপুর,Gazipur,গাজীপুর,24.2000,90.4667
+Gopalganj,গোপালগঞ্জ,Gopalganj,গোপালগঞ্জ,23.0300,89.8600
+Gopalganj Sadar,গোপালগঞ্জ সদর,Gopalganj,গোপালগঞ্জ,23.0300,89.8600
+Kashiani,কাশিয়ানী,Gopalganj,গোপালগঞ্জ,23.2167,89.7000
+Kotalipara,কোটালীপাড়া,Gopalganj,গোপালগঞ্জ,22.9833,89.9917
+Muksudpur,মুকসুদপুর,Gopalganj,গোপালগঞ্জ,23.3167,89.8667
+Tungipara,টুঙ্গিপাড়া,Gopalganj,গোপালগঞ্জ,22.9000,89.8833
+Habiganj,হবিগঞ্জ,Habiganj,হবিগঞ্জ,24.3750,91.4167
+Ajmiriganj,আজমিরীগঞ্জ,Habiganj,হবিগঞ্জ,24.5472,91.2500
+Bahubal,বাহুবল,Habiganj,হবিগঞ্জ,24.3556,91.5417
+Baniachang,বানিয়াচং,Habiganj,হবিগঞ্জ,24.5417,91.3333
+Chunarughat,চুনারুঘাট,Habiganj,হবিগঞ্জ,24.2083,91.5222
+Habiganj Sadar,হবিগঞ্জ সদর,Habiganj,হবিগঞ্জ,24.3750,91.4167
+Hossainpur,লাখাই,Habiganj,হবিগঞ্জ,24.2900,91.2700
+Madhabpur,মাধবপুর,Habiganj,হবিগঞ্জ,24.1028,91.2917
+Nabiganj,নবীগঞ্জ,Habiganj,হবিগঞ্জ,24.5667,91.5150
+Sayestaganj,শায়েস্তাগঞ্জ,Habiganj,হবিগঞ্জ,24.2733,91.4464
+Jamalpur,জামালপুর,Jamalpur,জামালপুর,24.9167,89.9583
+Bakshiganj,বকশীগঞ্জ,Jamalpur,জামালপুর,25.1831,89.8702
+Dewanganj,দেওয়ানগঞ্জ,Jamalpur,জামালপুর,25.2800,89.7700
+Islampur,ইসলামপুর,Jamalpur,জামালপুর,25.0833,89.7917
+Jamalpur Sadar,জামালপুর সদর,Jamalpur,জামালপুর,24.9167,89.9583
+Madarganj,মাদারগঞ্জ,Jamalpur,জামালপুর,24.8917,89.7500
+Melandaha,মেলান্দহ,Jamalpur,জামালপুর,24.9667,89.8333
+Sarishabari,সরিষাবাড়ী,Jamalpur,জামালপুর,24.7417,89.8333
+Jashore,যশোর,Jashore,যশোর,23.1681,89.2042
+Abhaynagar,অভয়নগর,Jashore,যশোর,23.0167,89.4333
+Bagherpara,বাঘারপাড়া,Jashore,যশোর,23.2167,89.3500
+Chaugachha,চৌগাছা,Jashore,যশোর,23.2667,89.0250
+Jashore Sadar,যশোর সদর,Jashore,যশোর,23.1681,89.2042
+Jhikargacha,ঝিকরগাছা,Jashore,যশোর,23.1000,89.1333
+Keshabpur,কেশবপুর,Jashore,যশোর,22.9042,89.5667
+Manirampur,মণিরামপুর,Jashore,যশোর,23.0167,89.2333
+Sharsha,শার্শা,Jashore,যশোর,23.0600,88.9300
+Jhalokati,ঝালকাঠি,Jhalokati,ঝালকাঠি,22.6406,90.1987
+Jhalokathi Sadar,ঝালকাঠি সদর,Jhalokati,ঝালকাঠি,22.6406,90.1987
+Kathalia,কাঠালিয়া,Jhalokati,ঝালকাঠি,22.4000,90.1250
+Nalchity,নলছিটি,Jhalokati,ঝালকাঠি,22.6222,90.2708
+Rajapur,রাজাপুর,Jhalokati,ঝালকাঠি,22.5667,90.1417
+Jhenaidah,ঝিনাইদহ,Jhenaidah,ঝিনাইদহ,23.5417,89.1833
+Harinakunda,হরিণাকুণ্ডু,Jhenaidah,ঝিনাইদহ,23.6500,89.0800
+Jhenaidah Sadar,ঝিনাইদহ সদর,Jhenaidah,ঝিনাইদহ,23.5417,89.1833
+Kaliganj,কালীগঞ্জ,Jhenaidah,ঝিনাইদহ,23.4139,89.1333
+Kotchandpur,কোটচাঁদপুর,Jhenaidah,ঝিনাইদহ,23.4000,89.0167
+Maheshpur,মহেশপুর,Jhenaidah,ঝিনাইদহ,23.3500,88.9125
+Shailkupa,শৈলকুপা,Jhenaidah,ঝিনাইদহ,23.6917,89.2500
+Joypurhat,জয়পুরহাট,Joypurhat,জয়পুরহাট,25.1000,89.0333
+Akkelpur,আক্কেলপুর,Joypurhat,জয়পুরহাট,24.9750,89.0200
+Joypurhat Sadar,জয়পুরহাট সদর,Joypurhat,জয়পুরহাট,25.1000,89.0333
+Kalai,কালাই,Joypurhat,জয়পুরহাট,25.0800,89.2000
+Khetlal,ক্ষেতলাল,Joypurhat,জয়পুরহাট,25.0250,89.1333
+Panchbibi,পাঁচবিবি,Joypurhat,জয়পুরহাট,25.1950,89.0200
+Khagrachari,খাগড়াছড়ি,Khagrachari,খাগড়াছড়ি,23.0417,91.9944
+Dighinala,দীঘিনালা,Khagrachari,খাগড়াছড়ি,23.2454,92.0667
+Guimara,গুইমারা,Khagrachari,খাগড়াছড়ি,22.9833,91.8833
+Khagrachhari Sadar,খাগড়াছড়ি সদর,Khagrachari,খাগড়াছড়ি,23.0417,91.9944
+Lakshmichhari,লক্ষ্মীছড়ি,Khagrachari,খাগড়াছড়ি,22.8100,91.9400
+Mahalchhari,মহালছড়ি,Khagrachari,খাগড়াছড়ি,22.9200,92.0250
+Manikchhari,মানিকছড়ি,Khagrachari,খাগড়াছড়ি,22.8350,91.8367
+Matiranga,মাটিরাঙ্গা,Khagrachari,খাগড়াছড়ি,23.0900,91.8800
+Panchhari,পানছড়ি,Khagrachari,খাগড়াছড়ি,23.2900,91.9000
+Ramgarh,রামগড়,Khagrachari,খাগড়াছড়ি,22.9667,91.7000
+Khulna,খুলনা,Khulna,খুলনা,22.8083,89.5111
+Batiaghata,বটিয়াঘাটা,Khulna,খুলনা,22.7417,89.5167
+Dacope,দাকোপ,Khulna,খুলনা,22.5722,89.5111
+Dighalia,দিঘলিয়া,Khulna,খুলনা,22.9083,89.5333
+Dumuria,ডুমুরিয়া,Khulna,খুলনা,22.8083,89.4250
+Koyra,কয়রা,Khulna,খুলনা,22.3417,89.3000
+Paikgachha,পাইকগাছা,Khulna,খুলনা,22.5889,89.3361
+Phultala,ফুলতলা,Khulna,খুলনা,22.9750,89.4583
+Rupsa,রূপসা,Khulna,খুলনা,22.8333,89.5833
+Terokhada,তেরখাদা,Khulna,খুলনা,22.9417,89.6694
+Kishoreganj,কিশোরগঞ্জ,Kishoreganj,কিশোরগঞ্জ,24.4333,90.7833
+Austagram,অষ্টগ্রাম,Kishoreganj,কিশোরগঞ্জ,24.2667,91.1250
+Bajitpur,বাজিতপুর,Kishoreganj,কিশোরগঞ্জ,24.2167,90.9583
+Bhairab,ভৈরব,Kishoreganj,কিশোরগঞ্জ,24.0500,90.9833
+Hossainpur,হোসেনপুর,Kishoreganj,কিশোরগঞ্জ,24.4167,90.6500
+Itna,ইটনা,Kishoreganj,কিশোরগঞ্জ,24.5333,91.0833
+Karimganj,করিমগঞ্জ,Kishoreganj,কিশোরগঞ্জ,24.4500,90.9000
+Katiadi,কটিয়াদী,Kishoreganj,কিশোরগঞ্জ,24.2500,90.7917
+Kishoreganj Sadar,কিশোরগঞ্জ সদর,Kishoreganj,কিশোরগঞ্জ,24.4333,90.7833
+Kuliarchar,কুলিয়ারচর,Kishoreganj,কিশোরগঞ্জ,24.1550,90.9000
+Mithamain,মিঠামইন,Kishoreganj,কিশোরগঞ্জ,24.4250,91.0450
+Nikli,নিকলী,Kishoreganj,কিশোরগঞ্জ,24.3300,90.9600
+Pakundia,পাকুন্দিয়া,Kishoreganj,কিশোরগঞ্জ,24.3289,90.6817
+Tarail,তাড়াইল,Kishoreganj,কিশোরগঞ্জ,24.5500,90.9000
+Kurigram,কুড়িগ্রাম,Kurigram,কুড়িগ্রাম,25.8200,89.7000
+Bhurungamari,ভূরুঙ্গামারী,Kurigram,কুড়িগ্রাম,26.1250,89.6833
+Char Rajibpur,চর রাজিবপুর,Kurigram,কুড়িগ্রাম,25.4000,89.6917
+Chilmari,চিলমারী,Kurigram,কুড়িগ্রাম,25.5667,89.6917
+Kurigram Sadar,কুড়িগ্রাম সদর,Kurigram,কুড়িগ্রাম,25.8200,89.7000
+Nageshwari,নাগেশ্বরী,Kurigram,কুড়িগ্রাম,25.9792,89.7083
+Phulbari,ফুলবাড়ী,Kurigram,কুড়িগ্রাম,25.9500,89.5667
+Rajarhat,রাজারহাট,Kurigram,কুড়িগ্রাম,25.7800,89.5600
+Rowmari,রৌমারী,Kurigram,কুড়িগ্রাম,25.5625,89.8500
+Ulipur,উলিপুর,Kurigram,কুড়িগ্রাম,25.6900,89.6800
+Kushtia,কুষ্টিয়া,Kushtia,কুষ্টিয়া,23.9000,89.1333
+Bheramara,ভেড়ামারা,Kushtia,কুষ্টিয়া,24.0167,88.9917
+Daulatpur,দৌলতপুর,Kushtia,কুষ্টিয়া,24.0014,88.8750
+Khoksa,খোকসা,Kushtia,কুষ্টিয়া,23.8000,89.2833
+Kumarkhali,কুমারখালী,Kushtia,কুষ্টিয়া,23.8565,89.1148
+Kushtia Sadar,কুষ্টিয়া সদর,Kushtia,কুষ্টিয়া,23.9000,89.1333
+Mirpur,মিরপুর,Kushtia,কুষ্টিয়া,23.9333,89.0000
+Lakshmipur,লক্ষ্মীপুর,Lakshmipur,লক্ষ্মীপুর,22.9500,90.8250
+Kamalnagar,কমলনগর,Lakshmipur,লক্ষ্মীপুর,22.7300,90.8800
+Lakshmipur Sadar,লক্ষ্মীপুর সদর,Lakshmipur,লক্ষ্মীপুর,22.9500,90.8250
+Raipur,রায়পুর,Lakshmipur,লক্ষ্মীপুর,23.0333,90.7750
+Ramganj,রামগঞ্জ,Lakshmipur,লক্ষ্মীপুর,23.1050,90.8750
+Ramgati,রামগতি,Lakshmipur,লক্ষ্মীপুর,22.6056,90.9972
+Lalmonirhat,লালমনিরহাট,Lalmonirhat,লালমনিরহাট,25.9150,89.4500
+Aditmari,আদিতমারী,Lalmonirhat,লালমনিরহাট,25.9300,89.3800
+Hatibandha,হাতীবান্ধা,Lalmonirhat,লালমনিরহাট,26.1125,89.1333
+Kaliganj,কালীগঞ্জ,Lalmonirhat,লালমনিরহাট,25.9676,89.2068
+Lalmonirhat Sadar,লালমনিরহাট সদর,Lalmonirhat,লালমনিরহাট,25.9150,89.4500
+Patgram,পাটগ্রাম,Lalmonirhat,লালমনিরহাট,26.3500,89.0167
+Madaripur,মাদারীপুর,Madaripur,মাদারীপুর,23.1667,90.2083
+Dasar,ডাসার,Madaripur,মাদারীপুর,23.0609,90.1490
+Kalkini,কালকিনি,Madaripur,মাদারীপুর,23.0667,90.2417
+Madaripur Sadar,মাদারীপুর সদর,Madaripur,মাদারীপুর,23.1667,90.2083
+Rajoir,রাজৈর,Madaripur,মাদারীপুর,23.2083,90.0333
+Shibchar,শিবচর,Madaripur,মাদারীপুর,23.3800,90.1700
+Magura,মাগুরা,Magura,মাগুরা,23.4875,89.4208
+Magura Sadar,মাগুরা সদর,Magura,মাগুরা,23.4875,89.4208
+Mohammadpur,মহম্মদপুর,Magura,মাগুরা,23.4050,89.6050
+Shalikha,শালিখা,Magura,মাগুরা,23.3400,89.3600
+Sreepur,শ্রীপুর,Magura,মাগুরা,23.6000,89.3875
+Manikganj,মানিকগঞ্জ,Manikganj,মানিকগঞ্জ,23.8500,90.0111
+Daulatpur,দৌলতপুর,Manikganj,মানিকগঞ্জ,23.9611,89.8417
+Ghior,ঘিওর,Manikganj,মানিকগঞ্জ,23.8961,89.8500
+Harirampur,হরিরামপুর,Manikganj,মানিকগঞ্জ,23.7333,89.9667
+Manikgonj Sadar,মানিকগঞ্জ সদর,Manikganj,মানিকগঞ্জ,23.8500,90.0111
+Saturia,সাটুরিয়া,Manikganj,মানিকগঞ্জ,23.5925,90.0231
+Shivalaya,শিবালয়,Manikganj,মানিকগঞ্জ,23.8400,89.8100
+Singair,সিঙ্গাইর,Manikganj,মানিকগঞ্জ,23.8167,90.1500
+Meherpur,মেহেরপুর,Meherpur,মেহেরপুর,23.7750,88.6417
+Gangni,গাংনী,Meherpur,মেহেরপুর,23.8600,88.7700
+Meherpur Sadar,মেহেরপুর সদর,Meherpur,মেহেরপুর,23.7750,88.6417
+Mujibnagar,মুজিবনগর,Meherpur,মেহেরপুর,23.6500,88.6000
+Moulvibazar,মৌলভীবাজার,Moulvibazar,মৌলভীবাজার,24.4778,91.7667
+Barlekha,বড়লেখা,Moulvibazar,মৌলভীবাজার,24.7083,92.2000
+Juri,জুড়ী,Moulvibazar,মৌলভীবাজার,24.5801,92.1647
+Kamalganj,কমলগঞ্জ,Moulvibazar,মৌলভীবাজার,24.3400,91.8400
+Kulaura,কুলাউড়া,Moulvibazar,মৌলভীবাজার,24.5000,92.0500
+Maulvibazar Sadar,মৌলভীবাজার সদর,Moulvibazar,মৌলভীবাজার,24.4778,91.7667
+Rajnagar,রাজনগর,Moulvibazar,মৌলভীবাজার,24.5167,91.8667
+Sreemangal,শ্রীমঙ্গল,Moulvibazar,মৌলভীবাজার,24.3083,91.7333
+Munshiganj,মুন্সীগঞ্জ,Munshiganj,মুন্সীগঞ্জ,23.4583,90.5417
+Gazaria,গজারিয়া,Munshiganj,মুন্সীগঞ্জ,23.5417,90.6083
+Lohajang,লৌহজং,Munshiganj,মুন্সীগঞ্জ,23.4700,90.3500
+Munshiganj Sadar,মুন্সীগঞ্জ সদর,Munshiganj,মুন্সীগঞ্জ,23.4583,90.5417
+Sirajdikhan,সিরাজদিখান,Munshiganj,মুন্সীগঞ্জ,23.6000,90.3900
+Sreenagar,শ্রীনগর,Munshiganj,মুন্সীগঞ্জ,23.5500,90.2700
+Tongibari,টংগিবাড়ী,Munshiganj,মুন্সীগঞ্জ,23.5000,90.4583
+Mymensingh,ময়মনসিংহ,Mymensingh,ময়মনসিংহ,24.7500,90.4167
+Bhaluka,ভালুকা,Mymensingh,ময়মনসিংহ,24.3750,90.3783
+Dhobaura,ধোবাউড়া,Mymensingh,ময়মনসিংহ,25.1100,90.5200
+Fulbaria,ফুলবাড়ীয়া,Mymensingh,ময়মনসিংহ,24.6333,90.2667
+Gafargaon,গফরগাঁও,Mymensingh,ময়মনসিংহ,24.4167,90.5500
+Gauripur,গৌরীপুর,Mymensingh,ময়মনসিংহ,24.7583,90.5750
+Haluaghat,হালুয়াঘাট,Mymensingh,ময়মনসিংহ,25.1250,90.3500
+Ishwarganj,ঈশ্বরগঞ্জ,Mymensingh,ময়মনসিংহ,24.6833,90.6250
+Muktagachha,মুক্তাগাছা,Mymensingh,ময়মনসিংহ,24.7583,90.2667
+Mymensingh Sadar,ময়মনসিংহ সদর,Mymensingh,ময়মনসিংহ,24.7500,90.4167
+Nandail,নান্দাইল,Mymensingh,ময়মনসিংহ,24.5667,90.6833
+Phulpur,ফুলপুর,Mymensingh,ময়মনসিংহ,24.9500,90.3617
+South Gafargaon,দক্ষিণ গফরগাঁও,Mymensingh,ময়মনসিংহ,24.3713,90.5859
+Tarakanda,তারাকান্দা,Mymensingh,ময়মনসিংহ,24.8500,90.4333
+Trishal,ত্রিশাল,Mymensingh,ময়মনসিংহ,24.5750,90.3917
+Naogaon,নওগাঁ,Naogaon,নওগাঁ,24.8050,88.9500
+Atrai,আত্রাই,Naogaon,নওগাঁ,24.6300,88.9900
+Badalgachhi,বদলগাছী,Naogaon,নওগাঁ,24.9667,88.9000
+Dhamoirhat,ধামইরহাট,Naogaon,নওগাঁ,25.1444,88.8611
+Manda,মান্দা,Naogaon,নওগাঁ,24.7400,88.7200
+Mohadevpur,মহাদেবপুর,Naogaon,নওগাঁ,24.9183,88.7483
+Naogaon Sadar,নওগাঁ সদর,Naogaon,নওগাঁ,24.8050,88.9500
+Niamatpur,নিয়ামতপুর,Naogaon,নওগাঁ,24.8583,88.5667
+Patnitala,পত্নীতলা,Naogaon,নওগাঁ,25.0500,88.7333
+Porsha,পোরশা,Naogaon,নওগাঁ,25.0250,88.4833
+Raninagar,রাণীনগর,Naogaon,নওগাঁ,24.7100,89.0200
+Sapahar,সাপাহার,Naogaon,নওগাঁ,25.1250,88.5817
+Narail,নড়াইল,Narail,নড়াইল,23.1750,89.5050
+Kalia,কালিয়া,Narail,নড়াইল,23.0333,89.6167
+Lohagara,লোহাগড়া,Narail,নড়াইল,23.1833,89.6625
+Narail Sadar,নড়াইল সদর,Narail,নড়াইল,23.1750,89.5050
+Narayanganj,নারায়ণগঞ্জ,Narayanganj,নারায়ণগঞ্জ,23.6300,90.4800
+Araihazar,আড়াইহাজার,Narayanganj,নারায়ণগঞ্জ,23.7917,90.6500
+Bandar,বন্দর,Narayanganj,নারায়ণগঞ্জ,23.6400,90.5400
+Narayanganj Sadar,নারায়ণগঞ্জ সদর,Narayanganj,নারায়ণগঞ্জ,23.6300,90.4800
+Rupganj,রূপগঞ্জ,Narayanganj,নারায়ণগঞ্জ,23.8300,90.5400
+Sonargaon,সোনারগাঁও,Narayanganj,নারায়ণগঞ্জ,23.6583,90.6083
+Narsingdi,নরসিংদী,Narsingdi,নরসিংদী,23.9167,90.7250
+Belabo,বেলাবো,Narsingdi,নরসিংদী,24.0917,90.8500
+Monohardi,মনোহরদী,Narsingdi,নরসিংদী,24.1278,90.7000
+Narsingdi Sadar,নরসিংদী সদর,Narsingdi,নরসিংদী,23.9167,90.7250
+Palash,পলাশ,Narsingdi,নরসিংদী,23.9500,90.6250
+Raipura,রায়পুরা,Narsingdi,নরসিংদী,23.9667,90.8750
+Shibpur,শিবপুর,Narsingdi,নরসিংদী,24.3750,90.7375
+Natore,নাটোর,Natore,নাটোর,24.4139,88.9300
+Bagatipara,বাগাতিপাড়া,Natore,নাটোর,24.3300,88.9450
+Baraigram,বড়াইগ্রাম,Natore,নাটোর,24.3083,89.1708
+Gurudaspur,গুরুদাসপুর,Natore,নাটোর,24.3667,89.2500
+Lalpur,লালপুর,Natore,নাটোর,24.1833,88.9750
+Natore Sadar,নাটোর সদর,Natore,নাটোর,24.4139,88.9300
+Singra,সিংড়া,Natore,নাটোর,24.5000,89.1333
+Netrokona,নেত্রকোণা,Netrokona,নেত্রকোণা,24.8750,90.7333
+Atpara,আটপাড়া,Netrokona,নেত্রকোণা,24.8083,90.8667
+Barhatta,বারহাট্টা,Netrokona,নেত্রকোণা,24.9000,90.8750
+Durgapur,দুর্গাপুর,Netrokona,নেত্রকোণা,25.1250,90.6875
+Kalmakanda,কলমাকান্দা,Netrokona,নেত্রকোণা,25.0833,90.8917
+Kendua,কেন্দুয়া,Netrokona,নেত্রকোণা,24.6500,90.8417
+Khaliajuri,খালিয়াজুড়ি,Netrokona,নেত্রকোণা,24.7000,91.1250
+Madan,মদন,Netrokona,নেত্রকোণা,24.7167,90.9667
+Mohanganj,মোহনগঞ্জ,Netrokona,নেত্রকোণা,24.8667,90.9667
+Netrokona Sadar,নেত্রকোণা সদর,Netrokona,নেত্রকোণা,24.8750,90.7333
+Purbadhala,পূর্বধলা,Netrokona,নেত্রকোণা,24.9333,90.6028
+Nilphamari,নীলফামারী,Nilphamari,নীলফামারী,25.9417,88.8444
+Dimla,ডিমলা,Nilphamari,নীলফামারী,26.1600,89.0000
+Domar,ডোমার,Nilphamari,নীলফামারী,26.1000,88.8361
+Jaldhaka,জলঢাকা,Nilphamari,নীলফামারী,26.0167,89.0250
+Kishoreganj,কিশোরগঞ্জ,Nilphamari,নীলফামারী,25.9111,89.0250
+Nilphamari Sadar,নীলফামারী সদর,Nilphamari,নীলফামারী,25.9417,88.8444
+Saidpur,সৈয়দপুর,Nilphamari,নীলফামারী,25.7778,88.8917
+Noakhali,নোয়াখালী,Noakhali,নোয়াখালী,22.8256,91.1014
+Begumganj,বেগমগঞ্জ,Noakhali,নোয়াখালী,22.9500,91.1000
+Chatkhil,চাটখিল,Noakhali,নোয়াখালী,23.0500,90.9583
+Companiganj,কোম্পানীগঞ্জ,Noakhali,নোয়াখালী,22.8750,91.2833
+Hatiya,হাতিয়া,Noakhali,নোয়াখালী,22.3667,91.1250
+Kabirhat,কবিরহাট,Noakhali,নোয়াখালী,22.8333,91.2000
+Noakhali Sadar,নোয়াখালী সদর,Noakhali,নোয়াখালী,22.8256,91.1014
+Senbagh,সেনবাগ,Noakhali,নোয়াখালী,23.0000,91.2300
+Sonaimuri,সোনাইমুড়ি,Noakhali,নোয়াখালী,23.0383,91.1083
+Suborno Char,সুবর্ণচর,Noakhali,নোয়াখালী,22.6833,91.1100
+Pabna,পাবনা,Pabna,পাবনা,24.0200,89.2900
+Atgharia,আটঘরিয়া,Pabna,পাবনা,24.1333,89.2500
+Bera,বেড়া,Pabna,পাবনা,24.0667,89.6250
+Bhangura,ভাঙ্গুড়া,Pabna,পাবনা,24.2250,89.4000
+Chatmohar,চাটমোহর,Pabna,পাবনা,24.2300,89.3000
+Faridpur,ফরিদপুর,Pabna,পাবনা,24.1583,89.4533
+Ishwardi,ঈশ্বরদী,Pabna,পাবনা,24.1500,89.0667
+Pabna Sadar,পাবনা সদর,Pabna,পাবনা,24.0200,89.2900
+Santhia,সাঁথিয়া,Pabna,পাবনা,24.0583,89.5333
+Sujanagar,সুজানগর,Pabna,পাবনা,23.9000,89.5200
+Panchagarh,পঞ্চগড়,Panchagarh,পঞ্চগড়,26.3347,88.5583
+Atwari,আটোয়ারি,Panchagarh,পঞ্চগড়,26.2403,88.4086
+Boda,বোদা,Panchagarh,পঞ্চগড়,26.2083,88.5597
+Debiganj,দেবীগঞ্জ,Panchagarh,পঞ্চগড়,26.1186,88.7593
+Panchagarh Sadar,পঞ্চগড় সদর,Panchagarh,পঞ্চগড়,26.3347,88.5583
+Tetulia,তেঁতুলিয়া,Panchagarh,পঞ্চগড়,26.4817,88.3495
+Patuakhali,পটুয়াখালী,Patuakhali,পটুয়াখালী,22.3700,90.3200
+Bauphal,বাউফল,Patuakhali,পটুয়াখালী,22.4500,90.5300
+Dashmina,দশমিনা,Patuakhali,পটুয়াখালী,22.2833,90.5903
+Dumki,দুমকি,Patuakhali,পটুয়াখালী,22.4333,90.3667
+Galachipa,গলাচিপা,Patuakhali,পটুয়াখালী,22.1639,90.4306
+Kalapara,কলাপাড়া,Patuakhali,পটুয়াখালী,21.9861,90.2422
+Mirzaganj,মির্জাগঞ্জ,Patuakhali,পটুয়াখালী,22.3600,90.2200
+Patuakhali Sadar,পটুয়াখালী সদর,Patuakhali,পটুয়াখালী,22.3700,90.3200
+Rangabali,রাঙ্গাবালী,Patuakhali,পটুয়াখালী,21.9333,90.4333
+Pirojpur,পিরোজপুর,Pirojpur,পিরোজপুর,22.6000,89.9900
+Bhandaria,ভান্ডারিয়া,Pirojpur,পিরোজপুর,22.4889,90.0733
+Kawkhali,কাউখালী,Pirojpur,পিরোজপুর,22.6200,90.0700
+Mathbaria,মঠবাড়িয়া,Pirojpur,পিরোজপুর,22.2869,89.9667
+Nazirpur,নাজিরপুর,Pirojpur,পিরোজপুর,22.7700,89.9800
+Nesarabad,নেছারাবাদ,Pirojpur,পিরোজপুর,22.7472,90.1036
+Pirojpur Sadar,পিরোজপুর সদর,Pirojpur,পিরোজপুর,22.6000,89.9900
+Zianagar,জিয়ানগর,Pirojpur,পিরোজপুর,22.5044,89.9790
+Rajbari,রাজবাড়ী,Rajbari,রাজবাড়ী,23.7550,89.6500
+Baliakandi,বালিয়াকান্দি,Rajbari,রাজবাড়ী,23.6350,89.5500
+Goalanda,গোয়ালন্দ,Rajbari,রাজবাড়ী,23.7333,89.7611
+Kalukhali,কালুখালী,Rajbari,রাজবাড়ী,23.6800,89.7000
+Pangsha,পাংশা,Rajbari,রাজবাড়ী,23.7917,89.4167
+Rajbari Sadar,রাজবাড়ী সদর,Rajbari,রাজবাড়ী,23.7550,89.6500
+Rajshahi,রাজশাহী,Rajshahi,রাজশাহী,24.4000,88.5000
+Bagha,বাঘা,Rajshahi,রাজশাহী,24.1917,88.8333
+Bagmara,বাগমারা,Rajshahi,রাজশাহী,24.5900,88.8200
+Charghat,চারঘাট,Rajshahi,রাজশাহী,24.2833,88.7750
+Durgapur,দুর্গাপুর,Rajshahi,রাজশাহী,24.4556,88.7667
+Godagari,গোদাগাড়ী,Rajshahi,রাজশাহী,24.5000,88.4300
+Mohanpur,মোহনপুর,Rajshahi,রাজশাহী,24.5639,88.6500
+Paba,পবা,Rajshahi,রাজশাহী,24.4417,88.6278
+Puthia,পুঠিয়া,Rajshahi,রাজশাহী,24.3750,88.8500
+Tanore,তানোর,Rajshahi,রাজশাহী,24.6028,88.5806
+Rangamati,রাঙ্গামাটি,Rangamati,রাঙ্গামাটি,22.6500,92.1833
+Bagaichhari,বাঘাইছড়ি,Rangamati,রাঙ্গামাটি,23.1500,92.1917
+Barkal,বরকল,Rangamati,রাঙ্গামাটি,22.7333,92.3583
+Belaichhari,বিলাইছড়ি,Rangamati,রাঙ্গামাটি,22.4667,92.3750
+Juraichhari,জুরাছড়ি,Rangamati,রাঙ্গামাটি,22.6200,92.4400
+Kaptai,কাপ্তাই,Rangamati,রাঙ্গামাটি,22.5000,92.2167
+Kawkhali (Betbunia),কাউখালী,Rangamati,রাঙ্গামাটি,22.5333,92.0167
+Langadu,লংগদু,Rangamati,রাঙ্গামাটি,22.9800,92.2200
+Naniarchar,নানিয়ারচর,Rangamati,রাঙ্গামাটি,22.8583,92.1167
+Rajasthali,রাজস্থলী,Rangamati,রাঙ্গামাটি,22.3833,92.2417
+Rangamati Sadar,রাঙ্গামাটি সদর,Rangamati,রাঙ্গামাটি,22.6500,92.1833
+Rangpur,রংপুর,Rangpur,রংপুর,25.7583,89.2333
+Badarganj,বদরগঞ্জ,Rangpur,রংপুর,25.6667,89.0500
+Gangachara,গংগাচড়া,Rangpur,রংপুর,25.8700,89.2200
+Kaunia,কাউনিয়া,Rangpur,রংপুর,25.7708,89.4167
+Mithapukur,মিঠাপুকুর,Rangpur,রংপুর,25.5417,89.2833
+Pirgachha,পীরগাছা,Rangpur,রংপুর,25.6700,89.4200
+Pirganj,পীরগঞ্জ,Rangpur,রংপুর,25.4153,89.3167
+Rangpur Sadar,রংপুর সদর,Rangpur,রংপুর,25.7583,89.2333
+Taraganj,তারাগঞ্জ,Rangpur,রংপুর,25.8111,89.0167
+Satkhira,সাতক্ষীরা,Satkhira,সাতক্ষীরা,22.7167,89.0750
+Assasuni,আশাশুনি,Satkhira,সাতক্ষীরা,22.5500,89.1681
+Debhata,দেবহাটা,Satkhira,সাতক্ষীরা,22.5900,89.0100
+Kalaroa,কলারোয়া,Satkhira,সাতক্ষীরা,22.8750,89.0417
+Kaliganj,কালীগঞ্জ,Satkhira,সাতক্ষীরা,22.4500,89.0417
+Satkhira Sadar,সাতক্ষীরা সদর,Satkhira,সাতক্ষীরা,22.7167,89.0750
+Shyamnagar,শ্যামনগর,Satkhira,সাতক্ষীরা,22.3306,89.1028
+Tala,তালা,Satkhira,সাতক্ষীরা,22.7500,89.2500
+Shariatpur,শরীয়তপুর,Shariatpur,শরীয়তপুর,23.2083,90.3500
+Bhedarganj,ভেদরগঞ্জ,Shariatpur,শরীয়তপুর,23.2300,90.5500
+Damudya,ডামুড্যা,Shariatpur,শরীয়তপুর,23.1333,90.4333
+Gosairhat,গোসাইরহাট,Shariatpur,শরীয়তপুর,23.0700,90.4800
+Naria,নড়িয়া,Shariatpur,শরীয়তপুর,23.3000,90.4000
+Shariatpur Sadar,শরীয়তপুর সদর,Shariatpur,শরীয়তপুর,23.2083,90.3500
+Zajira,জাজিরা,Shariatpur,শরীয়তপুর,23.1600,90.1300
+Sherpur,শেরপুর,Sherpur,শেরপুর,25.0000,90.0167
+Jhenaigati,ঝিনাইগাতী,Sherpur,শেরপুর,25.1833,90.0667
+Nakla,নকলা,Sherpur,শেরপুর,24.9833,90.1833
+Nalitabari,নালিতাবাড়ী,Sherpur,শেরপুর,25.0833,90.1853
+Sherpur Sadar,শেরপুর সদর,Sherpur,শেরপুর,25.0000,90.0167
+Sreebardi,শ্রীবরদী,Sherpur,শেরপুর,25.1800,89.9500
+Sirajganj,সিরাজগঞ্জ,Sirajganj,সিরাজগঞ্জ,24.4583,89.7000
+Belkuchi,বেলকুচি,Sirajganj,সিরাজগঞ্জ,24.3000,89.7000
+Chauhali,চৌহালী,Sirajganj,সিরাজগঞ্জ,24.2111,89.7208
+Kamarkhanda,কামারখন্দ,Sirajganj,সিরাজগঞ্জ,24.3667,89.7042
+Kazipur,কাজিপুর,Sirajganj,সিরাজগঞ্জ,24.6417,89.6500
+Raiganj,রায়গঞ্জ,Sirajganj,সিরাজগঞ্জ,24.5014,89.5347
+Shahjadpur,শাহজাদপুর,Sirajganj,সিরাজগঞ্জ,24.1700,89.6300
+Sirajganj Sadar,সিরাজগঞ্জ সদর,Sirajganj,সিরাজগঞ্জ,24.4583,89.7000
+Tarash,তাড়াশ,Sirajganj,সিরাজগঞ্জ,24.4333,89.3750
+Ullahpara,উল্লাপাড়া,Sirajganj,সিরাজগঞ্জ,24.3194,89.5667
+Sunamganj,সুনামগঞ্জ,Sunamganj,সুনামগঞ্জ,25.0667,91.4000
+Bishwamvarpur,বিশ্বম্ভরপুর,Sunamganj,সুনামগঞ্জ,25.1000,91.3000
+Chhatak,ছাতক,Sunamganj,সুনামগঞ্জ,25.0417,91.6750
+Derai,দিরাই,Sunamganj,সুনামগঞ্জ,24.7900,91.3500
+Dharamapasha,ধর্মপাশা,Sunamganj,সুনামগঞ্জ,24.9000,91.0167
+Dowarabazar,দোয়ারাবাজার,Sunamganj,সুনামগঞ্জ,25.0500,91.5667
+Jagannathpur,জগন্নাথপুর,Sunamganj,সুনামগঞ্জ,24.7667,91.5500
+Jamalganj,জামালগঞ্জ,Sunamganj,সুনামগঞ্জ,24.9833,91.2333
+Modhyanagar,মধ্যনগর,Sunamganj,সুনামগঞ্জ,24.9000,91.0167
+Shantiganj,শান্তিগঞ্জ,Sunamganj,সুনামগঞ্জ,24.9395,91.4136
+Sullah,শাল্লা,Sunamganj,সুনামগঞ্জ,24.6264,91.2500
+Sunamganj Sadar,সুনামগঞ্জ সদর,Sunamganj,সুনামগঞ্জ,25.0667,91.4000
+Tahirpur,তাহিরপুর,Sunamganj,সুনামগঞ্জ,25.0917,91.1750
+Sylhet,সিলেট,Sylhet,সিলেট,24.8917,91.8833
+Balaganj,বালাগঞ্জ,Sylhet,সিলেট,24.7100,91.8000
+Beanibazar,বিয়ানীবাজার,Sylhet,সিলেট,24.8250,92.1625
+Bishwanath,বিশ্বনাথ,Sylhet,সিলেট,24.8083,91.7639
+Companiganj,কোম্পানীগঞ্জ,Sylhet,সিলেট,25.0791,91.7542
+Dakshin Surma,দক্ষিণ সুরমা,Sylhet,সিলেট,24.8211,91.8904
+Fenchuganj,ফেঞ্চুগঞ্জ,Sylhet,সিলেট,24.7083,91.9403
+Golapganj,গোলাপগঞ্জ,Sylhet,সিলেট,24.8583,92.0208
+Gowainghat,গোয়াইনঘাট,Sylhet,সিলেট,25.0800,91.9700
+Jaintiapur,জৈন্তাপুর,Sylhet,সিলেট,25.1250,92.1167
+Kanaighat,কানাইঘাট,Sylhet,সিলেট,25.0166,92.2472
+Osmani Nagar,ওসমানীনগর,Sylhet,সিলেট,24.7182,91.7466
+Sylhet Sadar,সিলেট সদর,Sylhet,সিলেট,24.8917,91.8833
+Zakiganj,জকিগঞ্জ,Sylhet,সিলেট,24.8778,92.3722
+Tangail,টাঙ্গাইল,Tangail,টাঙ্গাইল,24.2500,89.9167
+Basail,বাসাইল,Tangail,টাঙ্গাইল,24.2167,90.0500
+Bhuapur,ভূঞাপুর,Tangail,টাঙ্গাইল,24.4583,89.8667
+Delduar,দেলদুয়ার,Tangail,টাঙ্গাইল,24.1621,89.9683
+Dhanbari,ধনবাড়ী,Tangail,টাঙ্গাইল,24.6806,89.9392
+Ghatail,ঘাটাইল,Tangail,টাঙ্গাইল,24.4667,89.9667
+Gopalpur,গোপালপুর,Tangail,টাঙ্গাইল,24.5700,89.9000
+Kalihati,কালিহাতী,Tangail,টাঙ্গাইল,24.3833,90.0083
+Madhupur,মধুপুর,Tangail,টাঙ্গাইল,24.6167,90.0181
+Mirzapur,মির্জাপুর,Tangail,টাঙ্গাইল,24.1083,90.0917
+Nagarpur,নাগরপুর,Tangail,টাঙ্গাইল,24.0500,89.8681
+Sakhipur,সখিপুর,Tangail,টাঙ্গাইল,24.3167,90.1681
+Tangail Sadar,টাঙ্গাইল সদর,Tangail,টাঙ্গাইল,24.2500,89.9167
+Thakurgaon,ঠাকুরগাঁও,Thakurgaon,ঠাকুরগাঁও,26.0800,88.4700
+Baliadangi,বালিয়াডাঙ্গী,Thakurgaon,ঠাকুরগাঁও,26.1000,88.2750
+Bhulli,ভূল্লী,Thakurgaon,ঠাকুরগাঁও,26.1282,88.5362
+Haripur,হরিপুর,Thakurgaon,ঠাকুরগাঁও,25.8083,88.1417
+Pirganj,পীরগঞ্জ,Thakurgaon,ঠাকুরগাঁও,25.8542,88.3667
+Ranisankail,রাণীশংকৈল,Thakurgaon,ঠাকুরগাঁও,25.8883,88.2517
+Ruhia,রুহিয়া,Thakurgaon,ঠাকুরগাঁও,26.1822,88.4135
+Thakurgaon Sadar,ঠাকুরগাঁও সদর,Thakurgaon,ঠাকুরগাঁও,26.0800,88.4700

@@ -1,13 +1,11 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/layout :: head(#{treatment.form.title})}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 
 <main class="container py-4">
-    <a class="small text-decoration-none" th:href="@{/expert/treatments}">
-        <i class="bi bi-arrow-left me-1"></i><span th:text="#{case.back}">Back to list</span>
-    </a>
+    <a class="back-link" th:href="@{/expert/treatments}" th:text="#{case.back}">Back to list</a>
     <h1 class="h3 mt-2" th:text="#{treatment.form.title}">Prescribe treatment</h1>
     <p class="text-muted" th:text="|#{case.detail.title} #${diseaseCase.id} · ${diseaseCase.crop.name(#locale.language)}|">Case details</p>
     <div class="alert alert-info" th:text="#{treatment.form.notice}">

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<!-- Shared VIEW pieces of the chatbot pages (Feature 21). Display only. -->
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<!-- Shared VIEW pieces of the chatbot pages. Display only. -->
 <body>
 
 <!-- Conversation list. activeId = id of the open conversation, or null on the start page. -->
@@ -28,7 +28,6 @@
 
 <!-- Header of the chat panel. -->
 <header th:fragment="panelHeader(subtitle)" class="chat-panel-header">
-    <span class="chat-bot-mark"><i class="bi bi-robot"></i></span>
     <div class="me-auto min-w-0">
         <h1 class="h6 mb-0" th:text="#{chat.page.title}">AI crop assistant</h1>
         <small class="text-muted d-block text-truncate" th:text="${subtitle}">subtitle</small>

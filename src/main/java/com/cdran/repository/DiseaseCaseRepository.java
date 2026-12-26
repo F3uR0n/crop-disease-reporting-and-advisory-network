@@ -28,7 +28,7 @@ public interface DiseaseCaseRepository extends JpaRepository<DiseaseCase, Long> 
     List<DiseaseCase> findAllByOrderByCreatedAtDesc();
     long countByAssignedExpertAndStatusIn(Expert expert, Collection<CaseStatus> statuses);
 
-List<DiseaseCase> findByAssignedExpertIsNullAndStatusIn(Collection<CaseStatus> statuses);
+    List<DiseaseCase> findByAssignedExpertIsNullAndStatusIn(Collection<CaseStatus> statuses);
 
-List<DiseaseCase> findByStatusIn(Collection<CaseStatus> statuses);
+    List<DiseaseCase> findByStatusIn(Collection<CaseStatus> statuses);
 }

@@ -8,7 +8,7 @@ import org.springframework.data.repository.query.Param;
 
 import java.util.List;
 
-/** Data access for Feature 16. No business rules here - those are in KnowledgeBaseService. */
+/** Data access for knowledge-base articles. No business rules here - those are in KnowledgeBaseService. */
 public interface KnowledgeArticleRepository extends JpaRepository<KnowledgeArticle, Long> {
 
     /**
@@ -28,7 +28,7 @@ public interface KnowledgeArticleRepository extends JpaRepository<KnowledgeArtic
                                   @Param("pattern") String pattern);
 
     /** Expert management list: every article, newest change first. */
-    @Query("select a from KnowledgeArticle a join fetch a.crop join fetch a.author order by a.updatedAt desc")
+    @Query("select a from KnowledgeArticle a join fetch a.crop order by a.updatedAt desc")
     List<KnowledgeArticle> findAllForManagement();
 
     /** Used to link a confirmed diagnosis (free-text disease name) to an article, in either language. */

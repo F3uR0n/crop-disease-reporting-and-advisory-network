@@ -9,6 +9,8 @@ import java.util.List;
 
 public interface CaseFollowUpRepository extends JpaRepository<CaseFollowUp, Long> {
 
+    long countByReviewedAtIsNull();
+
     @Query("select f from CaseFollowUp f "
             + "join fetch f.diseaseCase c "
             + "join fetch c.farmer "

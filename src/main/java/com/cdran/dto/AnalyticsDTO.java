@@ -9,10 +9,26 @@ public class AnalyticsDTO {
     private List<Long> regionCounts;
     private List<String> cropLabels;
     private List<Long> cropCounts;
-    private double aiAccuracy;
-    private double avgExpertResponseTimeHours;
+    private List<String> monthLabels;
+    private List<Long> monthCounts;
+
+    private int totalCases;
+
+    /** Null while there is no feedback to measure it from. */
+    private Double aiAccuracy;
+    /** Null while no case has been resolved. */
+    private Double avgExpertResponseTimeHours;
 
     // Getters and Setters
+    public List<String> getMonthLabels() { return monthLabels; }
+    public void setMonthLabels(List<String> monthLabels) { this.monthLabels = monthLabels; }
+
+    public List<Long> getMonthCounts() { return monthCounts; }
+    public void setMonthCounts(List<Long> monthCounts) { this.monthCounts = monthCounts; }
+
+    public int getTotalCases() { return totalCases; }
+    public void setTotalCases(int totalCases) { this.totalCases = totalCases; }
+
     public List<String> getDiseaseLabels() { return diseaseLabels; }
     public void setDiseaseLabels(List<String> diseaseLabels) { this.diseaseLabels = diseaseLabels; }
 
@@ -31,9 +47,9 @@ public class AnalyticsDTO {
     public List<Long> getCropCounts() { return cropCounts; }
     public void setCropCounts(List<Long> cropCounts) { this.cropCounts = cropCounts; }
 
-    public double getAiAccuracy() { return aiAccuracy; }
-    public void setAiAccuracy(double aiAccuracy) { this.aiAccuracy = aiAccuracy; }
+    public Double getAiAccuracy() { return aiAccuracy; }
+    public void setAiAccuracy(Double aiAccuracy) { this.aiAccuracy = aiAccuracy; }
 
-    public double getAvgExpertResponseTimeHours() { return avgExpertResponseTimeHours; }
-    public void setAvgExpertResponseTimeHours(double avgExpertResponseTimeHours) { this.avgExpertResponseTimeHours = avgExpertResponseTimeHours; }
+    public Double getAvgExpertResponseTimeHours() { return avgExpertResponseTimeHours; }
+    public void setAvgExpertResponseTimeHours(Double avgExpertResponseTimeHours) { this.avgExpertResponseTimeHours = avgExpertResponseTimeHours; }
 }

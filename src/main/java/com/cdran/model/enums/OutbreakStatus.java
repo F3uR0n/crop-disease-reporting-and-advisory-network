@@ -1,6 +1,6 @@
 package com.cdran.model.enums;
 
-/** Outbreak lifecycle (Feature 11). */
+/** Outbreak lifecycle. */
 public enum OutbreakStatus {
     ACTIVE, CONTAINED, RESOLVED
 }

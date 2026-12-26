@@ -1,14 +1,12 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<!-- VIEW - Feature 16: create / edit form for experts. English is required, Bangla is optional. -->
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<!-- VIEW - create / edit form for experts. English is required, Bangla is optional. -->
 <head th:replace="~{fragments/layout :: head(#{knowledge.form.title})}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 
 <main class="container py-4">
-    <a class="small text-decoration-none" th:href="@{/expert/knowledge}">
-        <i class="bi bi-arrow-left me-1"></i><span th:text="#{case.back}">Back to list</span>
-    </a>
+    <a class="back-link" th:href="@{/expert/knowledge}" th:text="#{case.back}">Back to list</a>
     <h1 class="h3 mt-2" th:text="#{knowledge.form.title}">Knowledge base article</h1>
     <p class="text-muted" th:text="#{knowledge.form.hint}">English fields are required. Bangla is optional.</p>
 

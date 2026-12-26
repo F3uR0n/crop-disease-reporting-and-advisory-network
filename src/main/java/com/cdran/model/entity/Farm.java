@@ -1,5 +1,9 @@
 package com.cdran.model.entity;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.JoinColumn;
@@ -15,12 +19,18 @@ import java.util.Set;
 @Table(name = "farms")
 public class Farm extends BaseEntity {
 
+    @NotBlank(message = "{validation.required}")
+    @Size(max = 120, message = "{farm.validation.size}")
     @Column(nullable = false, length = 120)
     private String farmName;
 
+    @NotBlank(message = "{validation.required}")
+    @Size(max = 200, message = "{farm.validation.size}")
     @Column(nullable = false, length = 200)
     private String location;
 
+    @NotNull(message = "{validation.required}")
+    @Positive(message = "{farm.validation.area}")
     @Column(nullable = false)
     private Double totalAreaInAcres;
 

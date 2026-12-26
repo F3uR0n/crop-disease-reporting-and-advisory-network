@@ -1,5 +1,8 @@
 package com.cdran.service;
 
+import com.cdran.model.entity.Farmer;
+import com.cdran.model.enums.OutbreakStatus;
+import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
@@ -15,6 +18,9 @@ import com.cdran.repository.OutbreakRepository;
 @Service
 public class LocationAlertService {
 
+    private static final double ALERT_RADIUS_KM = 50;
+    private static final String MESSAGE_KEY = "notification.outbreak.nearby";
+
     private final OutbreakRepository outbreakRepo;
     private final DiseaseCaseRepository caseRepo;
     private final NotificationRepository notificationRepo;
@@ -27,9 +33,14 @@ public class LocationAlertService {
         this.notificationRepo = notificationRepo;
     }
 
+    /**
+     * Warns every farmer who reported a case within ALERT_RADIUS_KM of an active outbreak. A farmer gets
+     * one alert per outbreak, however many cases they have and however often this is run.
+     */
+    @Transactional
     public int generateAlertsForOutbreaks() {
         int alertsSent = 0;
-        List<Outbreak> activeOutbreaks = outbreakRepo.findAll(); 
+        List<Outbreak> activeOutbreaks = outbreakRepo.findByStatusOrderByCreatedAtDesc(OutbreakStatus.ACTIVE);
         List<DiseaseCase> allCases = caseRepo.findAll();
 
         for (Outbreak outbreak : activeOutbreaks) {
@@ -43,16 +54,13 @@ public class LocationAlertService {
                             diseaseCase.getLatitude(), diseaseCase.getLongitude()
                     );
 
-                    // If the reported case is within 50km of the outbreak
-                    if (distance <= 50.0) {
-                        
-                        // Create the notification
+                    if (distance <= ALERT_RADIUS_KM && !alreadyWarned(diseaseCase.getFarmer(), outbreak)) {
                         Notification alert = new Notification(
-                                diseaseCase.getFarmer(), // <-- CHANGE THIS if Farmer does not have getUser()
+                                diseaseCase.getFarmer(),
                                 NotificationType.OUTBREAK_ALERT,
-                                "notification.outbreak.nearby", 
+                                MESSAGE_KEY,
                                 outbreak.getDiseaseName(),
-                                "/outbreak-map" 
+                                "/outbreak-map"
                         );
                         
                         notificationRepo.save(alert);
@@ -62,5 +70,10 @@ public class LocationAlertService {
             }
         }
         return alertsSent;
+    }
+
+    private boolean alreadyWarned(Farmer farmer, Outbreak outbreak) {
+        return notificationRepo.existsByUserAndMessageKeyAndMessageArgAndCreatedAtGreaterThanEqual(
+                farmer, MESSAGE_KEY, outbreak.getDiseaseName(), outbreak.getCreatedAt());
     }
 }

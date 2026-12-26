@@ -1,50 +1,48 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Preventive Advisory')}"></head>
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head(#{advisory.title})}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 
-<main class="container py-4" style="max-width: 640px">
-    <h1 class="h4 mb-1"><i class="bi bi-lightbulb text-success me-2"></i>Preventive Advisory Engine</h1>
-    <p class="page-subtitle mb-3">Get proactive advice based on your crop, stage, and season.</p>
+<main class="container container-form py-4">
+    <h1 class="h3" th:text="#{advisory.title}">Preventive crop advice</h1>
+    <p class="page-subtitle mb-3" th:text="#{advisory.subtitle}">Choose your crop and stage.</p>
 
     <form th:action="@{/advisory}" th:object="${form}" method="post" class="card">
         <div class="card-body">
             <div class="mb-3">
-                <label class="form-label" for="cropType">Crop Type</label>
+                <label class="form-label" for="cropType" th:text="#{case.field.crop}">cropType</label>
                 <select th:field="*{cropType}" class="form-select" th:errorclass="is-invalid">
-                    <option value="">-- Select Crop --</option>
-                    <option value="Rice">Rice</option>
-                    <option value="Wheat">Wheat</option>
-                    <option value="Maize">Maize</option>
-                    <option value="Potato">Potato</option>
+                    <option value="" th:text="#{case.field.choose}">Choose</option>
+                    <option value="Rice" th:text="#{advisory.crop.Rice}">Rice</option>
+                    <option value="Wheat" th:text="#{advisory.crop.Wheat}">Wheat</option>
+                    <option value="Maize" th:text="#{advisory.crop.Maize}">Maize</option>
+                    <option value="Potato" th:text="#{advisory.crop.Potato}">Potato</option>
                 </select>
-                <div class="invalid-feedback" th:if="${#fields.hasErrors('cropType')}" th:errors="*{cropType}"></div>
+                <div class="invalid-feedback" th:errors="*{cropType}"></div>
             </div>
-
             <div class="mb-3">
-                <label class="form-label" for="growthStage">Growth Stage</label>
+                <label class="form-label" for="growthStage" th:text="#{case.field.growthStage}">growthStage</label>
                 <select th:field="*{growthStage}" class="form-select" th:errorclass="is-invalid">
-                    <option value="">-- Select Stage --</option>
-                    <option value="Seedling">Seedling</option>
-                    <option value="Vegetative">Vegetative</option>
-                    <option value="Flowering">Flowering</option>
-                    <option value="Maturity">Maturity</option>
+                    <option value="" th:text="#{case.field.choose}">Choose</option>
+                    <option value="Seedling" th:text="#{advisory.stage.Seedling}">Seedling</option>
+                    <option value="Vegetative" th:text="#{advisory.stage.Vegetative}">Vegetative</option>
+                    <option value="Flowering" th:text="#{advisory.stage.Flowering}">Flowering</option>
+                    <option value="Maturity" th:text="#{advisory.stage.Maturity}">Maturity</option>
                 </select>
-                <div class="invalid-feedback" th:if="${#fields.hasErrors('growthStage')}" th:errors="*{growthStage}"></div>
+                <div class="invalid-feedback" th:errors="*{growthStage}"></div>
             </div>
-
-            <div>
-                <label class="form-label" for="season">Season (Optional)</label>
-                <select th:field="*{season}" class="form-select">
-                    <option value="">All Seasons</option>
-                    <option value="Kharif">Kharif</option>
-                    <option value="Rabi">Rabi</option>
+            <div class="mb-3">
+                <label class="form-label" for="season" th:text="#{advisory.season}">season</label>
+                <select th:field="*{season}" class="form-select" th:errorclass="is-invalid">
+                    <option value="" th:text="#{advisory.season.all}">Choose</option>
+                    <option value="Kharif" th:text="#{advisory.season.Kharif}">Kharif</option>
+                    <option value="Rabi" th:text="#{advisory.season.Rabi}">Rabi</option>
                 </select>
             </div>
         </div>
         <div class="card-footer">
-            <button type="submit" class="btn btn-success w-100">Get Advisory</button>
+            <button type="submit" class="btn btn-success" th:text="#{advisory.submit}">Show advice</button>
         </div>
     </form>
 </main>

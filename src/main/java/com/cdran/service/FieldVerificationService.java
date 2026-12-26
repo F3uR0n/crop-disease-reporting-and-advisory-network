@@ -35,7 +35,7 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Feature 20 (officer side): field officers verify on-ground reports in high-risk areas.
+ * Field officers verify on-ground reports in high-risk areas.
  *
  * A case is HIGH-RISK when it is still open (not CLOSED / REJECTED), has no verdict yet, and either
  *   (a) lies within app.outbreak.radius-km of an ACTIVE outbreak centre, or

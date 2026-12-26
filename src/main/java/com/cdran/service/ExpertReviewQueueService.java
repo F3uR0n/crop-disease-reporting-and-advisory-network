@@ -18,7 +18,7 @@ import com.cdran.repository.DiseaseCaseRepository;
 @Service
 public class ExpertReviewQueueService {
 
-       private final DiseaseCaseRepository diseaseCaseRepository;
+    private final DiseaseCaseRepository diseaseCaseRepository;
     private final NotificationService notificationService;
     private final ExpertWorkloadService expertWorkloadService;
 
@@ -42,11 +42,11 @@ public class ExpertReviewQueueService {
                 .toList();
     }
 
-        @Transactional
+    @Transactional
     public DiseaseCase startOrClaimReview(Long caseId, Expert expert) {
         DiseaseCase diseaseCase = findCase(caseId);
 
-        // Feature: Expert Workload Balancing — pick the least-loaded expert if none assigned.
+        // Workload balancing: pick the least-loaded expert if none is assigned.
         if (diseaseCase.getAssignedExpert() == null) {
             Expert assigned = expertWorkloadService.pickLeastLoadedExpert()
                     .orElse(expert);
@@ -59,8 +59,7 @@ public class ExpertReviewQueueService {
                     "Assigned to expert " + assignedExpert.getFullName() + " for review");
         }
         DiseaseCase saved = diseaseCaseRepository.save(diseaseCase);
-        notifyFarmer(saved, "Case #" + saved.getId() + " is under review by "
-                + assignedExpert.getFullName());
+        notifyFarmer(saved, "notification.case.UNDER_REVIEW");
         return saved;
     }
 
@@ -83,10 +82,12 @@ public class ExpertReviewQueueService {
 
         if (diseaseCase.getStatus() != CaseStatus.UNDER_REVIEW) {
             diseaseCase.transitionTo(CaseStatus.UNDER_REVIEW, summary);
+        } else {
+            diseaseCase.addHistoryNote(summary);
         }
 
         DiseaseCase saved = diseaseCaseRepository.save(diseaseCase);
-        notifyFarmer(saved, summary);
+        notifyFarmer(saved, "notification.case.reviewNote");
         return saved;
     }
 
@@ -106,14 +107,14 @@ public class ExpertReviewQueueService {
         return sb.toString();
     }
 
-    private void notifyFarmer(DiseaseCase diseaseCase, String detail) {
+    private void notifyFarmer(DiseaseCase diseaseCase, String messageKey) {
         if (diseaseCase.getFarmer() != null) {
             notificationService.notify(
                     diseaseCase.getFarmer(),
                     NotificationType.CASE_UPDATE,
-                    "notification.case.reviewed",
-                    detail,
-                    "/cases/" + diseaseCase.getId()
+                    messageKey,
+                    String.valueOf(diseaseCase.getId()),
+                    "/farmer/cases/" + diseaseCase.getId()
             );
         }
     }

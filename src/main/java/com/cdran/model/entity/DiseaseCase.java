@@ -26,7 +26,7 @@ import jakarta.persistence.OrderBy;
 import jakarta.persistence.Table;
 
 /**
- * A crop disease case reported by a farmer (Feature 1) and tracked through its statuses (Feature 4).
+ * A crop disease case reported by a farmer and tracked through its statuses.
  * Status changes only happen through transitionTo(), which checks the rule and writes the history row.
  */
 @Entity
@@ -53,10 +53,18 @@ public class DiseaseCase extends BaseEntity {
     @Column(length = 1000)
     private String description;
 
-    /** GPS position where the photos were taken. */
+    /** Position of the field: from the phone's GPS, or the centre of the place the farmer typed. */
     private double latitude;
 
     private double longitude;
+
+    /** The place as the farmer typed it; null for cases from before this was asked. */
+    @Column(length = 200)
+    private String locationName;
+
+    /** False when the position was looked up from the place name, so it is only roughly right. */
+    @Column(nullable = false)
+    private boolean locationExact = true;
 
     @Enumerated(EnumType.STRING)
     @JdbcTypeCode(SqlTypes.VARCHAR)
@@ -106,6 +114,11 @@ public class DiseaseCase extends BaseEntity {
         this.status = next;
     }
 
+    /** Adds a line to the case timeline without changing the status (e.g. an expert's review comment). */
+    public void addHistoryNote(String note) {
+        history.add(new CaseStatusHistory(this, status, status, note));
+    }
+
     public void addImage(CaseImage image) {
         image.setDiseaseCase(this);
         images.add(image);
@@ -132,6 +145,19 @@ public class DiseaseCase extends BaseEntity {
         return description;
     }
 
+    public void setLocation(String name, boolean exact) {
+        this.locationName = name;
+        this.locationExact = exact;
+    }
+
+    public String getLocationName() {
+        return locationName;
+    }
+
+    public boolean isLocationExact() {
+        return locationExact;
+    }
+
     public double getLatitude() {
         return latitude;
     }
@@ -156,12 +182,13 @@ public class DiseaseCase extends BaseEntity {
         return history;
     }
     public Expert getAssignedExpert() {
-    return assignedExpert;
-}
+        return assignedExpert;
+    }
 
-public void setAssignedExpert(Expert assignedExpert) {
-    this.assignedExpert = assignedExpert;
-}
+
+    public void setAssignedExpert(Expert assignedExpert) {
+        this.assignedExpert = assignedExpert;
+    }
     
 
 

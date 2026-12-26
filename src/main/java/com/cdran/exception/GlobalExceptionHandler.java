@@ -20,6 +20,14 @@ public class GlobalExceptionHandler {
         return "error/404";
     }
 
+    /** A broken rule no controller handled: show its message instead of a server error. */
+    @ExceptionHandler(BusinessRuleException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public String handleBusinessRule(BusinessRuleException ex, Model model) {
+        model.addAttribute("messageKey", ex.getMessageKey());
+        return "error/error";
+    }
+
     /** Upload bigger than Spring's multipart limit: back to the case form with a message. */
     @ExceptionHandler(MaxUploadSizeExceededException.class)
     public String handleUploadTooLarge() {

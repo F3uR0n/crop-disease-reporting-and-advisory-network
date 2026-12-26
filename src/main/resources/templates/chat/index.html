@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/layout :: head(#{chat.page.title})}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
@@ -16,7 +16,6 @@
             <!-- Step 1 of every conversation: the bot asks which language to use -->
             <div class="chat-thread">
                 <div class="chat-msg bot">
-                    <span class="chat-avatar"><i class="bi bi-robot"></i></span>
                     <div class="chat-msg-body">
                         <div class="chat-bubble">
                             <p class="mb-1">Hello! Which language would you like to talk in?</p>

@@ -1,5 +1,8 @@
 package com.cdran.service;
 
+import com.cdran.model.enums.CaseStatus;
+import com.cdran.model.entity.CaseEscalation;
+import com.cdran.repository.CaseEscalationRepository;
 import com.cdran.dto.TreatmentPrescriptionForm;
 import com.cdran.exception.ResourceNotFoundException;
 import com.cdran.model.entity.DiseaseCase;
@@ -36,6 +39,7 @@ public class TreatmentPrescriptionService {
     private final OutbreakRepository outbreakRepository;
     private final UserRepository userRepository;
     private final NotificationService notificationService;
+    private final CaseEscalationRepository escalationRepository;
     private final int minimumCases;
     private final double radiusKm;
     private final int windowDays;
@@ -46,6 +50,7 @@ public class TreatmentPrescriptionService {
             OutbreakRepository outbreakRepository,
             UserRepository userRepository,
             NotificationService notificationService,
+            CaseEscalationRepository escalationRepository,
             @Value("${app.outbreak.minimum-cases:3}") int minimumCases,
             @Value("${app.outbreak.radius-km:10}") double radiusKm,
             @Value("${app.outbreak.window-days:30}") int windowDays) {
@@ -54,6 +59,7 @@ public class TreatmentPrescriptionService {
         this.outbreakRepository = outbreakRepository;
         this.userRepository = userRepository;
         this.notificationService = notificationService;
+        this.escalationRepository = escalationRepository;
         this.minimumCases = minimumCases;
         this.radiusKm = radiusKm;
         this.windowDays = windowDays;
@@ -84,11 +90,28 @@ public class TreatmentPrescriptionService {
         prescription.prescribe(diseaseCase, expert, form.getDiseaseName(), form.getTreatmentType(),
                 form.getProductOrMethod(), form.getDosage(), form.getSchedule(), form.getPrecautions());
         TreatmentPrescription saved = prescriptionRepository.save(prescription);
+        resolve(diseaseCase, saved);
 
         notificationService.notify(diseaseCase.getFarmer(), NotificationType.CASE_UPDATE,
                 "notification.treatment.prescribed", String.valueOf(caseId), "/farmer/cases/" + caseId);
         detectOutbreak(saved);
         return saved;
+    }
+
+    /**
+     * The prescription is the expert's final answer, so an open case becomes RESOLVED and its open
+     * escalations are done. Updating the prescription of a finished case does not change its status.
+     */
+    private void resolve(DiseaseCase diseaseCase, TreatmentPrescription prescription) {
+        if (diseaseCase.getStatus() == CaseStatus.SUBMITTED) {
+            diseaseCase.transitionTo(CaseStatus.UNDER_REVIEW, null);
+        }
+        if (diseaseCase.getStatus().canMoveTo(CaseStatus.RESOLVED)) {
+            diseaseCase.transitionTo(CaseStatus.RESOLVED, prescription.getPrescribedBy().getFullName()
+                    + ": " + prescription.getDiseaseName());
+        }
+        escalationRepository.findByDiseaseCaseIdAndResolvedFalse(diseaseCase.getId())
+                .forEach(CaseEscalation::markResolved);
     }
 
     @Transactional(readOnly = true)

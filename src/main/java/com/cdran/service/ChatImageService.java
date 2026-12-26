@@ -20,7 +20,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 
 /**
- * Prepares a photo sent to the chatbot (Feature 21) so the AI provider can read it.
+ * Prepares a photo sent to the chatbot so the AI provider can read it.
  * <ul>
  *   <li>Any image format Java can decode (JPEG, PNG, GIF, BMP, TIFF, ...) is accepted and turned into a JPEG of
  *       at most {@value #MAX_SIDE} px on the longest side: small upload to the AI, lower cost, same detail.</li>

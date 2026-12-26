@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/layout :: head(#{moderation.tab.experts})}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
@@ -7,8 +7,7 @@
 <main class="container py-4">
     <div th:replace="~{admin/moderation/tabs :: tabs('experts')}"></div>
 
-    <div class="card empty-state" th:if="${experts.isEmpty()}">
-        <i class="bi bi-person-check"></i><span th:text="#{moderation.expert.empty}">No experts waiting.</span>
+    <div class="card empty-state" th:if="${experts.isEmpty()}"><span th:text="#{moderation.expert.empty}">No experts waiting.</span>
     </div>
 
     <div class="row g-3" th:unless="${experts.isEmpty()}">
@@ -28,12 +27,10 @@
                     <form method="post" class="d-flex flex-wrap gap-2" th:action="@{/admin/moderation/experts/{id}/approve(id=${e.id})}">
                         <input type="text" name="note" maxlength="300" class="form-control form-control-sm"
                                th:placeholder="#{moderation.note.placeholder}">
-                        <button type="submit" class="btn btn-sm btn-success">
-                            <i class="bi bi-check-lg me-1"></i><span th:text="#{moderation.expert.approve}">Approve</span>
+                        <button type="submit" class="btn btn-sm btn-success"><span th:text="#{moderation.expert.approve}">Approve</span>
                         </button>
                         <button type="submit" class="btn btn-sm btn-outline-danger"
-                                th:formaction="@{/admin/moderation/experts/{id}/reject(id=${e.id})}">
-                            <i class="bi bi-x-lg me-1"></i><span th:text="#{moderation.expert.reject}">Reject</span>
+                                th:formaction="@{/admin/moderation/experts/{id}/reject(id=${e.id})}"><span th:text="#{moderation.expert.reject}">Reject</span>
                         </button>
                     </form>
                 </div>

@@ -20,6 +20,8 @@ import org.hibernate.type.SqlTypes;
 @Table(name = "case_status_history")
 public class CaseStatusHistory extends BaseEntity {
 
+    private static final int NOTE_LENGTH = 255;
+
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "case_id")
     private DiseaseCase diseaseCase;
@@ -35,7 +37,7 @@ public class CaseStatusHistory extends BaseEntity {
     @Column(nullable = false, length = 20)
     private CaseStatus toStatus;
 
-    @Column(length = 255)
+    @Column(length = NOTE_LENGTH)
     private String note;
 
     protected CaseStatusHistory() {
@@ -45,7 +47,12 @@ public class CaseStatusHistory extends BaseEntity {
         this.diseaseCase = diseaseCase;
         this.fromStatus = fromStatus;
         this.toStatus = toStatus;
-        this.note = note;
+        this.note = shorten(note);
+    }
+
+    /** Reasons typed by users can be longer than the column, so long notes are cut instead of failing. */
+    private static String shorten(String note) {
+        return note == null || note.length() <= NOTE_LENGTH ? note : note.substring(0, NOTE_LENGTH - 3) + "...";
     }
 
     public CaseStatus getFromStatus() {
