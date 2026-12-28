@@ -1,5 +1,6 @@
 package com.cdran;
 
+import com.cdran.model.entity.Expert;
 import com.cdran.model.entity.User;
 import com.cdran.model.enums.AccountStatus;
 import com.cdran.model.enums.Role;
@@ -14,7 +15,10 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.context.WebApplicationContext;
 
+import java.time.LocalDateTime;
+
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestBuilders.formLogin;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
@@ -86,6 +90,22 @@ class AuthFlowTests {
         User saved = userRepository.findByPhone("01822222222").orElseThrow();
         assertThat(saved.getStatus()).isEqualTo(AccountStatus.PENDING_APPROVAL);
         assertThat(saved.isActive()).isFalse();
+
+        // Correct password: told to wait. Wrong password: same answer as for an unknown account.
+        mvc.perform(formLogin("/login").userParameter("phone").user("01822222222").password("secret123"))
+                .andExpect(redirectedUrl("/login?pending"));
+        mvc.perform(formLogin("/login").userParameter("phone").user("01822222222").password("wrong-password"))
+                .andExpect(redirectedUrl("/login?error"));
+
+        ((Expert) saved).approve(LocalDateTime.now());
+        userRepository.saveAndFlush(saved);
+        mvc.perform(formLogin("/login").userParameter("phone").user("01822222222").password("secret123"))
+                .andExpect(redirectedUrl("/dashboard"));
+
+        saved.setStatus(AccountStatus.SUSPENDED);
+        userRepository.saveAndFlush(saved);
+        mvc.perform(formLogin("/login").userParameter("phone").user("01822222222").password("secret123"))
+                .andExpect(redirectedUrl("/login?suspended"));
     }
 
     @Test

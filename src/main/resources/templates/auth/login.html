@@ -11,6 +11,8 @@
 
     <div class="alert alert-success" th:if="${successKey}" th:text="#{${successKey}}">Registered</div>
     <div class="alert alert-danger" th:if="${param.error}" th:text="#{login.error}">Invalid login</div>
+    <div class="alert alert-warning" th:if="${param.pending}" th:text="#{login.pending}">Waiting for approval</div>
+    <div class="alert alert-danger" th:if="${param.suspended}" th:text="#{login.suspended}">Suspended</div>
     <div class="alert alert-info" th:if="${param.logout}" th:text="#{login.loggedOut}">Logged out</div>
 
     <!-- Posted to Spring Security's login filter (see SecurityConfig). th:action adds the CSRF token. -->

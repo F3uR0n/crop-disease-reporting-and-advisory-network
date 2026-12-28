@@ -39,12 +39,15 @@ public class WebConfig implements WebMvcConfigurer {
      * SecurityConfig only lets logged-in users reach it.
      * File names are random UUIDs and never change, so the browser may keep a photo for 30 days.
      * "private" stops shared proxies from caching photos that need a login.
+     * The background video and photo are cached for 7 days, so the 1080p video is not downloaded on every page.
      */
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
         String folder = Paths.get(uploadDir).toAbsolutePath().toUri().toString();
         registry.addResourceHandler("/uploads/**").addResourceLocations(folder)
                 .setCacheControl(CacheControl.maxAge(30, TimeUnit.DAYS).cachePrivate());
+        registry.addResourceHandler("/images/**").addResourceLocations("classpath:/static/images/")
+                .setCacheControl(CacheControl.maxAge(7, TimeUnit.DAYS).cachePublic());
     }
 
     @Override

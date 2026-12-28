@@ -390,7 +390,7 @@ JPA `JOINED` inheritance and the login id is the phone number.
 | Language | Java 21 |
 | Framework | Spring Boot 4.1 (Spring MVC, Spring Security, Spring Data JPA) |
 | Views | Thymeleaf, Bootstrap 5, Leaflet.js, Chart.js |
-| Database | MySQL 8, Flyway migrations (H2 in-memory for tests / quick start) |
+| Database | MySQL 8, Flyway migrations (H2: file database for quick start, in-memory for tests) |
 | AI | External LLM API via Spring `RestClient` |
 | Build / tests | Maven wrapper, JUnit 5, Mockito, MockMvc |
 
@@ -399,7 +399,7 @@ JPA `JOINED` inheritance and the login id is the phone number.
 Requires JDK 21+. Maven is not needed (wrapper included).
 
 ```bash
-# Quick start without MySQL (in-memory H2 database)
+# Quick start without MySQL (H2 file database, saved in ./data)
 ./mvnw spring-boot:run -Dspring-boot.run.profiles=h2 -Dspring-boot.run.arguments=--app.h2.demo-data.enabled=true
 # Windows:
 .\mvnw.cmd spring-boot:run '-Dspring-boot.run.profiles=h2' '-Dspring-boot.run.arguments=--app.h2.demo-data.enabled=true'
@@ -418,7 +418,13 @@ Open http://localhost:8080. The optional H2 demo data includes an Expert account
 (`01755550001` / `TestOnly2026!`), Farmer accounts (`01755550002`–`01755550004` /
 `FarmerTest2026!`), three nearby sample cases, and a test-only outbreak alert.
 The sample prescriptions are placeholders, not real agricultural advice. H2 data
-is local and in-memory; this quick start does not publish a public website.
+is saved in `data/cdran.mv.db` on your own computer, so accounts survive a restart; stop the app and delete
+that file to start fresh. This quick start does not publish a public website, and accounts are not shared
+between teammates' computers (use the shared Railway MySQL for that).
+
+New expert accounts cannot log in until an admin approves them: log in as admin
+(h2 profile: `01700000000` / `admin12345`), then Dashboard -> **Expert approvals** -> **Approve**.
+
 Open http://localhost:8080.
 
 > Windows: `mvnw.cmd` fails when the folder path contains `[` or `]` (e.g. `CSE [Code]`).
@@ -426,9 +432,25 @@ Open http://localhost:8080.
 
 ## Demo Accounts
 
-Created by `DemoDataSeeder` when `DEMO_DATA_ENABLED=true` (or the `demo` profile). It never duplicates
-data on restart. All demo accounts share one password: the value of `DEMO_PASSWORD`, or `Demo@2026`
-if it is not set (local runs only - always set `DEMO_PASSWORD` on Railway).
+Ready-made logins for every teammate. Start the app with the `h2` profile and they are created automatically
+in your local database (never duplicated on restart):
+
+```bash
+./mvnw spring-boot:run -Dspring-boot.run.profiles=h2
+```
+
+| Log in as | Phone | Password |
+|---|---|---|
+| **Admin** | `01700000000` | `admin12345` |
+| **Expert** | `01900000021` | `Demo@2026` |
+| **Farmer** | `01900000011` | `Demo@2026` |
+| **Field officer** | `01900000031` | `Demo@2026` |
+
+These passwords are for local use only. With MySQL or Railway, set `DEMO_DATA_ENABLED=true` to create the demo
+accounts, and `ADMIN_PHONE` / `ADMIN_PASSWORD` for the admin. On Railway always set your own `DEMO_PASSWORD`;
+it replaces `Demo@2026`.
+
+All demo accounts (every one except the admin uses the same demo password):
 
 | Role | Name | Phone (login) |
 |---|---|---|

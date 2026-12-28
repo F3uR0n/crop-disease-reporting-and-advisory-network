@@ -98,7 +98,7 @@ class DemoDataSeederTests {
     @Test
     void pendingDemoExpertCannotLogIn() throws Exception {
         mvc.perform(formLogin("/login").userParameter("phone").user(PENDING_EXPERT).password("Demo@2026"))
-                .andExpect(redirectedUrl("/login?error"));
+                .andExpect(redirectedUrl("/login?pending"));
     }
 
     @Test

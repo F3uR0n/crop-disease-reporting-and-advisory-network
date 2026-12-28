@@ -16,7 +16,7 @@ import org.springframework.security.web.SecurityFilterChain;
 public class SecurityConfig {
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    public SecurityFilterChain securityFilterChain(HttpSecurity http, LoginFailureHandler loginFailureHandler) throws Exception {
         http
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/", "/login", "/register", "/css/**", "/js/**", "/images/**",
@@ -30,6 +30,7 @@ public class SecurityConfig {
                 .loginPage("/login")
                 .usernameParameter("phone")
                 .defaultSuccessUrl("/dashboard", true)
+                .failureHandler(loginFailureHandler)
                 .permitAll())
             .logout(logout -> logout
                 .logoutSuccessUrl("/login?logout")
