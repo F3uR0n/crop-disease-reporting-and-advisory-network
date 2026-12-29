@@ -14,7 +14,7 @@
             <dd th:text="${analytics.totalCases}">0</dd>
         </div>
         <div>
-            <dt th:text="#{analytics.accuracy}">AI accuracy</dt>
+            <dt th:text="#{analytics.accuracy}">First diagnosis accuracy</dt>
             <dd th:if="${analytics.aiAccuracy != null}" th:text="|${analytics.aiAccuracy}%|">0%</dd>
             <dd class="stat-none" th:if="${analytics.aiAccuracy == null}" th:text="#{analytics.noData}">No data yet</dd>
         </div>

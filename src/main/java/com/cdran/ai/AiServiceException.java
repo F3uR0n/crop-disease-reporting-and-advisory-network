@@ -1,6 +1,6 @@
 package com.cdran.ai;
 
-/** AI provider failed (timeout, bad response, quota). Callers escalate the case to an expert instead. */
+/** AI provider failed (timeout, bad response, quota). ChatbotService turns this into a friendly message. */
 public class AiServiceException extends RuntimeException {
 
     public AiServiceException(String message, Throwable cause) {

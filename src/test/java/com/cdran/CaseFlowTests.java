@@ -192,17 +192,23 @@ class CaseFlowTests {
         mvc.perform(validCase(sharpPng()));
         Long caseId = caseRepository.findByFarmerPhoneOrderByCreatedAtDesc(FARMER_PHONE).get(0).getId();
 
-        caseService.changeStatus(caseId, CaseStatus.UNDER_REVIEW, "Low AI confidence");
+        caseService.changeStatus(caseId, CaseStatus.UNDER_REVIEW, "Claimed by an expert");
 
         DiseaseCase c = caseService.getForFarmer(caseId, FARMER_PHONE);
         assertThat(c.getStatus()).isEqualTo(CaseStatus.UNDER_REVIEW);
         assertThat(c.getHistory()).hasSize(2);
-        assertThat(c.hasReached(CaseStatus.AI_ANALYZED)).isFalse();
+        assertThat(c.hasReached(CaseStatus.RESOLVED)).isFalse();
         assertThat(notificationRepository.countByUserPhoneAndReadAtIsNull(FARMER_PHONE)).isEqualTo(2);
 
         // UNDER_REVIEW -> SUBMITTED is not an allowed move
         assertThatThrownBy(() -> caseService.changeStatus(caseId, CaseStatus.SUBMITTED, null))
                 .isInstanceOf(BusinessRuleException.class);
+
+        // The rest of the farmer's progress bar: RESOLVED, then CLOSED
+        caseService.changeStatus(caseId, CaseStatus.RESOLVED, null);
+        caseService.changeStatus(caseId, CaseStatus.CLOSED, null);
+        DiseaseCase closed = caseService.getForFarmer(caseId, FARMER_PHONE);
+        assertThat(CaseStatus.MAIN_STAGES).allMatch(closed::hasReached);
     }
 
     @Test

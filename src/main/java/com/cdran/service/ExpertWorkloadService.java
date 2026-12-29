@@ -24,7 +24,7 @@ public class ExpertWorkloadService {
 
     /** Statuses that count as "open" for workload. */
     public static final List<CaseStatus> OPEN_STATUSES =
-            List.of(CaseStatus.SUBMITTED, CaseStatus.AI_ANALYZED, CaseStatus.UNDER_REVIEW);
+            List.of(CaseStatus.SUBMITTED, CaseStatus.UNDER_REVIEW);
 
     private final DiseaseCaseRepository diseaseCaseRepository;
     private final UserRepository userRepository;

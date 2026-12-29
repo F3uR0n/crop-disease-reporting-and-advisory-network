@@ -41,7 +41,7 @@
                 </div>
 
                 <div class="col-12 col-md-6">
-                    <label class="form-label" for="aiLabel" th:text="#{feedback.label.aiLabel}">AI Predicted Disease</label>
+                    <label class="form-label" for="aiLabel" th:text="#{feedback.label.aiLabel}">Disease named first</label>
                     <input type="text" th:field="*{aiLabel}" class="form-control" th:errorclass="is-invalid"/>
                     <div class="invalid-feedback" th:if="${#fields.hasErrors('aiLabel')}" th:errors="*{aiLabel}"></div>
                 </div>
@@ -52,7 +52,7 @@
                 </div>
 
                 <div class="col-12 col-md-6">
-                    <label class="form-label" for="aiConfidence" th:text="#{feedback.label.aiConfidence}">AI Confidence (0.0 - 1.0)</label>
+                    <label class="form-label" for="aiConfidence" th:text="#{feedback.label.aiConfidence}">Confidence in the first diagnosis (0 to 1)</label>
                     <input type="number" step="0.01" th:field="*{aiConfidence}" class="form-control" th:errorclass="is-invalid"/>
                     <div class="invalid-feedback" th:if="${#fields.hasErrors('aiConfidence')}" th:errors="*{aiConfidence}"></div>
                 </div>

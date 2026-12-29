@@ -62,7 +62,7 @@ class LowConfidenceEscalationServiceTests {
     void evaluateAndEscalateAutomaticallyTransitionsCaseAndNotifiesFarmerAndExpert() {
         DiseaseCase diseaseCase = mock(DiseaseCase.class);
         when(diseaseCase.getId()).thenReturn(12L);
-        when(diseaseCase.getStatus()).thenReturn(CaseStatus.AI_ANALYZED);
+        when(diseaseCase.getStatus()).thenReturn(CaseStatus.SUBMITTED);
         when(diseaseCase.getFarmer()).thenReturn(farmer);
         when(activeExpert.getRole()).thenReturn(Role.EXPERT);
 

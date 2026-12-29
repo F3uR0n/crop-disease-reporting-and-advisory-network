@@ -22,9 +22,8 @@ follow-up, and regional disease awareness.
 
 The system is intended to connect farmers with disease-reporting and advisory
 workflows. A farmer will be able to submit a crop case with relevant crop
-information, symptoms, photographs, and location. The proposed workflow can use
-an AI-assisted analysis to identify a likely disease, while cases with
-insufficient confidence can be escalated to an expert. The system will also
+information, symptoms, photographs, and location. An
+expert reviews the case, identifies the disease and prescribes treatment. The system will also
 support knowledge sharing, preventive advisories, outbreak monitoring, and
 follow-up reporting.
 
@@ -58,7 +57,7 @@ The following 20 features are planned for the project.
 2. **Low-Confidence Escalation:** Route cases below a defined confidence
    threshold to the expert queue instead of presenting an unreliable result.
 3. **Case Tracking:** Show case status, history, and notifications through stages
-   such as submitted, AI-analyzed, under review, and resolved.
+   such as submitted, under review, resolved, and closed.
 4. **Farm and Crop Profile Management:** Manage multiple fields, crops, planting
    dates, and soil type, with each case linked to a field.
 5. **Expert Review Queue:** Prioritize cases using severity, confidence, and
@@ -66,7 +65,7 @@ The following 20 features are planned for the project.
 6. **Treatment Prescription:** Attach a treatment plan containing product or
    organic options, dosage, schedule, and precautions.
 7. **Diagnosis Feedback Loop:** Store expert corrections as labeled data for
-   later AI accuracy measurement and model retraining.
+   later measurement of diagnosis accuracy.
 8. **Expert Workload Balancing:** Assign cases by crop specialty and current
    workload, with reassignment when an expert does not respond in time.
 9. **Follow-up and Recovery Check:** Let farmers submit recovery updates after
@@ -81,7 +80,7 @@ The following 20 features are planned for the project.
 13. **Seasonal Risk Forecast:** Calculate a rule-based or basic statistical risk
     score for a region and crop using outbreak history and season.
 14. **Analytics Dashboard:** Present trends by disease, region, crop, and month,
-    together with AI accuracy and expert response time.
+    together with first-diagnosis accuracy and expert response time.
 15. **Disease and Treatment Knowledge Base:** Provide a searchable library of
     symptoms, causes, prevention, and treatments managed by experts.
 16. **Preventive Advisory Engine:** Generate crop-specific tips using a farmer's
@@ -110,10 +109,9 @@ Details, request trace and conventions: [docs/roadmap.md](docs/roadmap.md).
 
 ### AI Service Boundary
 
-Instead of training a CNN, the application calls an external LLM API (vision
-model for diagnosis, chat model for the chatbot) directly from Java through the
-`DiseaseClassifier` interface. There is no Python service. Low-confidence or
-failed AI results are escalated to an expert.
+AI is used only by the chatbot: the application calls an external LLM API directly
+from Java through the `LlmChatClient` interface. There is no Python service.
+Disease cases are diagnosed by experts, not by AI.
 
 ## Class Diagram
 

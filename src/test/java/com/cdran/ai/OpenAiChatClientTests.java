@@ -51,7 +51,7 @@ class OpenAiChatClientTests {
 
     private OpenAiChatClient client(String key) {
         String base = "http://127.0.0.1:" + server.getAddress().getPort() + "/v1/";
-        return new OpenAiChatClient(new AiProperties(base, key, null, "test-model", 5));
+        return new OpenAiChatClient(new AiProperties(base, key, "test-model", 5));
     }
 
     @Test

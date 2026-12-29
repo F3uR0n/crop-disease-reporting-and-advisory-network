@@ -79,8 +79,8 @@ public class LowConfidenceEscalationService {
         }
 
         String autoReason = aiUnavailable
-                ? "AI classification service unavailable or uncertain; escalated for review."
-                : String.format("AI confidence %.2f below threshold %.2f.", confidence, confidenceThreshold);
+                ? "Diagnosis uncertain; escalated for review."
+                : String.format("Confidence %.2f below threshold %.2f.", confidence, confidenceThreshold);
 
         return Optional.of(persistEscalation(diseaseCase, null, predictedLabel, confidence, autoReason));
     }
@@ -112,14 +112,7 @@ public class LowConfidenceEscalationService {
             double confidence,
             String reason) {
         CaseStatus currentStatus = diseaseCase.getStatus();
-        if (currentStatus == CaseStatus.SUBMITTED) {
-            if (currentStatus.canMoveTo(CaseStatus.AI_ANALYZED)) {
-                diseaseCase.transitionTo(CaseStatus.AI_ANALYZED, "Recorded initial diagnosis before escalation.");
-            }
-            if (diseaseCase.getStatus().canMoveTo(CaseStatus.UNDER_REVIEW)) {
-                diseaseCase.transitionTo(CaseStatus.UNDER_REVIEW, reason);
-            }
-        } else if (currentStatus != null && currentStatus.canMoveTo(CaseStatus.UNDER_REVIEW)) {
+        if (currentStatus != null && currentStatus.canMoveTo(CaseStatus.UNDER_REVIEW)) {
             diseaseCase.transitionTo(CaseStatus.UNDER_REVIEW, reason);
         }
 

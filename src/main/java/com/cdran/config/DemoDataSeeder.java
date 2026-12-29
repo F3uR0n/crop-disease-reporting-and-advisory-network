@@ -114,8 +114,7 @@ public class DemoDataSeeder implements ApplicationRunner {
             new DemoCase("rice-blast", "01900000011", "Rice", GrowthStage.FLOWERING,
                     "Spindle-shaped grey spots with brown edges on the leaves. Spreading quickly after the rain last week.",
                     24.5838, 90.3919, List.of("Brown or black spots on leaves"), 24 * 9, Style.SPOTS, 2,
-                    List.of(new Step(CaseStatus.AI_ANALYZED,
-                                    "AI: Rice blast (Magnaporthe oryzae), confidence 92%.", 1),
+                    List.of(new Step(CaseStatus.UNDER_REVIEW, "Assigned to Dr. Md. Rafiqul Islam.", 3),
                             new Step(CaseStatus.RESOLVED,
                                     "Dr. Md. Rafiqul Islam confirmed rice blast. Spray Tricyclazole 75 WP at 0.6 g/L "
                                             + "twice, 7 days apart. Do not apply extra urea now.", 20))),
@@ -123,9 +122,7 @@ public class DemoDataSeeder implements ApplicationRunner {
                     "Dark water-soaked patches on leaves, white growth underneath after foggy mornings. Some stems are rotting.",
                     24.9617, 89.3497, List.of("Brown or black spots on leaves", "Rotting stem or roots"),
                     24 * 14, Style.BLIGHT, 2,
-                    List.of(new Step(CaseStatus.AI_ANALYZED,
-                                    "AI: Late blight (Phytophthora infestans), confidence 64%. Below threshold, sent to an expert.", 1),
-                            new Step(CaseStatus.UNDER_REVIEW, "Assigned to Dr. Nusrat Jahan.", 3),
+                    List.of(new Step(CaseStatus.UNDER_REVIEW, "Assigned to Dr. Nusrat Jahan.", 3),
                             new Step(CaseStatus.RESOLVED,
                                     "Late blight confirmed. Spray Mancozeb + Metalaxyl (Ridomil Gold) at 2 g/L every 7 days. "
                                             + "Remove and bury infected plants.", 18),
@@ -134,9 +131,7 @@ public class DemoDataSeeder implements ApplicationRunner {
                     "Young leaves are curling upward and turning yellow. Plants look small. Many tiny white flies under the leaves.",
                     23.1050, 89.1053, List.of("Leaf curling", "Yellowing leaves", "Stunted growth"),
                     52, Style.CURL, 2,
-                    List.of(new Step(CaseStatus.AI_ANALYZED,
-                                    "AI: Tomato yellow leaf curl virus, confidence 58%. Below threshold, sent to an expert.", 1),
-                            new Step(CaseStatus.UNDER_REVIEW, "Assigned to Dr. Nusrat Jahan.", 4))),
+                    List.of(new Step(CaseStatus.UNDER_REVIEW, "Assigned to Dr. Nusrat Jahan.", 4))),
             new DemoCase("wheat-blast", "01900000014", "Wheat", GrowthStage.FLOWERING,
                     "Some wheat heads turned white and empty while the rest of the plant is still green.",
                     25.6917, 89.3961, List.of("Yellowing leaves"), 30, Style.YELLOWING, 1,
@@ -148,9 +143,7 @@ public class DemoDataSeeder implements ApplicationRunner {
             new DemoCase("brinjal-borer", "01900000015", "Brinjal", GrowthStage.FRUITING,
                     "Shoot tips are wilting and there are small holes in the fruits with frass coming out.",
                     23.2160, 91.3080, List.of("Holes in leaves", "Wilting"), 20, Style.HOLES, 2,
-                    List.of(new Step(CaseStatus.AI_ANALYZED,
-                            "AI: Brinjal shoot and fruit borer (Leucinodes orbonalis), confidence 88%. "
-                                    + "Cut and destroy affected shoots; use pheromone traps.", 1))),
+                    List.of()),
             new DemoCase("potato-soil-photo", "01900000012", "Potato", GrowthStage.SEEDLING,
                     "Plants are not growing well.",
                     24.9590, 89.3520, List.of("Stunted growth"), 24 * 6, Style.SOIL, 1,
@@ -159,8 +152,7 @@ public class DemoDataSeeder implements ApplicationRunner {
             new DemoCase("jute-stem-rot", "01900000016", "Jute", GrowthStage.VEGETATIVE,
                     "Black lesions on the stem near the soil. A few plants have fallen over.",
                     23.3950, 89.6800, List.of("Rotting stem or roots", "Wilting"), 24 * 5, Style.WILT, 1,
-                    List.of(new Step(CaseStatus.AI_ANALYZED,
-                                    "AI: Jute stem rot (Macrophomina phaseolina), confidence 81%.", 1),
+                    List.of(new Step(CaseStatus.UNDER_REVIEW, "Assigned to Dr. Md. Rafiqul Islam.", 3),
                             new Step(CaseStatus.RESOLVED,
                                     "Confirmed stem rot. Remove affected plants, improve drainage and spray "
                                             + "Carbendazim 50 WP at 2 g/L.", 26))),
@@ -172,8 +164,7 @@ public class DemoDataSeeder implements ApplicationRunner {
             new DemoCase("rice-sheath-blight", "01900000014", "Rice", GrowthStage.MATURE,
                     "Oval greenish-grey patches on the leaf sheath near the water line.",
                     25.6950, 89.3900, List.of("Brown or black spots on leaves"), 24 * 20, Style.SPOTS, 1,
-                    List.of(new Step(CaseStatus.AI_ANALYZED,
-                                    "AI: Rice sheath blight (Rhizoctonia solani), confidence 90%.", 1),
+                    List.of(new Step(CaseStatus.UNDER_REVIEW, "Assigned to Dr. Md. Rafiqul Islam.", 3),
                             new Step(CaseStatus.RESOLVED,
                                     "Spray Hexaconazole 5 EC at 1 ml/L. Keep 20-25 cm between hills next season.", 6),
                             new Step(CaseStatus.CLOSED, "Treatment worked; harvest completed.", 24 * 12))),
@@ -183,9 +174,7 @@ public class DemoDataSeeder implements ApplicationRunner {
             new DemoCase("rice-tungro", "01900000016", "Rice", GrowthStage.SEEDLING,
                     "Seedlings are yellow-orange and much shorter than the neighbour's field.",
                     23.3900, 89.6850, List.of("Yellowing leaves", "Stunted growth"), 48, Style.YELLOWING, 1,
-                    List.of(new Step(CaseStatus.AI_ANALYZED,
-                                    "AI: Rice tungro virus, confidence 55%. Below threshold, sent to an expert.", 1),
-                            new Step(CaseStatus.UNDER_REVIEW, "Assigned to Dr. Md. Rafiqul Islam.", 5))));
+                    List.of(new Step(CaseStatus.UNDER_REVIEW, "Assigned to Dr. Md. Rafiqul Islam.", 5))));
 
     // ------------------------------------------------------------------ wiring
 
